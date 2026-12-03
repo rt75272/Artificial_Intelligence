@@ -2,6 +2,11 @@
 
 {% block title %}Home - Ryan Thompson{% endblock %}
 
+{% block head_extra %}
+<script src="{{ url_for('static', filename='js/home_demo.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/home_digit_demo.js') }}" defer></script>
+{% endblock %}
+
 {% block content %}
 <section class="hero">
     <div class="hero-container">
@@ -23,18 +28,131 @@
             </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
-            <div class="ai-animation">
-                <div class="neural-network">
-                    <div class="node"></div>
-                    <div class="node"></div>
-                    <div class="node"></div>
-                    <div class="node"></div>
-                    <div class="node"></div>
-                    <div class="node"></div>
+            <div class="hero-art">
+                <div class="hero-art-topline">
+                    <span class="hero-art-mark"><span></span> RYAN THOMPSON / FIELD NOTES</span>
+                    <span class="hero-art-number">01 — 04</span>
                 </div>
-                <div class="hero-orbit hero-orbit--one"></div>
-                <div class="hero-orbit hero-orbit--two"></div>
-                <div class="hero-visual-label"><i class="fas fa-wand-magic-sparkles"></i> Ideas into experiments</div>
+                <h2 class="hero-art-title">Ideas<br><span>in motion.</span></h2>
+                <div class="hero-art-chart">
+                    <div class="hero-art-chart-header">
+                        <span>Signals, ideas, outcomes</span>
+                        <span class="hero-art-status">EXPLORING</span>
+                    </div>
+                    <svg class="hero-art-graph" viewBox="0 0 480 156" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="signal-fill" x1="0" x2="0" y1="0" y2="1">
+                                <stop offset="0%" stop-color="#c9f36a" stop-opacity="0.22"></stop>
+                                <stop offset="100%" stop-color="#c9f36a" stop-opacity="0"></stop>
+                            </linearGradient>
+                            <pattern id="signal-grid" width="48" height="39" patternUnits="userSpaceOnUse">
+                                <path d="M 48 0 L 0 0 0 39" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1"></path>
+                            </pattern>
+                        </defs>
+                        <rect width="480" height="156" fill="url(#signal-grid)"></rect>
+                        <path class="hero-art-area" d="M0 120 C28 119 35 108 57 112 S92 132 119 103 S156 89 179 98 S208 115 236 77 S270 45 293 66 S322 101 347 75 S382 55 402 68 S441 91 480 24 V156 H0 Z"></path>
+                        <path class="hero-art-line" d="M0 120 C28 119 35 108 57 112 S92 132 119 103 S156 89 179 98 S208 115 236 77 S270 45 293 66 S322 101 347 75 S382 55 402 68 S441 91 480 24"></path>
+                    </svg>
+                    <div class="hero-art-chart-labels">
+                        <span>EXPLORE</span>
+                        <span>BUILD</span>
+                        <span>REFINE</span>
+                    </div>
+                </div>
+                <div class="hero-art-footer">
+                    <span>SOFTWARE / AI / EXPERIMENTATION</span>
+                    <i class="fas fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="home-lab" aria-labelledby="home-lab-title">
+    <div class="container">
+        <div class="home-lab-heading">
+            <p class="home-lab-eyebrow">INTERACTIVE / 001</p>
+            <h2 id="home-lab-title">A model learns from examples.</h2>
+            <p>Give a tiny AI a few examples and watch it find a pattern.</p>
+        </div>
+        <div class="home-lab-card">
+            <div class="home-lab-copy">
+                <p class="home-lab-overline">PERCEPTRON / BINARY CLASSIFIER</p>
+                <h3>Teach it where the boundary belongs.</h3>
+                <p class="home-lab-description">
+                    Choose a class, add examples to the training space, then train the model.
+                    The line shows how it separates the two groups.
+                </p>
+                <div class="home-lab-class-picker" role="group" aria-label="Choose a class for the next example">
+                    <button class="home-lab-class is-selected" type="button" data-demo-class="A" aria-pressed="true">
+                        <span class="home-lab-class-dot home-lab-class-dot--a"></span> Class A
+                    </button>
+                    <button class="home-lab-class" type="button" data-demo-class="B" aria-pressed="false">
+                        <span class="home-lab-class-dot home-lab-class-dot--b"></span> Class B
+                    </button>
+                </div>
+                <div class="home-lab-actions">
+                    <button class="btn btn-primary" type="button" id="home-lab-train">
+                        Train model <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                    <button class="home-lab-reset" type="button" id="home-lab-reset">Reset examples</button>
+                </div>
+                <p class="home-lab-status" id="home-lab-status" role="status" aria-live="polite">
+                    Loading training examples…
+                </p>
+            </div>
+            <div class="home-lab-board">
+                <div class="home-lab-board-header">
+                    <span>TRAINING SPACE</span>
+                    <span>2 FEATURES</span>
+                </div>
+                <canvas
+                    class="home-lab-canvas"
+                    id="home-lab-canvas"
+                    width="640"
+                    height="420"
+                    tabindex="0"
+                    aria-label="Classifier training space. Click to add the selected class. Focus and use arrow keys to position, then press Enter to add an example."
+                ></canvas>
+                <p class="home-lab-help">Click to add an example, or use arrow keys and Enter.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="home-digit" aria-labelledby="home-digit-title">
+    <div class="container">
+        <div class="home-lab-heading">
+            <p class="home-lab-eyebrow">INTERACTIVE / 002</p>
+            <h2 id="home-digit-title">Can it recognize your handwriting?</h2>
+            <p>Draw a number and compare your guess with a trained neural network.</p>
+        </div>
+        <div class="home-digit-card">
+            <div class="home-digit-drawing">
+                <p class="home-lab-overline">DRAW A DIGIT / 0–9</p>
+                <canvas
+                    class="home-digit-canvas"
+                    id="home-digit-canvas"
+                    width="280"
+                    height="280"
+                    aria-label="Drawing area for a handwritten digit. Use a mouse, touch screen, or stylus."
+                ></canvas>
+                <div class="home-digit-controls">
+                    <button class="btn btn-primary" type="button" id="home-digit-predict">
+                        <i class="fas fa-brain" aria-hidden="true"></i> Ask the model
+                    </button>
+                    <button class="home-digit-sample" type="button" id="home-digit-sample">Load sample 1</button>
+                    <button class="home-digit-clear" type="button" id="home-digit-clear">Clear</button>
+                </div>
+            </div>
+            <div class="home-digit-results">
+                <p class="home-lab-overline">PRE-TRAINED / MNIST CLASSIFIER</p>
+                <h3>What does it see?</h3>
+                <p class="home-digit-result" id="home-digit-result" role="status" aria-live="polite">
+                    Draw a digit, then ask the model to predict it.
+                </p>
+                <div class="home-digit-predictions" id="home-digit-predictions" aria-label="Top model predictions"></div>
+                <p class="home-digit-note">The model can be uncertain, just like a human reader. For a 1, try a short angled top and a small base.</p>
             </div>
         </div>
     </div>
