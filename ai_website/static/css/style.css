@@ -4295,3 +4295,48 @@ html:not([data-theme]) .footer {
         border-radius: 20px;
     }
 }
+
+.home-cluster {
+    background: var(--paper);
+}
+
+.home-cluster-settings {
+    display: grid;
+    justify-items: start;
+    gap: 0.45rem;
+}
+
+.home-cluster-label {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.home-cluster-select {
+    min-height: 42px;
+    padding: 0.5rem 2.2rem 0.5rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.85rem;
+}
+
+.home-cluster-step {
+    min-height: 42px;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.84rem;
+    transition: border-color 160ms ease, color 160ms ease;
+}
+
+.home-cluster-step:hover {
+    border-color: var(--lime);
+    color: var(--text-primary);
+}

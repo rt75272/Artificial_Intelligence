@@ -5,6 +5,7 @@
 {% block head_extra %}
 <script src="{{ url_for('static', filename='js/home_demo.js') }}" defer></script>
 <script src="{{ url_for('static', filename='js/home_digit_demo.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/home_cluster_demo.js') }}" defer></script>
 {% endblock %}
 
 {% block content %}
@@ -153,6 +154,60 @@
                 </p>
                 <div class="home-digit-predictions" id="home-digit-predictions" aria-label="Top model predictions"></div>
                 <p class="home-digit-note">The model can be uncertain, just like a human reader. For a 1, try a short angled top and a small base.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="home-lab home-cluster" aria-labelledby="home-cluster-title">
+    <div class="container">
+        <div class="home-lab-heading">
+            <p class="home-lab-eyebrow">INTERACTIVE / 003</p>
+            <h2 id="home-cluster-title">Can an algorithm find the groups?</h2>
+            <p>Explore how k-means discovers clusters without being told which point belongs where.</p>
+        </div>
+        <div class="home-lab-card">
+            <div class="home-lab-copy">
+                <p class="home-lab-overline">K-MEANS / UNSUPERVISED LEARNING</p>
+                <h3>Let the data organize itself.</h3>
+                <p class="home-lab-description">
+                    Choose how many groups to find, then watch the centroids move as the algorithm
+                    assigns each point to its nearest center.
+                </p>
+                <div class="home-cluster-settings">
+                    <label class="home-cluster-label" for="home-cluster-count">Number of clusters</label>
+                    <select class="home-cluster-select" id="home-cluster-count">
+                        <option value="2">2 clusters</option>
+                        <option value="3" selected>3 clusters</option>
+                        <option value="4">4 clusters</option>
+                        <option value="5">5 clusters</option>
+                    </select>
+                </div>
+                <div class="home-lab-actions">
+                    <button class="btn btn-primary" type="button" id="home-cluster-run">
+                        Run to convergence <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                    <button class="home-cluster-step" type="button" id="home-cluster-step">Next iteration</button>
+                    <button class="home-lab-reset" type="button" id="home-cluster-reset">Reset points</button>
+                </div>
+                <p class="home-lab-status" id="home-cluster-status" role="status" aria-live="polite">
+                    Ready to find clusters.
+                </p>
+            </div>
+            <div class="home-lab-board">
+                <div class="home-lab-board-header">
+                    <span>CLUSTERING SPACE</span>
+                    <span id="home-cluster-point-count">15 OBSERVATIONS</span>
+                </div>
+                <canvas
+                    class="home-lab-canvas"
+                    id="home-cluster-canvas"
+                    width="640"
+                    height="420"
+                    tabindex="0"
+                    aria-label="K-means clustering space. Click to add a point. Focus and use arrow keys to position, then press Enter to add a point."
+                ></canvas>
+                <p class="home-lab-help">Click to add a point, or use arrow keys and Enter.</p>
             </div>
         </div>
     </div>
