@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Learn CS - Ryan Thompson{% endblock %}
+{% block title %}Learn - Ryan Thompson{% endblock %}
 
 {% block content %}
 
@@ -10,19 +10,40 @@
 
 <section class="page-header">
     <div class="container">
-        <h1 class="page-title"><i class="fas fa-graduation-cap"></i> Learn Computer Science</h1>
-        <p class="page-subtitle">Interactive lessons covering the fundamentals of programming</p>
+        <h1 class="page-title"><i class="fas fa-graduation-cap"></i> Learn</h1>
+        <p class="page-subtitle">Choose a learning path and build practical skills</p>
     </div>
 </section>
+
+<nav class="learning-categories container" aria-label="Learning categories">
+    <button class="learning-category-card feature-card" type="button" data-track="computer-science" aria-pressed="true" onclick="switchTrack('computer-science')">
+        <span class="feature-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></span>
+        <span class="learning-category-title">Computer Science</span>
+        <span class="learning-category-description">Explore interactive lessons in programming, algorithms, data, and AI.</span>
+        <span class="learning-category-action">Explore computer science <i class="fas fa-arrow-down" aria-hidden="true"></i></span>
+    </button>
+    <button class="learning-category-card feature-card" type="button" data-track="electrician" aria-pressed="false" onclick="switchTrack('electrician')">
+        <span class="feature-icon"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+        <span class="learning-category-title">Electrician</span>
+        <span class="learning-category-description">Explore 10 interactive lessons in electrical theory, circuits, safety, and tools.</span>
+        <span class="learning-category-action">Explore electrician topics <i class="fas fa-arrow-down" aria-hidden="true"></i></span>
+    </button>
+</nav>
+
+<section class="learning-section" id="learning-course">
+    <div class="learning-section-heading">
+        <h2 id="trackTitle"><i class="fas fa-laptop-code" aria-hidden="true"></i> Computer Science</h2>
+        <p id="trackDescription">Interactive lessons covering the fundamentals of programming.</p>
+    </div>
 
 <div class="learn-layout">
 
     <!-- ── Sidebar ────────────────────────────────────────── -->
     <aside class="lesson-sidebar">
         <div class="sidebar-header">
-            <h3>Curriculum</h3>
+            <h3 id="curriculumTitle">Computer Science Curriculum</h3>
             <div class="progress-tracker">
-                <span id="progressText">0 / 16 complete</span>
+                <span id="progressText"></span>
                 <div class="progress-bar-outer">
                     <div class="progress-bar-inner" id="progressBar"></div>
                 </div>
@@ -91,13 +112,70 @@
 <!-- Completion banner (hidden until all lessons done) -->
 <div class="completion-banner" id="completionBanner" style="display:none;">
     <i class="fas fa-trophy"></i>
-    <strong>Congratulations!</strong> You've completed all 16 lessons. Keep building and stay curious!
+    <strong>Congratulations!</strong> <span id="completionMessage">You've completed this learning path. Keep building and stay curious!</span>
 </div>
+</section>
 
 <!-- ════════════════════════════════════════════════════════
      Styles
      ════════════════════════════════════════════════════════ -->
 <style>
+/* ---------- Learning categories ---------- */
+.learning-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    padding-top: 2rem;
+    padding-bottom: 1rem;
+}
+.learning-category-card {
+    appearance: none;
+    width: 100%;
+    border: 2px solid transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    scroll-margin-top: 1rem;
+}
+.learning-category-card[aria-pressed="true"] {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-lg);
+}
+.learning-category-title {
+    display: block;
+    color: var(--text-primary);
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+.learning-category-description {
+    display: block;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+.learning-category-action {
+    display: inline-block;
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-top: 0.75rem;
+}
+.learning-section {
+    scroll-margin-top: 1rem;
+}
+.learning-section-heading {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 1rem;
+}
+.learning-section-heading h2 {
+    color: var(--text-primary);
+    font-size: 1.8rem;
+    margin: 0 0 0.5rem;
+}
+.learning-section-heading p {
+    color: var(--text-secondary);
+    margin: 0;
+}
 /* ---------- Layout ---------- */
 .learn-layout {
     display: grid;
@@ -304,6 +382,91 @@
     background: white; border-radius: 12px;
     padding: 1.75rem; margin-bottom: 1.75rem;
     border: 1px solid var(--border-color);
+}
+.electrical-field-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+}
+.electrical-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.electrical-field input,
+.electrical-field select {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font: inherit;
+}
+.electrical-result {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+.electrical-result-item {
+    flex: 1 1 180px;
+    background: #eff6ff;
+    border-left: 4px solid var(--primary-color);
+    border-radius: 6px;
+    padding: 0.85rem 1rem;
+    color: #1e3a8a;
+}
+.electrical-result-item strong {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 1.2rem;
+}
+.electrical-feedback {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-top: 0.75rem;
+}
+.electrical-checklist {
+    display: grid;
+    gap: 0.65rem;
+    margin: 1rem 0;
+}
+.electrical-checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+.electrical-checklist input {
+    margin-top: 0.2rem;
+}
+.electrical-waveform {
+    width: 100%;
+    max-width: 520px;
+    margin: 1rem auto 0;
+    display: block;
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+.electrical-waveform .axis { stroke: #94a3b8; stroke-width: 1; }
+.electrical-waveform .signal { fill: none; stroke: #2563eb; stroke-width: 3; }
+.electrical-waveform .signal-dot { fill: #f59e0b; }
+.tool-match-feedback {
+    padding: 0.85rem 1rem;
+    background: #f1f5f9;
+    border-radius: 6px;
+    color: var(--text-primary);
+    line-height: 1.5;
 }
 .zone-title {
     font-size: 1.05rem; font-weight: 700;
@@ -737,7 +900,7 @@ input[type="range"] { flex: 1; accent-color: var(--primary-color); cursor: point
 /* ============================================================
    Lesson data
    ============================================================ */
-const LESSONS = [
+const COMPUTER_SCIENCE_LESSONS = [
   /* ── 0: Variables & Data Types ─────────────────────────── */
   {
     title: "Variables & Data Types",
@@ -1839,11 +2002,380 @@ Lowest    : Dave (61)
   }
 ];
 
+const ELECTRICIAN_LESSONS = [
+  {
+    title: "Ohm's Law",
+    icon: "fas fa-plug",
+    tag: "Electrician / Lesson 1 of 10",
+    filename: "ohms_law.py",
+    explanation: `
+      <p><strong>Ohm's Law</strong> describes the relationship between voltage (<em>V</em>), current (<em>I</em>), and resistance (<em>R</em>): <code>V = I × R</code>. Rearranging the equation lets you solve for any one value when the other two are known.</p>
+      <p>Current is measured in amperes (A), voltage in volts (V), and resistance in ohms (Ω). These calculations are ideal examples for learning; they do not replace safe work practices or qualified supervision.</p>
+      <div class="concept-tags"><span class="concept-tag">Voltage</span><span class="concept-tag">Current</span><span class="concept-tag">Resistance</span><span class="concept-tag">V = I × R</span></div>`,
+    code: `voltage = 120       # volts
+resistance = 60     # ohms
+current = voltage / resistance
+
+print(f"Current: {current:.2f} A")
+print(f"Check:   {current * resistance:.0f} V")`,
+    output: `Current: 2.00 A
+Check:   120 V`,
+    interactive: {
+      type: "electrical-calculator",
+      description: "Adjust the source voltage and resistance to calculate current using I = V / R.",
+      formula: "current",
+      fields: [
+        { label: "Voltage", value: 120, min: 1, max: 240, step: 1, unit: "V" },
+        { label: "Resistance", value: 60, min: 1, max: 1000, step: 1, unit: "Ω" }
+      ],
+      result: { label: "Calculated current", unit: "A" }
+    },
+    quiz: [
+      { q: "Which equation is Ohm's Law?", opts: ["V = I × R", "I = V × R", "R = V × I", "V = I + R"], answer: 0, ok: "Correct! Voltage equals current multiplied by resistance.", bad: "Ohm's Law is V = I × R." },
+      { q: "A 120 V source is across 60 Ω. What current does the ideal calculation give?", opts: ["0.5 A", "2 A", "60 A", "7,200 A"], answer: 1, ok: "Correct! I = V / R = 120 / 60 = 2 A.", bad: "Use I = V / R: 120 / 60 = 2 A." }
+    ]
+  },
+  {
+    title: "Series and Parallel Circuits",
+    icon: "fas fa-network-wired",
+    tag: "Electrician / Lesson 2 of 10",
+    filename: "circuit_resistance.py",
+    explanation: `
+      <p>In a <strong>series circuit</strong>, components share one path and their resistances add. In a <strong>parallel circuit</strong>, components share the same two nodes; for two resistors, the equivalent resistance is <code>(R1 × R2) / (R1 + R2)</code>.</p>
+      <ul><li>Series: current is the same through each component; voltage divides.</li><li>Parallel: voltage is the same across each branch; current divides.</li></ul>
+      <div class="concept-tags"><span class="concept-tag">Series</span><span class="concept-tag">Parallel</span><span class="concept-tag">Equivalent Resistance</span></div>`,
+    code: `r1, r2 = 4, 12
+
+series_total = r1 + r2
+parallel_total = (r1 * r2) / (r1 + r2)
+
+print(f"Series:   {series_total:.1f} ohms")
+print(f"Parallel: {parallel_total:.1f} ohms")`,
+    output: `Series:   16.0 ohms
+Parallel: 3.0 ohms`,
+    interactive: {
+      type: "electrical-calculator",
+      description: "Change either resistor and compare the equivalent resistance for series and parallel connections.",
+      formula: "resistor-comparison",
+      fields: [
+        { label: "Resistor 1", value: 4, min: 1, max: 1000, step: 1, unit: "Ω" },
+        { label: "Resistor 2", value: 12, min: 1, max: 1000, step: 1, unit: "Ω" }
+      ]
+    },
+    quiz: [
+      { q: "How do you find the total resistance of resistors in series?", opts: ["Add their resistances", "Multiply their resistances", "Divide the largest by the smallest", "Use only the smallest value"], answer: 0, ok: "Correct! Series resistances add directly.", bad: "For components in series, add each resistance." },
+      { q: "In an ideal parallel circuit, what is the same across each branch?", opts: ["Current", "Voltage", "Resistance", "Power"], answer: 1, ok: "Correct! Each parallel branch has the same voltage across its two shared nodes.", bad: "Parallel branches share the same voltage; current divides among them." }
+    ]
+  },
+  {
+    title: "Electrical Safety",
+    icon: "fas fa-shield-alt",
+    tag: "Electrician / Lesson 3 of 10",
+    filename: "safety_check.py",
+    explanation: `
+      <p>Electrical safety starts with recognizing hazards, following an approved energy-control procedure, and using the required protective equipment. Never assume a circuit is safe because a switch is off or a conductor looks disconnected.</p>
+      <p>Electrical work must follow applicable regulations and be performed by qualified people. The checklist below is a classroom review—not authorization or instructions to work on energized equipment.</p>
+      <div class="concept-tags"><span class="concept-tag">Hazard Recognition</span><span class="concept-tag">Energy Control</span><span class="concept-tag">PPE</span></div>`,
+    code: `safety_review = {
+    "identify hazards": True,
+    "follow approved energy control": True,
+    "verify safe condition": True,
+    "use required PPE": True,
+}
+
+for step, reviewed in safety_review.items():
+    print(f"{'Reviewed' if reviewed else 'Review'}: {step}")`,
+    output: `Reviewed: identify hazards
+Reviewed: follow approved energy control
+Reviewed: verify safe condition
+Reviewed: use required PPE`,
+    interactive: {
+      type: "electrical-checklist",
+      description: "Review these safety principles for a hypothetical, de-energized training scenario.",
+      items: [
+        "Identify electrical and environmental hazards before work is planned.",
+        "Follow the employer's approved energy-control procedure.",
+        "Have a qualified person verify the safe condition using approved methods.",
+        "Select PPE and tools appropriate to the assessed hazards."
+      ],
+      completion: "Checklist reviewed. Real work requires site-specific procedures, training, and qualified supervision."
+    },
+    quiz: [
+      { q: "Why should a worker never rely only on a wall switch to establish that equipment is safe?", opts: ["Switches are always decorative", "A switch alone does not establish a verified safe condition", "It can increase voltage", "It removes the need for training"], answer: 1, ok: "Correct. An off switch alone is not proof of a safe condition; follow approved procedures.", bad: "A switch position alone does not verify that equipment is safe." },
+      { q: "Who should perform electrical work requiring qualified training?", opts: ["Anyone who has watched a video", "A qualified person following applicable procedures", "Only the property owner", "Anyone wearing gloves"], answer: 1, ok: "Correct. Electrical work requires qualified people and applicable safety procedures.", bad: "Electrical work must be performed by qualified people under applicable procedures." }
+    ]
+  },
+  {
+    title: "Electrical Codes and the NEC",
+    icon: "fas fa-book-open",
+    tag: "Electrician / Lesson 4 of 10",
+    filename: "code_review.py",
+    explanation: `
+      <p>The <strong>National Electrical Code (NEC)</strong> is a widely adopted model code for electrical installations in the United States. Its enforceable requirements depend on the edition adopted by the local authority and any local amendments.</p>
+      <p>Code research means finding the applicable edition, locating the relevant article and tables, and confirming interpretations with the authority having jurisdiction (AHJ). This lesson is an orientation, not code-compliance advice.</p>
+      <div class="concept-tags"><span class="concept-tag">Adopted Edition</span><span class="concept-tag">AHJ</span><span class="concept-tag">Code Research</span></div>`,
+    code: `project = {
+    "jurisdiction": "confirm locally",
+    "adopted_edition": "verify with AHJ",
+    "local_amendments": "check before design",
+}
+
+for item, value in project.items():
+    print(f"{item}: {value}")`,
+    output: `jurisdiction: confirm locally
+adopted_edition: verify with AHJ
+local_amendments: check before design`,
+    interactive: {
+      type: "electrical-checklist",
+      description: "Practice the research sequence before relying on a code reference.",
+      items: [
+        "Confirm the jurisdiction and authority having jurisdiction.",
+        "Verify which code edition and local amendments are adopted.",
+        "Find the applicable article, section, and any referenced tables.",
+        "Ask the AHJ or a qualified professional when interpretation is uncertain."
+      ],
+      completion: "Good research habits help avoid applying the wrong edition or an incomplete excerpt."
+    },
+    quiz: [
+      { q: "Which edition of an adopted model code should be used for a project?", opts: ["Always the newest edition", "The edition adopted by the local jurisdiction, including amendments", "Any edition found online", "The edition used in another state"], answer: 1, ok: "Correct. Confirm the locally adopted edition and amendments with the AHJ.", bad: "The applicable edition depends on local adoption and amendments." },
+      { q: "What does AHJ commonly stand for?", opts: ["Authorized Hardware Junction", "Authority Having Jurisdiction", "Annual Home Inspection", "Approved High-voltage Job"], answer: 1, ok: "Correct. The AHJ is the authority responsible for code enforcement in the jurisdiction.", bad: "AHJ means Authority Having Jurisdiction." }
+    ]
+  },
+  {
+    title: "AC and DC Theory",
+    icon: "fas fa-wave-square",
+    tag: "Electrician / Lesson 5 of 10",
+    filename: "ac_dc.py",
+    explanation: `
+      <p><strong>Direct current (DC)</strong> has a fixed polarity in a simple source model. <strong>Alternating current (AC)</strong> changes direction periodically; a sine wave is a common model for AC voltage.</p>
+      <p>Frequency is measured in hertz (Hz), or cycles per second. The waveform control below illustrates the difference conceptually; real power systems have additional characteristics and hazards.</p>
+      <div class="concept-tags"><span class="concept-tag">AC</span><span class="concept-tag">DC</span><span class="concept-tag">Frequency</span><span class="concept-tag">Waveform</span></div>`,
+    code: `from math import sin, pi
+
+peak_voltage = 120
+phase_degrees = 90
+phase_radians = phase_degrees * pi / 180
+instantaneous = peak_voltage * sin(phase_radians)
+
+print(f"Instantaneous value: {instantaneous:.1f} V")
+print("AC polarity changes over each cycle.")`,
+    output: `Instantaneous value: 120.0 V
+AC polarity changes over each cycle.`,
+    interactive: {
+      type: "electrical-waveform",
+      description: "Switch between an illustrative DC level and an AC sine wave, then adjust the phase.",
+      peak: 120
+    },
+    quiz: [
+      { q: "What is the defining behavior of direct current in a simple source model?", opts: ["Its polarity stays fixed", "Its frequency is always 60 Hz", "It has no voltage", "Its direction reverses every cycle"], answer: 0, ok: "Correct. DC maintains a fixed polarity in the simple model.", bad: "DC maintains fixed polarity; AC periodically reverses direction." },
+      { q: "A frequency of 60 Hz means how many cycles per second?", opts: ["6", "60", "600", "0.6"], answer: 1, ok: "Correct. One hertz means one cycle per second.", bad: "Hertz is cycles per second, so 60 Hz is 60 cycles each second." }
+    ]
+  },
+  {
+    title: "Tools and Materials",
+    icon: "fas fa-tools",
+    tag: "Electrician / Lesson 6 of 10",
+    filename: "tools_reference.py",
+    explanation: `
+      <p>Electricians use tools selected for the task, the conductor or material involved, and the work environment. A multimeter can measure electrical quantities when used correctly; wire strippers remove insulation, and pliers support gripping or cutting tasks.</p>
+      <p>Tool selection, inspection, ratings, and training matter. This matching activity is conceptual and does not replace manufacturer instructions or qualified practice.</p>
+      <div class="concept-tags"><span class="concept-tag">Multimeter</span><span class="concept-tag">Wire Strippers</span><span class="concept-tag">Tool Ratings</span></div>`,
+    code: `tool_for_task = {
+    "measure voltage": "appropriately rated multimeter",
+    "remove insulation": "wire strippers",
+    "check a hand tool": "inspect condition and rating",
+}
+
+for task, tool in tool_for_task.items():
+    print(f"{task}: {tool}")`,
+    output: `measure voltage: appropriately rated multimeter
+remove insulation: wire strippers
+check a hand tool: inspect condition and rating`,
+    interactive: {
+      type: "tool-matcher",
+      description: "Choose the best general tool for each training task.",
+      tasks: [
+        { task: "Measure voltage in an approved training setup", answer: "meter", explanation: "Use an appropriately rated multimeter, following its manual and the training procedure." },
+        { task: "Remove insulation from a conductor", answer: "strippers", explanation: "Wire strippers are designed to remove insulation without using an unsuitable cutting edge." },
+        { task: "Cut and grip wire in a supervised practice task", answer: "pliers", explanation: "Select pliers suited to the task, inspect them, and use only as instructed." }
+      ],
+      options: [
+        { value: "meter", label: "Appropriately rated multimeter" },
+        { value: "strippers", label: "Wire strippers" },
+        { value: "pliers", label: "Suitable pliers" }
+      ]
+    },
+    quiz: [
+      { q: "Which tool is designed to remove insulation from a conductor?", opts: ["Wire strippers", "A voltage tester used as a cutter", "A conduit bender", "A tape measure"], answer: 0, ok: "Correct. Wire strippers are designed for removing insulation.", bad: "Wire strippers are designed for this task." },
+      { q: "What should be considered before using a meter?", opts: ["Only its color", "Its rating, condition, instructions, and the procedure", "Whether it is the newest model", "Nothing if the display turns on"], answer: 1, ok: "Correct. Rating, condition, instructions, and procedure all matter.", bad: "Always consider the meter's rating and condition and follow its instructions and procedure." }
+    ]
+  },
+  {
+    title: "Transformers",
+    icon: "fas fa-charging-station",
+    tag: "Electrician / Lesson 7 of 10",
+    filename: "transformer_ratio.py",
+    explanation: `
+      <p>An ideal transformer transfers energy between AC circuits through electromagnetic induction. Its voltage ratio follows its turns ratio: <code>Vs / Vp = Ns / Np</code>, where <em>N</em> is the number of winding turns.</p>
+      <p>This ideal model ignores losses and other equipment details. Transformer calculations in this lesson are for theory only—not installation or equipment selection.</p>
+      <div class="concept-tags"><span class="concept-tag">Electromagnetic Induction</span><span class="concept-tag">Turns Ratio</span><span class="concept-tag">AC</span></div>`,
+    code: `primary_voltage = 480
+primary_turns = 1200
+secondary_turns = 300
+
+secondary_voltage = (
+    primary_voltage * secondary_turns / primary_turns
+)
+print(f"Ideal secondary voltage: {secondary_voltage:.0f} V")`,
+    output: `Ideal secondary voltage: 120 V`,
+    interactive: {
+      type: "electrical-calculator",
+      description: "Estimate ideal secondary voltage from the primary voltage and turns ratio.",
+      formula: "transformer-voltage",
+      fields: [
+        { label: "Primary voltage", value: 480, min: 1, max: 10000, step: 1, unit: "V" },
+        { label: "Primary turns", value: 1200, min: 1, max: 10000, step: 1, unit: "turns" },
+        { label: "Secondary turns", value: 300, min: 1, max: 10000, step: 1, unit: "turns" }
+      ],
+      result: { label: "Ideal secondary voltage", unit: "V" }
+    },
+    quiz: [
+      { q: "In an ideal transformer, what determines the voltage ratio?", opts: ["The turns ratio", "Wire color", "The enclosure size", "The AC frequency alone"], answer: 0, ok: "Correct. The ideal voltage ratio equals the winding turns ratio.", bad: "The ideal transformer voltage ratio is determined by the turns ratio." },
+      { q: "A transformer has fewer turns on its secondary than its primary. In the ideal model, what happens to secondary voltage?", opts: ["It steps down", "It steps up", "It becomes DC", "It stays exactly the same in all cases"], answer: 0, ok: "Correct. Fewer secondary turns means a lower secondary voltage in the ideal model.", bad: "With fewer secondary turns, the ideal secondary voltage is lower." }
+    ]
+  },
+  {
+    title: "Wire Sizing and Voltage Drop",
+    icon: "fas fa-ruler",
+    tag: "Electrician / Lesson 8 of 10",
+    filename: "voltage_drop.py",
+    explanation: `
+      <p>Conductor selection depends on more than a single current value. Ampacity tables, conductor material, insulation temperature rating, ambient temperature, installation conditions, terminations, and applicable code rules all matter.</p>
+      <p>The activity estimates voltage drop for a simple two-conductor loop using a supplied resistance-per-distance value. It is not a wire-sizing recommendation; use current code tables and qualified review for real designs.</p>
+      <div class="concept-tags"><span class="concept-tag">Ampacity</span><span class="concept-tag">AWG</span><span class="concept-tag">Voltage Drop</span><span class="concept-tag">Code Tables</span></div>`,
+    code: `one_way_length_ft = 40
+current_a = 10
+resistance_ohms_per_1000_ft = 1.93
+
+loop_length_ft = 2 * one_way_length_ft
+drop_v = loop_length_ft * current_a * resistance_ohms_per_1000_ft / 1000
+print(f"Estimated drop: {drop_v:.2f} V")`,
+    output: `Estimated drop: 1.54 V`,
+    interactive: {
+      type: "electrical-calculator",
+      description: "Estimate loop voltage drop using the entered conductor resistance. This is not a conductor sizing tool.",
+      formula: "voltage-drop",
+      fields: [
+        { label: "One-way length", value: 40, min: 1, max: 1000, step: 1, unit: "ft" },
+        { label: "Current", value: 10, min: 0.1, max: 200, step: 0.1, unit: "A" },
+        { label: "Resistance per 1,000 ft", value: 1.93, min: 0.01, max: 100, step: 0.01, unit: "Ω" }
+      ],
+      result: { label: "Estimated loop voltage drop", unit: "V" }
+    },
+    quiz: [
+      { q: "Why is this simple voltage-drop estimate not enough to select a conductor for an installation?", opts: ["It ignores all code, installation, temperature, and termination factors", "It uses arithmetic", "It reports volts", "It assumes a loop"], answer: 0, ok: "Correct. Real conductor selection must account for multiple installation and code factors.", bad: "A real selection requires code tables and factors such as material, temperature, installation, and terminations." },
+      { q: "Which reference should guide real conductor ampacity selection?", opts: ["A single classroom example", "Applicable code tables and qualified review", "A guess based on wire color", "A generic online calculator alone"], answer: 1, ok: "Correct. Apply the locally adopted code and qualified review.", bad: "Use applicable adopted-code tables and qualified review rather than relying on a simplified example." }
+    ]
+  },
+  {
+    title: "Motors and Generators",
+    icon: "fas fa-cogs",
+    tag: "Electrician / Lesson 9 of 10",
+    filename: "motor_power.py",
+    explanation: `
+      <p>An electric motor converts electrical energy into mechanical energy; a generator converts mechanical energy into electrical energy. Both involve magnetic fields and moving conductors or changing fields.</p>
+      <p>This simple DC example estimates output power as input voltage multiplied by current and efficiency. AC motor calculations also require factors such as power factor and phase, so this estimate should not be applied to AC equipment.</p>
+      <div class="concept-tags"><span class="concept-tag">Motor</span><span class="concept-tag">Generator</span><span class="concept-tag">Efficiency</span><span class="concept-tag">Power</span></div>`,
+    code: `voltage = 120
+current = 8
+efficiency = 0.85
+
+input_power = voltage * current
+estimated_output = input_power * efficiency
+print(f"Input power:  {input_power:.0f} W")
+print(f"Output power: {estimated_output:.0f} W")`,
+    output: `Input power:  960 W
+Output power: 816 W`,
+    interactive: {
+      type: "electrical-calculator",
+      description: "Explore a simplified DC motor power estimate. AC motor calculations need additional factors.",
+      formula: "motor-output",
+      fields: [
+        { label: "DC voltage", value: 120, min: 1, max: 1000, step: 1, unit: "V" },
+        { label: "Current", value: 8, min: 0.1, max: 200, step: 0.1, unit: "A" },
+        { label: "Efficiency", value: 85, min: 1, max: 100, step: 1, unit: "%" }
+      ],
+      result: { label: "Estimated mechanical output", unit: "W" }
+    },
+    quiz: [
+      { q: "What does a motor primarily convert?", opts: ["Electrical energy to mechanical energy", "Mechanical energy to electrical energy", "Heat to resistance", "AC to code"], answer: 0, ok: "Correct. A motor converts electrical energy into mechanical energy.", bad: "A motor converts electrical energy into mechanical energy." },
+      { q: "Why does an AC motor calculation need more information than this simple DC estimate?", opts: ["AC calculations can include power factor and phase", "AC has no current", "Efficiency is always 100%", "Voltage cannot be measured"], answer: 0, ok: "Correct. AC calculations can require power factor and phase information.", bad: "AC motor calculations can require additional factors such as power factor and phase." }
+    ]
+  },
+  {
+    title: "Grounding and Bonding",
+    icon: "fas fa-bolt",
+    tag: "Electrician / Lesson 10 of 10",
+    filename: "grounding_review.py",
+    explanation: `
+      <p><strong>Grounding</strong> connects parts of an electrical system to earth as required by the design and applicable rules. <strong>Bonding</strong> electrically connects conductive parts to help create an effective fault-current path.</p>
+      <p>Grounding and bonding are related but distinct concepts. The correct arrangement depends on the system and adopted code; this overview is not a wiring procedure.</p>
+      <div class="concept-tags"><span class="concept-tag">Grounding</span><span class="concept-tag">Bonding</span><span class="concept-tag">Fault Path</span></div>`,
+    code: `concepts = {
+    "grounding": "system connection to earth as designed",
+    "bonding": "electrical continuity between conductive parts",
+    "purpose": "follow the applicable design and code",
+}
+
+for concept, meaning in concepts.items():
+    print(f"{concept}: {meaning}")`,
+    output: `grounding: system connection to earth as designed
+bonding: electrical continuity between conductive parts
+purpose: follow the applicable design and code`,
+    interactive: {
+      type: "electrical-checklist",
+      description: "Review the concepts without designing or modifying a real installation.",
+      items: [
+        "Distinguish grounding from bonding rather than treating the terms as interchangeable.",
+        "Understand that bonding supports continuity between conductive parts.",
+        "Refer to the applicable system design and locally adopted code.",
+        "Have installation questions reviewed by a qualified professional or the AHJ."
+      ],
+      completion: "Concept review complete. Real grounding and bonding work must follow the approved design and applicable code."
+    },
+    quiz: [
+      { q: "Which statement best distinguishes grounding from bonding?", opts: ["They are always identical", "Grounding relates to an earth connection; bonding connects conductive parts", "Bonding is only labeling", "Grounding is only for DC"], answer: 1, ok: "Correct. They are related but distinct concepts.", bad: "Grounding and bonding have different roles and should not be treated as interchangeable." },
+      { q: "What should guide grounding and bonding details for a real installation?", opts: ["A generic diagram", "The applicable system design and locally adopted code", "A classroom calculator", "Wire color alone"], answer: 1, ok: "Correct. Follow the design and adopted requirements, with qualified review.", bad: "Use the applicable design and locally adopted code with qualified review." }
+    ]
+  }
+];
+
+const LEARNING_TRACKS = {
+  "computer-science": {
+    title: "Computer Science",
+    icon: "fas fa-laptop-code",
+    description: "Interactive lessons covering the fundamentals of programming.",
+    lessons: COMPUTER_SCIENCE_LESSONS
+  },
+  electrician: {
+    title: "Electrician",
+    icon: "fas fa-bolt",
+    description: "Interactive lessons in electrical theory, circuits, safety, and tools.",
+    lessons: ELECTRICIAN_LESSONS
+  }
+};
+
 /* ============================================================
    App state
    ============================================================ */
+let currentTrack = "computer-science";
+let LESSONS = LEARNING_TRACKS[currentTrack].lessons;
 let currentIdx = 0;
-const completed = new Set();
+const completedByTrack = {
+  "computer-science": new Set(),
+  electrician: new Set()
+};
+let completed = completedByTrack[currentTrack];
 
 /* ============================================================
    Sidebar rendering
@@ -1865,6 +2397,33 @@ function renderNav() {
   document.getElementById('progressBar').style.width =
     (completed.size / LESSONS.length * 100) + '%';
 }
+
+function activateTrack(trackName, updateHash) {
+  const track = LEARNING_TRACKS[trackName];
+  if (!track) return;
+
+  currentTrack = trackName;
+  LESSONS = track.lessons;
+  completed = completedByTrack[trackName];
+  currentIdx = 0;
+  document.getElementById('trackTitle').innerHTML =
+    `<i class="${track.icon}" aria-hidden="true"></i> ${track.title}`;
+  document.getElementById('trackDescription').textContent = track.description;
+  document.getElementById('curriculumTitle').textContent = `${track.title} Curriculum`;
+  document.getElementById('completionMessage').textContent =
+    `You've completed all ${LESSONS.length} ${track.title} lessons. Keep building and stay curious!`;
+  document.getElementById('completionBanner').style.display = 'none';
+  document.querySelectorAll('.learning-category-card').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.track === trackName));
+  });
+  if (updateHash) history.replaceState(null, '', `#${trackName}`);
+  renderNav();
+  renderLesson(0);
+}
+
+window.switchTrack = function (trackName) {
+  activateTrack(trackName, true);
+};
 
 /* ============================================================
    Main lesson rendering
@@ -1889,7 +2448,8 @@ function applyCodeHighlighting() {
 function renderLesson(idx) {
   const l = LESSONS[idx];
 
-  document.getElementById('lessonBreadcrumb').textContent = l.tag;
+  document.getElementById('lessonBreadcrumb').textContent =
+    `${LEARNING_TRACKS[currentTrack].title} / Lesson ${idx + 1} of ${LESSONS.length}`;
   document.getElementById('lessonTitle').innerHTML =
     `<i class="${l.icon}"></i> ${l.title}`;
   const explanationEl = document.getElementById('lessonExplanation');
@@ -1950,9 +2510,180 @@ function renderInteractive(cfg) {
     'class-vis':      renderClassVis,
     'search-vis':     renderSearchVis,
     'practical-vis':  renderPracticalVis,
+    'electrical-calculator': renderElectricalCalculator,
+    'electrical-checklist':  renderElectricalChecklist,
+    'electrical-waveform':   renderElectricalWaveform,
+    'tool-matcher':          renderToolMatcher,
   };
   const fn = handlers[cfg.type];
   if (fn) fn(zone, cfg);
+}
+
+function renderElectricalCalculator(zone, cfg) {
+  const fieldMarkup = cfg.fields.map((field, i) => `
+    <label class="electrical-field">
+      ${field.label} (${field.unit})
+      <input type="number" id="electricalField${i}" value="${field.value}"
+             min="${field.min}" max="${field.max}" step="${field.step}">
+    </label>`).join('');
+  zone.innerHTML = `
+    <p style="color:var(--text-secondary);font-size:.87rem;">${cfg.description}</p>
+    <div class="electrical-field-grid">${fieldMarkup}</div>
+    <div class="electrical-result" id="electricalResult" aria-live="polite"></div>
+    <p class="electrical-feedback" id="electricalFeedback"></p>`;
+
+  function update() {
+    const values = cfg.fields.map((field, i) => {
+      const input = document.getElementById(`electricalField${i}`);
+      const value = Number(input.value);
+      return Number.isFinite(value) && value >= field.min && value <= field.max ? value : null;
+    });
+    const result = document.getElementById('electricalResult');
+    const feedback = document.getElementById('electricalFeedback');
+    if (values.some(value => value === null)) {
+      result.innerHTML = '';
+      feedback.textContent = 'Enter a value within each field’s displayed range.';
+      return;
+    }
+
+    const [first, second, third] = values;
+    let results;
+    switch (cfg.formula) {
+      case 'current':
+        results = [{ label: cfg.result.label, value: first / second, unit: cfg.result.unit }];
+        break;
+      case 'resistor-comparison':
+        results = [
+          { label: 'Equivalent in series', value: first + second, unit: 'Ω' },
+          { label: 'Equivalent in parallel', value: (first * second) / (first + second), unit: 'Ω' }
+        ];
+        break;
+      case 'transformer-voltage':
+        results = [{ label: cfg.result.label, value: first * third / second, unit: cfg.result.unit }];
+        break;
+      case 'voltage-drop':
+        results = [{ label: cfg.result.label, value: 2 * first * second * third / 1000, unit: cfg.result.unit }];
+        break;
+      case 'motor-output':
+        results = [{ label: cfg.result.label, value: first * second * third / 100, unit: cfg.result.unit }];
+        break;
+      default:
+        throw new Error(`Unknown electrical calculator formula: ${cfg.formula}`);
+    }
+
+    result.innerHTML = results.map(item => `
+      <div class="electrical-result-item">
+        ${item.label}
+        <strong>${item.value.toFixed(2)} ${item.unit}</strong>
+      </div>`).join('');
+    feedback.textContent = '';
+  }
+
+  zone.querySelectorAll('input').forEach(input => input.addEventListener('input', update));
+  update();
+}
+
+function renderElectricalChecklist(zone, cfg) {
+  zone.innerHTML = `
+    <p style="color:var(--text-secondary);font-size:.87rem;">${cfg.description}</p>
+    <div class="electrical-checklist">
+      ${cfg.items.map((item, i) => `
+        <label><input type="checkbox" id="electricalCheck${i}"><span>${item}</span></label>`).join('')}
+    </div>
+    <p class="electrical-feedback" id="electricalChecklistFeedback" aria-live="polite">
+      Review each point to complete this knowledge check.
+    </p>`;
+
+  function update() {
+    const checked = cfg.items.filter((_, i) => document.getElementById(`electricalCheck${i}`).checked).length;
+    const feedback = document.getElementById('electricalChecklistFeedback');
+    feedback.textContent = checked === cfg.items.length
+      ? cfg.completion
+      : `${checked} of ${cfg.items.length} points reviewed.`;
+  }
+
+  zone.querySelectorAll('input').forEach(input => input.addEventListener('change', update));
+}
+
+function renderElectricalWaveform(zone, cfg) {
+  zone.innerHTML = `
+    <p style="color:var(--text-secondary);font-size:.87rem;">${cfg.description}</p>
+    <div class="electrical-field-grid">
+      <label class="electrical-field">Signal
+        <select id="waveformType">
+          <option value="ac">Alternating current (AC)</option>
+          <option value="dc">Direct current (DC)</option>
+        </select>
+      </label>
+      <label class="electrical-field">Phase angle
+        <input type="range" id="waveformPhase" min="0" max="360" step="15" value="90">
+      </label>
+    </div>
+    <svg class="electrical-waveform" viewBox="0 0 520 180" role="img" aria-label="Illustrative AC or DC waveform">
+      <line class="axis" x1="20" y1="90" x2="500" y2="90"></line>
+      <line class="axis" x1="20" y1="20" x2="20" y2="160"></line>
+      <path class="signal" id="waveformSignal"></path>
+      <circle class="signal-dot" id="waveformDot" r="6"></circle>
+    </svg>
+    <p class="electrical-feedback" id="waveformFeedback" aria-live="polite"></p>`;
+
+  function update() {
+    const type = document.getElementById('waveformType').value;
+    const phase = Number(document.getElementById('waveformPhase').value) * Math.PI / 180;
+    const amplitude = cfg.peak;
+    const points = [];
+    for (let i = 0; i <= 80; i++) {
+      const x = 20 + i * 6;
+      const signal = type === 'ac' ? Math.sin((i / 80) * 2 * Math.PI + phase) : 1;
+      const y = 90 - signal * 55;
+      points.push(`${i === 0 ? 'M' : 'L'} ${x} ${y}`);
+    }
+    document.getElementById('waveformSignal').setAttribute('d', points.join(' '));
+    const dotSignal = type === 'ac' ? Math.sin(phase) : 1;
+    document.getElementById('waveformDot').setAttribute('cx', '260');
+    document.getElementById('waveformDot').setAttribute('cy', String(90 - dotSignal * 55));
+    document.getElementById('waveformFeedback').textContent = type === 'ac'
+      ? `Illustrative AC value at ${document.getElementById('waveformPhase').value}°: ${(amplitude * dotSignal).toFixed(1)} V. Polarity changes through the cycle.`
+      : `Illustrative DC level: ${amplitude.toFixed(1)} V with fixed polarity in this simple model.`;
+  }
+
+  zone.querySelectorAll('input').forEach(input => input.addEventListener('input', update));
+  document.getElementById('waveformType').addEventListener('change', update);
+  update();
+}
+
+function renderToolMatcher(zone, cfg) {
+  zone.innerHTML = `
+    <p style="color:var(--text-secondary);font-size:.87rem;">${cfg.description}</p>
+    <div class="electrical-field-grid">
+      <label class="electrical-field">Training task
+        <select id="toolTask">
+          ${cfg.tasks.map((item, i) => `<option value="${i}">${item.task}</option>`).join('')}
+        </select>
+      </label>
+      <label class="electrical-field">Choose a tool
+        <select id="toolChoice">
+          <option value="">Select a tool</option>
+          ${cfg.options.map(option => `<option value="${option.value}">${option.label}</option>`).join('')}
+        </select>
+      </label>
+    </div>
+    <p class="tool-match-feedback" id="toolMatchFeedback" aria-live="polite">Choose a task and a tool to see the explanation.</p>`;
+
+  function update() {
+    const task = cfg.tasks[Number(document.getElementById('toolTask').value)];
+    const choice = document.getElementById('toolChoice').value;
+    const feedback = document.getElementById('toolMatchFeedback');
+    if (!choice) {
+      feedback.textContent = 'Choose a tool to see the explanation.';
+      return;
+    }
+    feedback.textContent = choice === task.answer
+      ? `Good match. ${task.explanation}`
+      : `Try another tool. ${task.explanation}`;
+  }
+
+  zone.querySelectorAll('select').forEach(select => select.addEventListener('change', update));
 }
 
 /* ──────────────────────────────────────────────────────────
@@ -2669,6 +3400,7 @@ window.answerQuiz = function (qi, oi) {
    ============================================================ */
 window.gotoLesson = function (idx) {
   currentIdx = idx;
+  document.getElementById('completionBanner').style.display = 'none';
   renderNav();
   renderLesson(idx);
 };
@@ -2682,6 +3414,8 @@ window.changeLesson = function (dir) {
   if (next >= LESSONS.length) {
     // All done — update nav/progress and show banner
     renderNav();
+    document.getElementById('completionMessage').textContent =
+      `You've completed all ${LESSONS.length} ${LEARNING_TRACKS[currentTrack].title} lessons. Keep building and stay curious!`;
     document.getElementById('completionBanner').style.display = 'flex';
     document.getElementById('completionBanner')
       .scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2695,8 +3429,10 @@ window.changeLesson = function (dir) {
    Bootstrap
    ============================================================ */
 (function init() {
-  renderNav();
-  renderLesson(0);
+  const initialTrack = window.location.hash === '#electrician'
+    ? 'electrician'
+    : 'computer-science';
+  activateTrack(initialTrack, false);
 })();
 </script>
 

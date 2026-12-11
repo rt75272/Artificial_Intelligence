@@ -16,7 +16,7 @@ import traceback
 from typing import Optional
 
 import numpy as np
-from flask import Flask, jsonify, render_template, request, send_file
+from flask import Flask, jsonify, redirect, render_template, request, send_file, url_for
 from PIL import Image
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import LinearRegression
@@ -393,8 +393,8 @@ def learn():
 
 @app.route('/learn-electrician')
 def learn_electrician():
-    """Render the electrician apprenticeship learning page."""
-    return render_template('learn_electrician.html')
+    """Redirect the legacy electrician landing page to its Learn category."""
+    return redirect(url_for('learn') + '#electrician')
 
 @app.route('/learn-electrician/<topic>')
 def learn_electrician_topic(topic):
