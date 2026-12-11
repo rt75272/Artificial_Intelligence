@@ -1,0 +1,232 @@
+.about-hero {
+    padding: 6rem 0;
+}
+
+.about-hero-kicker {
+    margin-bottom: 1rem;
+    color: #d3f66b;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.about-hero .page-subtitle {
+    max-width: 720px;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+}
+
+.about-hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.about-hero-links a {
+    color: #fff;
+    font-weight: 700;
+    text-underline-offset: 0.3em;
+}
+
+.about-story,
+.about-experience,
+.about-work,
+.about-education,
+.about-caped {
+    padding: 5.5rem 0;
+    color: var(--text-primary);
+}
+
+.about-story,
+.about-work,
+.about-caped {
+    background: var(--paper);
+}
+
+.about-experience,
+.about-education {
+    background: var(--surface);
+}
+
+.about-story-grid,
+.about-education-grid,
+.about-caped-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 6vw, 5rem);
+}
+
+.about-eyebrow,
+.about-item-label {
+    margin-bottom: 0.9rem;
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+}
+
+.about-story h2,
+.about-section-heading h2,
+.about-education h2,
+.about-caped h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+}
+
+.about-story-copy p,
+.about-section-heading > p:last-child,
+.about-education-grid > div > p:last-child,
+.about-caped-panel > div > p:not(.about-eyebrow) {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+}
+
+.about-story-copy p + p {
+    margin-top: 1rem;
+}
+
+.about-text-link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: var(--text-primary);
+    font-weight: 700;
+    text-underline-offset: 0.25em;
+}
+
+.about-principles,
+.about-work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+}
+
+.about-principles article,
+.about-work-card {
+    padding: 1.75rem;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+}
+
+.about-principles span,
+.about-work-card > span {
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.about-principles h3,
+.about-work-card h3 {
+    margin: 1rem 0 0.65rem;
+    font-size: 1.2rem;
+}
+
+.about-principles p,
+.about-work-card p,
+.about-experience-item > p,
+.about-experience-item > div > p:last-child {
+    color: var(--text-secondary);
+}
+
+.about-section-heading {
+    max-width: 750px;
+}
+
+.about-section-heading > p:last-child,
+.about-education-grid > div > p:last-child {
+    margin-top: 1rem;
+}
+
+.about-experience-list {
+    margin-top: 3rem;
+    border-top: 1px solid var(--line);
+}
+
+.about-experience-item {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 2rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.about-experience-item h3 {
+    font-size: 1.25rem;
+}
+
+.about-experience-item .about-item-label {
+    margin-bottom: 0.4rem;
+}
+
+.about-work-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 240px;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.about-work-card:hover {
+    border-color: var(--text-secondary);
+    transform: translateY(-3px);
+}
+
+.about-work-card strong {
+    margin-top: auto;
+    padding-top: 1.5rem;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.about-education-list {
+    list-style: none;
+    border-top: 1px solid var(--line);
+}
+
+.about-education-list li {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.about-education-list span {
+    color: var(--text-secondary);
+}
+
+.about-caped-panel {
+    padding: clamp(2rem, 5vw, 3.5rem);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--surface);
+}
+
+@media (max-width: 768px) {
+    .about-hero,
+    .about-story,
+    .about-experience,
+    .about-work,
+    .about-education,
+    .about-caped {
+        padding: 4rem 0;
+    }
+
+    .about-story-grid,
+    .about-education-grid,
+    .about-caped-panel,
+    .about-principles,
+    .about-work-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .about-experience-item {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+}

@@ -2,48 +2,151 @@
 
 {% block title %}About - Ryan Thompson{% endblock %}
 
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+{% endblock %}
+
 {% block content %}
-<section class="page-header">
+<section class="page-header about-hero">
     <div class="container">
+        <p class="about-hero-kicker">SOFTWARE / DATA / PROBLEM SOLVING</p>
         <h1 class="page-title">About Me</h1>
-        <p class="page-subtitle">Developer & AI Enthusiast</p>
+        <p class="page-subtitle">I'm Ryan Thompson, a developer who enjoys turning data and ideas into useful, understandable tools.</p>
+        <div class="about-hero-links">
+            <a href="#experience">Explore my experience <span aria-hidden="true">↓</span></a>
+        </div>
     </div>
 </section>
 
-<section class="about-content">
+<section class="about-story" aria-labelledby="about-story-title">
     <div class="container">
-        <div class="content-grid">
-            <div class="content-text">
-                <h2>Background</h2>
-                <p>
-                    I hold a Master of Science in Artificial Intelligence and Machine Learning, a Bachelor of Science in Computer Science, 
-                    a Data Science Certificate, along with a Cyber Security Certificate.
-                </p>
-
-                <h2>What I Do</h2>
-                <p>
-                    I build interactive web applications and machine learning projects. This site showcases
-                    practical examples of AI concepts through demonstrations and other pursuits.
-                </p>
-
-                <h2>Interests</h2>
-                <p>
-                    I'm interested in machine learning, web development, and learning.
-                    I enjoy experimenting with new technologies and building proof-of-concept demos.
-                </p>
+        <div class="about-story-grid">
+            <div>
+                <p class="about-eyebrow">THE SHORT VERSION</p>
+                <h2 id="about-story-title">Curious about the data.<br>Focused on the people using it.</h2>
             </div>
-            <div class="content-visual">
-                <div class="about-image">
-                    <div class="ai-visualization">
-                        <div class="data-flow">
-                            <div class="flow-item">Data</div>
-                            <div class="flow-arrow">→</div>
-                            <div class="flow-item">Model</div>
-                            <div class="flow-arrow">→</div>
-                            <div class="flow-item">Results</div>
-                        </div>
-                    </div>
-                </div>
+            <div class="about-story-copy">
+                <p>
+                    My path spans data curation, software development, research, quality assurance, and operations.
+                    Across those experiences, I've learned that useful analysis starts with thoughtful preparation
+                    and ends with results people can act on.
+                </p>
+                <p>
+                    I'm interested in bringing that perspective to CapEd's Data Engineer I role: helping the team
+                    maintain reliable data, support reporting needs, and make information more useful to the people
+                    serving members.
+                </p>
+                <a class="about-text-link" href="{{ url_for('home') }}#data-engineer-fit">See my CapEd role spotlight <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+        <div class="about-principles" aria-label="My approach">
+            <article>
+                <span>01 / PREPARE</span>
+                <h3>Start with trustworthy data</h3>
+                <p>Pay attention to quality, consistency, and anomalies before drawing conclusions.</p>
+            </article>
+            <article>
+                <span>02 / UNDERSTAND</span>
+                <h3>Connect work to the need</h3>
+                <p>Consider the question behind the data and make results useful for the people who need them.</p>
+            </article>
+            <article>
+                <span>03 / IMPROVE</span>
+                <h3>Build, test, and learn</h3>
+                <p>Use feedback, careful testing, and collaboration to make solutions more dependable.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="about-experience" id="experience" aria-labelledby="about-experience-title">
+    <div class="container">
+        <div class="about-section-heading">
+            <p class="about-eyebrow">RELEVANT EXPERIENCE</p>
+            <h2 id="about-experience-title">A practical foundation for data work.</h2>
+            <p>Each role has shaped how I prepare information, solve problems, and work with others.</p>
+        </div>
+        <div class="about-experience-list">
+            <article class="about-experience-item">
+                <div><p class="about-item-label">DATA QUALITY</p><h3>AI Data Moderator</h3><p>Augmodo</p></div>
+                <p>Gathered, annotated, and curated datasets for computer vision models. Applied quality controls and preprocessing to address anomalies and align data with planograms.</p>
+            </article>
+            <article class="about-experience-item">
+                <div><p class="about-item-label">SOFTWARE &amp; DELIVERY</p><h3>Web Developer</h3><p>Contract</p></div>
+                <p>Built web applications and REST APIs for data collection and interactive tools, managing development, troubleshooting, and client delivery.</p>
+            </article>
+            <article class="about-experience-item">
+                <div><p class="about-item-label">RESEARCH &amp; DATA</p><h3>Research Assistant</h3><p>Boise State University</p></div>
+                <p>Managed biomedical image datasets and model-training pipelines, and worked on machine learning methods for image segmentation.</p>
+            </article>
+            <article class="about-experience-item">
+                <div><p class="about-item-label">TESTING &amp; TEAMWORK</p><h3>Testing Associate</h3><p>Lionbridge Games</p></div>
+                <p>Partnered with software engineers on quality assurance, validation, and bug resolution for interactive software updates.</p>
+            </article>
+            <article class="about-experience-item">
+                <div><p class="about-item-label">ANALYSIS &amp; OPERATIONS</p><h3>Operations Manager</h3><p>Performance Bicycles</p></div>
+                <p>Analyzed seasonal purchasing data and repair trends to build predictive inventory models and support operational decisions.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="about-work" aria-labelledby="about-work-title">
+    <div class="container">
+        <div class="about-section-heading">
+            <p class="about-eyebrow">SEE THE WORK</p>
+            <h2 id="about-work-title">Explore the ideas in action.</h2>
+            <p>These portfolio demos are simulations, not production reporting systems, but show how I make data concepts interactive.</p>
+        </div>
+        <div class="about-work-grid">
+            <a class="about-work-card" href="{{ url_for('fab_yield_intelligence_demo') }}">
+                <span>01 / FORECASTING</span>
+                <h3>Fab Yield Intelligence</h3>
+                <p>Adjust simulated process inputs and explore a yield forecast, risk level, and contributing factors.</p>
+                <strong>Try the demo <span aria-hidden="true">↗</span></strong>
+            </a>
+            <a class="about-work-card" href="{{ url_for('home') }}#home-cluster-title">
+                <span>02 / DATA EXPLORATION</span>
+                <h3>K-means clustering</h3>
+                <p>Change the number of groups and watch an algorithm find patterns in a set of observations.</p>
+                <strong>Explore clustering <span aria-hidden="true">↗</span></strong>
+            </a>
+            <a class="about-work-card" href="{{ url_for('projects') }}">
+                <span>03 / INTERACTIVE SOFTWARE</span>
+                <h3>More projects</h3>
+                <p>Browse the interactive applications and experiments I've built to explain technical ideas.</p>
+                <strong>View all demos <span aria-hidden="true">↗</span></strong>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="about-education" aria-labelledby="about-education-title">
+    <div class="container about-education-grid">
+        <div>
+            <p class="about-eyebrow">EDUCATION</p>
+            <h2 id="about-education-title">A foundation for continuous learning.</h2>
+            <p>My studies have given me a foundation in computing, data science, and machine learning that I continue to apply through hands-on work.</p>
+        </div>
+        <ul class="about-education-list">
+            <li><strong>Master of Science</strong><span>Artificial Intelligence and Machine Learning · Colorado State University Global</span></li>
+            <li><strong>Bachelor of Science</strong><span>Computer Science · Boise State University</span></li>
+            <li><strong>Certificate in Data Science</strong><span>Boise State University</span></li>
+            <li><strong>Graduate Certificate in Cyber Security</strong><span>Colorado State University Global</span></li>
+        </ul>
+    </div>
+</section>
+
+<section class="about-caped" aria-labelledby="about-caped-title">
+    <div class="container">
+        <div class="about-caped-panel">
+            <div>
+                <p class="about-eyebrow">WHY CAPED</p>
+                <h2 id="about-caped-title">Good data supports better member experiences.</h2>
+            </div>
+            <div>
+                <p>CapEd's emphasis on being empowered, professional, innovative, and collaborative resonates with how I want to contribute. I'd welcome the opportunity to learn from the team, communicate clearly, and support dependable data and reporting that helps colleagues serve members.</p>
+                <a href="mailto:rt75272@gmail.com" class="about-text-link">Get in touch <span aria-hidden="true">↗</span></a>
             </div>
         </div>
     </div>
@@ -69,9 +172,6 @@
             <div class="resume-actions">
                 <a href="{{ url_for('resume') }}" target="_blank" rel="noopener" class="btn btn-primary">
                     <i class="fas fa-file-pdf"></i> Open Resume
-                </a>
-                <a href="{{ url_for('resume') }}" download class="btn btn-secondary btn-secondary-dark">
-                    <i class="fas fa-download"></i> Download PDF
                 </a>
             </div>
         </div>

@@ -4001,6 +4001,16 @@ html:not([data-theme]) .footer {
     max-width: 32rem;
 }
 
+.role-fit-intro > p + p {
+    margin-top: 1rem;
+}
+
+.role-fit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+}
+
 .role-fit-resume,
 .role-fit-detail a {
     display: inline-block;
@@ -4011,6 +4021,24 @@ html:not([data-theme]) .footer {
 
 .role-fit-resume {
     margin-top: 1.5rem;
+}
+
+.role-fit-note {
+    margin-top: 2rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+}
+
+.role-fit-note strong {
+    color: var(--text-primary);
+}
+
+.role-fit-note p {
+    margin-top: 0.4rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
 }
 
 .role-fit-item {
@@ -4062,6 +4090,14 @@ html:not([data-theme]) .footer {
 .role-fit-detail {
     padding: 0 2rem 1.4rem;
     color: var(--text-secondary);
+}
+
+.role-fit-detail p + p {
+    margin-top: 0.75rem;
+}
+
+.role-fit-detail strong {
+    color: var(--text-primary);
 }
 
 .role-fit-detail a {
