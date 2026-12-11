@@ -3970,6 +3970,114 @@ html:not([data-theme]) .footer {
     }
 }
 
+.role-fit {
+    padding: 6rem 0;
+    background: var(--paper);
+}
+
+.role-fit-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2.5rem, 7vw, 6rem);
+}
+
+.role-fit-eyebrow {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin-bottom: 1rem;
+}
+
+.role-fit-intro h2 {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.25rem;
+}
+
+.role-fit-intro > p:not(.role-fit-eyebrow) {
+    color: var(--text-secondary);
+    max-width: 32rem;
+}
+
+.role-fit-resume,
+.role-fit-detail a {
+    display: inline-block;
+    color: var(--text-primary);
+    font-weight: 700;
+    text-underline-offset: 0.25em;
+}
+
+.role-fit-resume {
+    margin-top: 1.5rem;
+}
+
+.role-fit-item {
+    border-bottom: 1px solid var(--line);
+}
+
+.role-fit-item:first-child {
+    border-top: 1px solid var(--line);
+}
+
+.role-fit-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 0;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+}
+
+.role-fit-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.role-fit-item summary::after {
+    content: "+";
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.role-fit-item[open] summary::after {
+    content: "−";
+}
+
+.role-fit-item summary:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 4px;
+}
+
+.role-fit-number {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    margin-right: 1rem;
+}
+
+.role-fit-detail {
+    padding: 0 2rem 1.4rem;
+    color: var(--text-secondary);
+}
+
+.role-fit-detail a {
+    margin-top: 0.75rem;
+}
+
+@media (max-width: 768px) {
+    .role-fit {
+        padding: 4rem 0;
+    }
+
+    .role-fit-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
 .home-lab {
     padding: clamp(4rem, 7vw, 6rem) 0;
     background: var(--surface);
