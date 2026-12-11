@@ -28,6 +28,17 @@
             </a>
         </div>
 
+        <section class="cycling-activity" aria-labelledby="cycling-activity-title">
+            <div class="strava-activity-panel">
+                <div class="strava-activity-copy">
+                    <p class="strava-activity-eyebrow">Latest activity</p>
+                    <h2 id="cycling-activity-title">The latest miles.</h2>
+                    <p>Recent rides and cycling stats, updated directly from Strava.</p>
+                </div>
+                {% include "partials/strava_activity_widget.html" %}
+            </div>
+        </section>
+
         <section class="cycling-coaching" aria-labelledby="cycling-coaching-title">
             <div class="cycling-coaching-heading">
                 <p class="cycling-eyebrow">Road cycling coaching</p>

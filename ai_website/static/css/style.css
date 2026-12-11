@@ -623,6 +623,89 @@ h1, h2, h3, h4, h5, h6 {
     color: #115e59;
 }
 
+.home-strava {
+    padding: clamp(3.5rem, 6vw, 5rem) 0;
+    background: var(--surface);
+}
+
+.cycling-activity {
+    max-width: 1100px;
+    margin: 0 auto 4rem;
+}
+
+.strava-activity-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--bg-secondary);
+    box-shadow: var(--shadow);
+}
+
+.strava-activity-copy {
+    max-width: 620px;
+}
+
+.strava-activity-eyebrow {
+    margin-bottom: 0.65rem;
+    color: #0f766e;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.strava-activity-copy h2 {
+    margin-bottom: 0.65rem;
+    color: var(--text-primary);
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+.strava-activity-copy > p:not(.strava-activity-eyebrow) {
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+}
+
+.strava-activity-link {
+    color: #0f766e;
+    font-weight: 700;
+}
+
+.strava-activity-link:hover {
+    color: #115e59;
+}
+
+.strava-widget {
+    flex: 0 0 300px;
+    width: min(300px, 100%);
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.strava-widget iframe {
+    display: block;
+    width: 300px;
+    max-width: 100%;
+    height: 160px;
+    border: 0;
+}
+
+@media (max-width: 700px) {
+    .strava-activity-panel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .strava-widget {
+        flex-basis: auto;
+    }
+}
+
 /* About Content */
 .about-content {
     padding: 6rem 0;
