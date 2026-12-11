@@ -4355,6 +4355,36 @@ html:not([data-theme]) .footer {
     font-size: 0.87rem;
 }
 
+html[data-theme="dark"] .home-lab-actions .btn-primary,
+html[data-theme="dark"] .home-digit-controls .btn-primary,
+html[data-theme="dark"] .demos-content .demo-btn.btn-primary,
+html[data-theme="dark"] .cycling-content .btn-primary,
+html[data-theme="dark"] .resume-actions .btn-primary {
+    border: 1px solid var(--primary-color);
+    background: #14532d;
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .home-lab-actions .btn-primary:hover,
+html[data-theme="dark"] .home-digit-controls .btn-primary:hover,
+html[data-theme="dark"] .demos-content .demo-btn.btn-primary:hover,
+html[data-theme="dark"] .cycling-content .btn-primary:hover,
+html[data-theme="dark"] .resume-actions .btn-primary:hover {
+    background: #166534;
+    color: var(--text-primary);
+}
+
+html[data-theme="midnight"] :is(.home-lab-actions, .home-digit-controls, .demos-content, .cycling-content, .resume-actions) .btn-primary {
+    border: 1px solid var(--primary-color);
+    background: #243c79;
+    color: var(--text-primary);
+}
+
+html[data-theme="midnight"] :is(.home-lab-actions, .home-digit-controls, .demos-content, .cycling-content, .resume-actions) .btn-primary:hover {
+    background: #304b8c;
+    color: var(--text-primary);
+}
+
 .home-lab-reset {
     min-height: 42px;
     padding: 0.55rem 0.7rem;
