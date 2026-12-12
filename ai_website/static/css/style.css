@@ -597,6 +597,24 @@ h1, h2, h3, h4, h5, h6 {
     color: #fff;
 }
 
+.cycling-content .cycling-eyebrow,
+.cycling-content .cycling-coaching-price,
+.cycling-content .strava-activity-eyebrow,
+.cycling-content .text-link,
+.cycling-content .cycling-coaching-card .cycling-card-label,
+.cycling-card:not(.cycling-card--feature) .cycling-card-label,
+.cycling-card:not(.cycling-card--feature) .cycling-card-icon {
+    color: var(--primary-color);
+}
+
+.cycling-content .text-link:hover {
+    color: var(--text-primary);
+}
+
+.cycling-card--feature .cycling-card-icon {
+    color: var(--lime);
+}
+
 .cycling-bike-image {
     display: block;
     width: 100%;
@@ -2882,6 +2900,8 @@ h1, h2, h3, h4, h5, h6 {
     position: relative;
     overflow: hidden;
     padding: 5rem 0;
+    --page-header-accent: #d3f66b;
+    --page-header-subtitle: #c6d6c9;
     background:
         radial-gradient(ellipse at 85% 20%, rgba(211, 246, 107, 0.15), transparent 32%),
         linear-gradient(125deg, #12251a, #1d4933);
@@ -3705,13 +3725,51 @@ html:not([data-theme]) .feature-card-link:hover .feature-icon {
 
 html:not([data-theme]) .page-header,
 html:not([data-theme]) .cycling-header {
+    --page-header-accent: #eeeeee;
+    --page-header-subtitle: #c6c6c6;
     background:
-        radial-gradient(ellipse at 85% 20%, rgba(201, 243, 106, 0.11), transparent 34%),
+        radial-gradient(ellipse at 85% 20%, rgba(255, 255, 255, 0.1), transparent 34%),
         linear-gradient(125deg, #111111, #292929);
 }
 
+html[data-theme="midnight"] .page-header {
+    --page-header-accent: #b8caff;
+    --page-header-subtitle: #d2d9ed;
+    background:
+        radial-gradient(ellipse at 85% 20%, rgba(122, 162, 255, 0.16), transparent 34%),
+        linear-gradient(125deg, #10162c, #273959);
+}
+
+html[data-theme="ocean"] .page-header {
+    --page-header-accent: #a6e7ff;
+    --page-header-subtitle: #c9e6ef;
+    background:
+        radial-gradient(ellipse at 85% 20%, rgba(155, 231, 255, 0.14), transparent 34%),
+        linear-gradient(125deg, #092b3c, #10485e);
+}
+
+html[data-theme="sunset"] .page-header {
+    --page-header-accent: #ffd28a;
+    --page-header-subtitle: #f0d7cd;
+    background:
+        radial-gradient(ellipse at 85% 20%, rgba(255, 210, 138, 0.14), transparent 34%),
+        linear-gradient(125deg, #351a18, #59262c);
+}
+
+html[data-theme="contrast"] .page-header {
+    --page-header-accent: #ffe600;
+    --page-header-subtitle: #ffffff;
+    background: #000000;
+    border-bottom: 1px solid #ffffff;
+}
+
+.page-header .page-subtitle {
+    color: var(--page-header-subtitle);
+}
+
 .page-header::after {
-    border-color: rgba(201, 243, 106, 0.15);
+    border-color: var(--page-header-accent);
+    opacity: 0.2;
 }
 
 .page-title {
@@ -3787,6 +3845,23 @@ html:not([data-theme]) .footer {
     border-color: var(--lime);
     background: rgba(201, 243, 106, 0.1);
     color: var(--lime);
+}
+
+html[data-theme] .footer {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-top: 1px solid var(--border-color);
+}
+
+html[data-theme] .footer-links a {
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+html[data-theme] .footer-links a:hover {
+    background: var(--nav-hover);
+    border-color: var(--primary-color);
+    color: var(--text-primary);
 }
 
 @media (max-width: 768px) {

@@ -1,10 +1,17 @@
 .about-story-copy p,
 .about-section-heading > p:last-child,
 .about-principles p,
-.about-principles span,
-.about-eyebrow,
 .about-caped-panel > div > p:not(.about-eyebrow) {
     color: var(--text-primary);
+}
+
+.about-eyebrow,
+.about-principles span {
+    color: var(--primary-color);
+}
+
+.about-principles article {
+    border-top: 3px solid var(--primary-color);
 }
 
 .data-example {
@@ -52,6 +59,7 @@
 
 .data-example-result {
     padding: 1.5rem;
+    border-left: 3px solid var(--primary-color);
 }
 
 .data-example-result h3 {

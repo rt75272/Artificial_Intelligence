@@ -4,7 +4,7 @@
 
 .about-hero-kicker {
     margin-bottom: 1rem;
-    color: #d3f66b;
+    color: var(--page-header-accent);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.14em;
