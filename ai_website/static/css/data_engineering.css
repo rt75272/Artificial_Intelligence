@@ -1,0 +1,75 @@
+.about-story-copy p,
+.about-section-heading > p:last-child,
+.about-principles p,
+.about-principles span,
+.about-eyebrow,
+.about-caped-panel > div > p:not(.about-eyebrow) {
+    color: var(--text-primary);
+}
+
+.data-example {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+}
+
+.data-table-wrap,
+.data-example-result {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--bg-primary);
+}
+
+.data-table-wrap {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table caption {
+    padding: 1.25rem 1rem;
+    color: var(--text-primary);
+    font-weight: 700;
+    text-align: left;
+}
+
+.data-table th,
+.data-table td {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--line);
+}
+
+.data-table th {
+    color: var(--text-primary);
+    font-size: 0.85rem;
+}
+
+.data-example-result {
+    padding: 1.5rem;
+}
+
+.data-example-result h3 {
+    margin-bottom: 0.75rem;
+    font-size: 1.3rem;
+}
+
+.data-example-result p:not(.about-eyebrow) {
+    margin-top: 0.75rem;
+    color: var(--text-primary);
+}
+
+.data-contact {
+    margin-left: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .data-example {
+        grid-template-columns: 1fr;
+    }
+}

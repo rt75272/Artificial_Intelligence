@@ -41,6 +41,9 @@
                 <a href="{{ url_for('about') }}" class="nav-link {% if request.endpoint == 'about' %}active{% endif %}">
                     <i class="fas fa-info-circle" aria-hidden="true"></i> About
                 </a>
+                <a href="{{ url_for('data_engineering') }}" class="nav-link {% if request.endpoint == 'data_engineering' %}active{% endif %}">
+                    <i class="fas fa-database" aria-hidden="true"></i> Data
+                </a>
                 <a href="{{ url_for('cycling') }}" class="nav-link {% if request.endpoint == 'cycling' %}active{% endif %}">
                     <i class="fas fa-bicycle" aria-hidden="true"></i> Cycling
                 </a>

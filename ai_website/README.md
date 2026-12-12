@@ -6,6 +6,7 @@ A modern, responsive Flask-based personal portfolio website showcasing Ryan Thom
 
 - **Professional Home Page**: Personal landing page with AI expertise overview and animated hero section
 - **Data Engineer Role Spotlight**: Five interactive, browser-only examples covering data quality, SQL-style summaries, reporting, issue handoffs, and relational joins using fictional data
+- **Data Engineering Page**: A credit-union data-wrangling example and Ryan's approach to the CapEd Data Engineer I role, using fictional records
 - **Comprehensive About Page**: Experience, education, interactive projects, and alignment with CapEd's Data Engineer I role
 - **AI Demos Section**: Placeholder for future interactive AI project demonstrations
 - **Train the Signal Scout**: A browser-based game where players label examples, train a perceptron, and compare predictions on held-out signals across three missions
@@ -147,6 +148,7 @@ The website uses CSS custom properties for easy theming:
 
 - **`/`** - Home page with hero section and AI expertise overview
 - **`/about`** - About page with personal background, education, and mission
+- **`/data-engineering`** - Data engineering approach and fictional credit-union data-wrangling example
 - **`/demos`** - AI demos page (currently placeholder with planned features)
 - **`/demos/ai-game`** - Train the Signal Scout interactive classifier game
 - **`/404`** - Custom error page for missing routes

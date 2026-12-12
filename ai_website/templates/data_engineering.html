@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Data Engineering - Ryan Thompson{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/data_engineering.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="page-header about-hero">
+    <div class="container">
+        <p class="about-hero-kicker">DATA ENGINEERING / CAPED CREDIT UNION</p>
+        <h1 class="page-title">Data with purpose.</h1>
+        <p class="page-subtitle">I'm passionate about turning messy data into reliable information that helps people make better decisions.</p>
+        <div class="about-hero-links">
+            <a href="#wrangling">Explore the data-wrangling example <span aria-hidden="true">↓</span></a>
+            <a href="#caped-fit">Why I'm excited about CapEd <span aria-hidden="true">↓</span></a>
+        </div>
+    </div>
+</section>
+
+<section class="about-story" aria-labelledby="data-approach-title">
+    <div class="container">
+        <div class="about-story-grid">
+            <div>
+                <p class="about-eyebrow">WHY DATA ENGINEERING</p>
+                <h2 id="data-approach-title">Good decisions start with data people can trust.</h2>
+            </div>
+            <div class="about-story-copy">
+                <p>I enjoy tracing a question back to its source, understanding what the data really means, and making it useful. Data wrangling turns that curiosity into practical work: checking, cleaning, connecting, and documenting information so others can use it with confidence.</p>
+                <p>In a credit union, dependable data can help teams understand member service needs and make informed decisions. I'd love to bring my curiosity, technical foundation, and care for quality to CapEd as a Data Engineer I.</p>
+            </div>
+        </div>
+        <div class="about-principles" aria-label="My data engineering approach">
+            <article><span>01 / UNDERSTAND</span><h3>Start with the question</h3><p>Learn what the team needs, where the data comes from, and what each field represents.</p></article>
+            <article><span>02 / WRANGLE</span><h3>Make quality visible</h3><p>Standardize formats, check duplicates and missing values, and flag issues instead of silently guessing.</p></article>
+            <article><span>03 / DELIVER</span><h3>Build trust over time</h3><p>Validate results, document decisions, and work with teammates to make a repeatable process.</p></article>
+        </div>
+    </div>
+</section>
+
+<section class="about-experience" id="wrangling" aria-labelledby="wrangling-title">
+    <div class="container">
+        <div class="about-section-heading">
+            <p class="about-eyebrow">A FICTIONAL CREDIT-UNION EXAMPLE</p>
+            <h2 id="wrangling-title">From a messy batch to a useful summary.</h2>
+            <p>Imagine a team wants a count of service requests by branch. These invented records contain no member information and do not represent CapEd data or its actual systems.</p>
+        </div>
+        <div class="data-example">
+            <div class="data-table-wrap">
+                <table class="data-table">
+                    <caption>Incoming service-request batch</caption>
+                    <thead><tr><th scope="col">Record ID</th><th scope="col">Branch</th><th scope="col">Requests</th><th scope="col">Review</th></tr></thead>
+                    <tbody>
+                        <tr><td>101</td><td>Boise</td><td>12</td><td>Accept</td></tr>
+                        <tr><td>102</td><td>Meridian</td><td>8</td><td>Duplicate ID</td></tr>
+                        <tr><td>102</td><td>Meridian</td><td>8</td><td>Duplicate ID</td></tr>
+                        <tr><td>103</td><td>Nampa</td><td>Missing</td><td>Missing count</td></tr>
+                        <tr><td>104</td><td>Boise</td><td>-2</td><td>Negative count</td></tr>
+                        <tr><td>105</td><td>Boise</td><td>6</td><td>Accept</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="data-example-result">
+                <p class="about-eyebrow">QUALITY CHECK / RESULT</p>
+                <h3>One trustworthy starting point.</h3>
+                <p>Accept records 101 and 105; hold both records with duplicate ID 102, the missing count, and the negative count for review. Do not treat a missing value as zero.</p>
+                <p><strong>Provisional summary:</strong> Boise has 18 requests across 2 accepted records. Four records need review, so this is not a complete branch report.</p>
+                <p>I'd document the checks, investigate the exceptions with the data owner, and rerun validation before publishing a final report.</p>
+            </div>
+        </div>
+        <a class="about-text-link" href="{{ url_for('home') }}#data-engineer-fit">Try the interactive data-quality and SQL examples <span aria-hidden="true">↗</span></a>
+    </div>
+</section>
+
+<section class="about-work" aria-labelledby="data-foundation-title">
+    <div class="container">
+        <div class="about-section-heading">
+            <p class="about-eyebrow">WHAT I BRING</p>
+            <h2 id="data-foundation-title">A foundation built on data, software, and teamwork.</h2>
+        </div>
+        <div class="about-principles">
+            <article><span>DATA QUALITY</span><h3>Preparation matters</h3><p>At Augmodo I gathered and annotated datasets, applied quality controls, and used preprocessing to address anomalies. At Boise State I managed biomedical image datasets and model-training pipelines.</p></article>
+            <article><span>TECHNICAL FOUNDATION</span><h3>Build and investigate</h3><p>I use Python, SQL, and JavaScript, and have built web applications and APIs. My computer science and data science education gives me a foundation to keep learning new systems.</p></article>
+            <article><span>COLLABORATION</span><h3>Make work useful</h3><p>I've partnered with engineers on testing and bug resolution and analyzed purchasing and repair trends to support operational decisions.</p></article>
+        </div>
+    </div>
+</section>
+
+<section class="about-caped" id="caped-fit" aria-labelledby="data-caped-title">
+    <div class="container">
+        <div class="about-caped-panel">
+            <div><p class="about-eyebrow">DATA ENGINEER I / CAPED</p><h2 id="data-caped-title">Ready to contribute and grow.</h2></div>
+            <div>
+                <p>I'm excited about CapEd's focus on its members and the opportunity to help colleagues work with dependable information. My enthusiasm for data, experience preparing and validating datasets, software skills, and collaborative mindset make me a strong fit for a Data Engineer I role.</p>
+                <p>I would approach sensitive financial data with care: use only what is needed, follow the organization's access and security practices, and protect member privacy.</p>
+                <a class="about-text-link" href="{{ url_for('resume') }}">View my resume <span aria-hidden="true">↗</span></a>
+                <a class="about-text-link data-contact" href="mailto:rt75272@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

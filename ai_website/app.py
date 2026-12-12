@@ -237,6 +237,11 @@ def about():
     """
     return render_template('about.html')
 
+@app.route('/data-engineering')
+def data_engineering():
+    """Render the data engineering portfolio page."""
+    return render_template('data_engineering.html')
+
 @app.route('/resume')
 def resume():
     """Serve the personal resume PDF."""
