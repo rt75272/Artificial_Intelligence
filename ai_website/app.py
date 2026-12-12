@@ -19,8 +19,6 @@ import numpy as np
 from flask import Flask, jsonify, redirect, render_template, request, send_file, url_for
 from PIL import Image
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.linear_model import LinearRegression
-from sklearn.preprocessing import StandardScaler
 
 # Configure application logging.
 logging.basicConfig(level=logging.INFO)
@@ -35,9 +33,6 @@ app.register_blueprint(website_bp, url_prefix='/website')
 # Global model variables.
 digit_model = None
 scaler = None
-house_model = None
-house_scaler = None
-house_feature_names = ["sqft", "bedrooms", "bathrooms", "year_built"]
 fab_yield_model = None
 fab_feature_importance = {}
 fab_prediction_sigma = 1.2
@@ -281,15 +276,6 @@ def linear_regression_demo():
         str: Rendered HTML template for the linear regression demo.
     """
     return render_template('linear_regression_demo.html')
-
-@app.route('/demos/housing-prices')
-def housing_prices_demo():
-    """Render the housing price prediction demo page.
-
-    Returns:
-        str: Rendered HTML template for the housing prices demo.
-    """
-    return render_template('housing_prices.html')
 
 @app.route('/demos/kmeans')
 def kmeans_demo():
@@ -1256,47 +1242,6 @@ def predict():
         logger.error(f"Traceback: {traceback.format_exc()}")
         return jsonify({'error': 'Prediction failed'}), 500
 
-@app.route('/api/house-price', methods=['POST'])
-def predict_house_price():
-    """Predict housing price from provided features.
-
-    Expected JSON input:
-        {"sqft": 1800, "bedrooms": 3, "bathrooms": 2, "year_built": 2005}.
-
-    Returns:
-        JSON response with predicted price and inputs.
-    """
-    try:
-        if house_model is None or house_scaler is None:
-            return jsonify({'error': 'Housing model not available.'}), 500
-        data = request.get_json(silent=True) or {}
-        # Parse input values.
-        try:
-            sqft = float(data.get('sqft', 0))
-            bedrooms = float(data.get('bedrooms', 0))
-            bathrooms = float(data.get('bathrooms', 0))
-            year_built = float(data.get('year_built', 0))
-        except Exception:
-            return jsonify({'error': 'Invalid input values.'}), 400
-        # Prepare features and make prediction.
-        X = np.array([[sqft, bedrooms, bathrooms, year_built]], dtype=float)
-        Xs = house_scaler.transform(X)
-        pred = float(house_model.predict(Xs)[0])
-        pred_clamped = max(10000.0, pred)
-        return jsonify({
-            'prediction': round(pred_clamped, 2),
-            'inputs': {
-                'sqft': sqft,
-                'bedrooms': bedrooms,
-                'bathrooms': bathrooms,
-                'year_built': year_built
-            }
-        })
-    except Exception as e:
-        logger.error(f"House price prediction error: {e}")
-        logger.error(f"Traceback: {traceback.format_exc()}")
-        return jsonify({'error': 'Prediction failed.'}), 500
-
 @app.route('/api/fab-yield', methods=['POST'])
 def predict_fab_yield():
     """Predict semiconductor wafer yield from fab process telemetry."""
@@ -1451,7 +1396,7 @@ def create_app():
 
 def initialize_models():
     """Initialize machine learning models used by the website."""
-    global digit_model, scaler, house_model, house_scaler, fab_yield_model, fab_feature_importance, fab_prediction_sigma
+    global digit_model, scaler, fab_yield_model, fab_feature_importance, fab_prediction_sigma
     try:
         # Initialize handwriting recognition model.
         logger.info("Initializing handwriting recognition model...")
@@ -1460,26 +1405,14 @@ def initialize_models():
             logger.info("Handwriting model loaded successfully")
         else:
             logger.warning("Handwriting model not available")
-        # Initialize housing price prediction model from synthetic data.
-        logger.info("Initializing housing price prediction model...")
+        # Preserve the established fab training data after removing the housing demo.
         rng = np.random.default_rng(42)
-        n_samples = 400
-        # Generate synthetic housing data.
-        sqft = rng.uniform(600, 3500, n_samples)
-        bedrooms = rng.integers(1, 6, n_samples)
-        bathrooms = rng.integers(1, 4, n_samples) + rng.choice([0, 0.5], n_samples)
-        year_built = rng.integers(1960, 2025, n_samples)
-        # Calculate prices based on features.
-        base = 50000
-        price = (base + 180 * sqft + 12000 * bedrooms + 15000 * bathrooms
-                 - 400 * (2025 - year_built) + rng.normal(0, 30000, n_samples))
-        # Train model.
-        X = np.column_stack([sqft, bedrooms, bathrooms, year_built])
-        house_scaler = StandardScaler()
-        Xs = house_scaler.fit_transform(X)
-        house_model = LinearRegression()
-        house_model.fit(Xs, price)
-        logger.info("Housing model initialized successfully")
+        rng.uniform(600, 3500, 400)
+        rng.integers(1, 6, 400)
+        rng.integers(1, 4, 400)
+        rng.choice([0, 0.5], 400)
+        rng.integers(1960, 2025, 400)
+        rng.normal(0, 30000, 400)
 
         # Initialize fab yield intelligence model from synthetic process telemetry.
         logger.info("Initializing fab yield intelligence model...")
