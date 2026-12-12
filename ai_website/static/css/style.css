@@ -2727,6 +2727,8 @@ h1, h2, h3, h4, h5, h6 {
     isolation: isolate;
     min-height: 590px;
     padding: 5.5rem 0 6rem;
+    --hero-art-glow: rgba(201, 243, 106, 0.12);
+    --hero-art-background: linear-gradient(145deg, #242424, #151515 70%);
     background:
         radial-gradient(ellipse at 77% 42%, rgba(73, 125, 80, 0.28), transparent 35%),
         radial-gradient(ellipse at 7% 100%, rgba(52, 100, 67, 0.23), transparent 42%),
@@ -3617,10 +3619,44 @@ body {
 }
 
 html:not([data-theme]) .hero {
+    --lime: #ffffff;
+    --hero-art-glow: rgba(255, 255, 255, 0.08);
     background:
-        radial-gradient(ellipse at 82% 43%, rgba(201, 243, 106, 0.1), transparent 31%),
+        radial-gradient(ellipse at 82% 43%, rgba(255, 255, 255, 0.1), transparent 31%),
         radial-gradient(ellipse at 8% 100%, rgba(255, 255, 255, 0.05), transparent 42%),
         linear-gradient(125deg, #090909 0%, #171717 58%, #222222 100%);
+}
+
+html[data-theme="midnight"] .hero {
+    --hero-art-glow: rgba(122, 162, 255, 0.16);
+    --hero-art-background: linear-gradient(145deg, #202a49, #10162c 70%);
+    background: radial-gradient(ellipse at 77% 42%, rgba(122, 162, 255, 0.16), transparent 35%),
+        linear-gradient(125deg, #10162c, #273959);
+}
+
+html[data-theme="ocean"] .hero {
+    --hero-art-glow: rgba(155, 231, 255, 0.14);
+    --hero-art-background: linear-gradient(145deg, #164258, #092b3c 70%);
+    background: radial-gradient(ellipse at 77% 42%, rgba(155, 231, 255, 0.14), transparent 35%),
+        linear-gradient(125deg, #092b3c, #10485e);
+}
+
+html[data-theme="sunset"] .hero {
+    --hero-art-glow: rgba(255, 210, 138, 0.14);
+    --hero-art-background: linear-gradient(145deg, #512b29, #351a18 70%);
+    background: radial-gradient(ellipse at 77% 42%, rgba(255, 210, 138, 0.14), transparent 35%),
+        linear-gradient(125deg, #351a18, #59262c);
+}
+
+html[data-theme="contrast"] .hero {
+    --hero-art-glow: transparent;
+    --hero-art-background: #000000;
+    background: #000000;
+    border-bottom: 1px solid #ffffff;
+}
+
+html[data-theme="contrast"] .hero::before {
+    background-image: none;
 }
 
 html:not([data-theme]) .hero::before {
@@ -3644,7 +3680,7 @@ html:not([data-theme]) .hero::before {
 
 .hero-kicker span {
     background: var(--lime);
-    box-shadow: 0 0 18px rgba(201, 243, 106, 0.65);
+    box-shadow: 0 0 18px var(--lime);
 }
 
 .hero-title {
@@ -3657,8 +3693,9 @@ html:not([data-theme]) .hero::before {
 
 .hero-description {
     max-width: 500px;
-    color: #bdbdbd;
+    color: #e1e1e1;
     line-height: 1.8;
+    opacity: 1;
 }
 
 .hero .btn-primary {
@@ -3666,9 +3703,10 @@ html:not([data-theme]) .hero::before {
     color: #171717;
 }
 
-html:not([data-theme]) .hero .btn-primary:hover {
-    background: #d8ff88;
-    box-shadow: 0 12px 30px rgba(201, 243, 106, 0.2);
+.hero .btn-primary:hover {
+    background: var(--lime);
+    filter: brightness(0.9);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
 }
 
 .hero .btn-secondary {
@@ -3905,9 +3943,13 @@ html[data-theme] .footer-links a:hover {
     border: 1px solid rgba(255, 255, 255, 0.13);
     border-radius: 26px;
     background:
-        radial-gradient(ellipse at 92% 8%, rgba(201, 243, 106, 0.12), transparent 34%),
-        linear-gradient(145deg, #242424, #151515 70%);
+        radial-gradient(ellipse at 92% 8%, var(--hero-art-glow), transparent 34%),
+        var(--hero-art-background);
     box-shadow: 0 32px 80px rgba(0, 0, 0, 0.32);
+}
+
+html[data-theme="contrast"] .hero-art {
+    border-color: #ffffff;
 }
 
 .hero-art::after {
@@ -3932,7 +3974,7 @@ html[data-theme] .footer-links a:hover {
 }
 
 .hero-art-topline {
-    color: #b4b4b4;
+    color: #dedede;
     font-size: 0.66rem;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -3951,7 +3993,7 @@ html[data-theme] .footer-links a:hover {
 }
 
 .hero-art-number {
-    color: #818181;
+    color: #d0d0d0;
     font-variant-numeric: tabular-nums;
 }
 
@@ -3985,7 +4027,7 @@ html[data-theme] .footer-links a:hover {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    color: #aaaaaa;
+    color: #d0d0d0;
     font-size: 0.58rem;
     letter-spacing: 0.1em;
 }
@@ -4009,6 +4051,10 @@ html[data-theme] .footer-links a:hover {
     fill: url(#signal-fill);
 }
 
+.hero-art-graph stop {
+    stop-color: var(--lime);
+}
+
 .hero-art-line {
     fill: none;
     stroke: var(--lime);
@@ -4019,7 +4065,7 @@ html[data-theme] .footer-links a:hover {
 }
 
 .hero-art-chart-labels {
-    color: #858585;
+    color: #d0d0d0;
     font-size: 0.56rem;
     font-weight: 700;
     letter-spacing: 0.1em;
@@ -4028,7 +4074,7 @@ html[data-theme] .footer-links a:hover {
 .hero-art-footer {
     gap: 1rem;
     margin-top: 1.2rem;
-    color: #9c9c9c;
+    color: #d0d0d0;
     font-size: 0.58rem;
     font-weight: 700;
     letter-spacing: 0.11em;

@@ -187,33 +187,33 @@
 
 /* ---------- Sidebar ---------- */
 .lesson-sidebar {
-    background: #1e293b;
-    color: #e2e8f0;
+    background: var(--surface);
+    color: var(--text-primary);
     padding: 1.5rem 0;
     position: sticky;
     top: 96px;
     height: calc(100vh - 96px);
     overflow-y: auto;
-    border-right: 1px solid #334155;
+    border-right: 1px solid var(--border-color);
     scrollbar-width: thin;
-    scrollbar-color: #334155 #1e293b;
+    scrollbar-color: var(--text-secondary) var(--surface);
 }
 .sidebar-header {
     padding: 0 1.25rem 1.25rem;
-    border-bottom: 1px solid #334155;
+    border-bottom: 1px solid var(--border-color);
 }
 .sidebar-header h3 {
-    color: #f1f5f9;
+    color: var(--text-primary);
     font-size: 0.78rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
     margin-bottom: 0.85rem;
 }
 .progress-tracker { display: flex; flex-direction: column; gap: 0.45rem; }
-.progress-tracker span { font-size: 0.75rem; color: #94a3b8; }
+.progress-tracker span { font-size: 0.75rem; color: var(--text-primary); }
 .progress-bar-outer {
     width: 100%; height: 4px;
-    background: #334155; border-radius: 2px; overflow: hidden;
+    background: var(--text-secondary); border-radius: 2px; overflow: hidden;
 }
 .progress-bar-inner {
     height: 100%; background: var(--gradient);
@@ -226,18 +226,19 @@
     cursor: pointer;
     border-left: 3px solid transparent;
     transition: all 0.2s;
-    color: #94a3b8; font-size: 0.88rem;
+    color: var(--text-primary); font-size: 0.88rem;
 }
-.lesson-nav-item:hover { background: rgba(255,255,255,0.05); color: #e2e8f0; }
+.lesson-nav-item:hover { background: var(--nav-hover); color: var(--text-primary); }
 .lesson-nav-item.active {
-    background: rgba(59,130,246,0.15);
+    background: var(--nav-hover);
     border-left-color: var(--primary-color);
-    color: #60a5fa;
+    color: var(--text-primary);
+    font-weight: 700;
 }
-.lesson-nav-item.completed { color: #4ade80; }
+.lesson-nav-item.completed { color: var(--text-primary); }
 .lesson-nav-item .nav-icon { width: 18px; text-align: center; flex-shrink: 0; }
-.lesson-nav-item .nav-num  { margin-left: auto; font-size: 0.7rem; color: #cbd5e1; }
-.lesson-nav-item .nav-check { margin-left: auto; color: #4ade80; font-size: 0.75rem; }
+.lesson-nav-item .nav-num  { margin-left: auto; font-size: 0.7rem; color: inherit; }
+.lesson-nav-item .nav-check { margin-left: auto; color: inherit; font-size: 0.75rem; }
 
 /* ---------- Main content ---------- */
 .lesson-main {
