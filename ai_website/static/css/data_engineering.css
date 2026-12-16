@@ -76,8 +76,156 @@
     margin-left: 1.5rem;
 }
 
+.sql-walkthrough {
+    padding: clamp(4rem, 7vw, 6rem) 0;
+    background: var(--paper);
+}
+
+.sql-walkthrough .about-section-heading {
+    max-width: 760px;
+    margin-bottom: 2.5rem;
+}
+
+.sql-walkthrough .about-section-heading > p:last-child {
+    margin-top: 0.75rem;
+}
+
+.sql-qa {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+    padding: 2rem 0;
+    border-top: 1px solid var(--line);
+}
+
+.sql-qa:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+.sql-qa-copy {
+    min-width: 0;
+}
+
+.sql-qa-step {
+    color: var(--primary-color);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.sql-qa-copy h3 {
+    margin: 0.5rem 0 1rem;
+    color: var(--text-primary);
+    font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+    line-height: 1.2;
+}
+
+.sql-qa-copy p:not(.sql-qa-step) {
+    margin-top: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.sql-qa-copy strong {
+    color: var(--text-primary);
+}
+
+.sql-qa-copy code {
+    padding: 0.08em 0.3em;
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--text-primary);
+    font-size: 0.9em;
+}
+
+.sql-qa-copy .sql-qa-note {
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--primary-color);
+}
+
+.sql-ide {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #3b3c36;
+    border-radius: 12px;
+    background: #272822;
+    box-shadow: 0 12px 30px rgb(0 0 0 / 12%);
+}
+
+.sql-ide-titlebar {
+    display: flex;
+    min-height: 2.8rem;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0 1rem;
+    border-bottom: 1px solid #3b3c36;
+    background: #20211d;
+    color: #d6d6d0;
+    font-size: 0.75rem;
+}
+
+.sql-ide-dots {
+    display: flex;
+    gap: 0.35rem;
+}
+
+.sql-ide-dots i {
+    width: 0.58rem;
+    height: 0.58rem;
+    border-radius: 50%;
+    background: #ff5f57;
+}
+
+.sql-ide-dots i:nth-child(2) {
+    background: #febc2e;
+}
+
+.sql-ide-dots i:nth-child(3) {
+    background: #28c840;
+}
+
+.sql-ide-tab {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    padding: 0 0.65rem;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.sql-ide-language {
+    margin-left: auto;
+    color: #a6a69e;
+    letter-spacing: 0.08em;
+}
+
+.sql-ide pre {
+    max-width: 100%;
+    margin: 0;
+    overflow-x: auto;
+    padding: 1.15rem 1.25rem;
+    color: #f8f8f2;
+    font: 0.82rem/1.65 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    tab-size: 4;
+}
+
+.sql-ide pre code.hljs {
+    display: block;
+    overflow: visible;
+    padding: 0;
+    background: transparent;
+    white-space: pre;
+}
+
 @media (max-width: 768px) {
     .data-example {
         grid-template-columns: 1fr;
+    }
+
+    .sql-qa {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sql-ide pre {
+        font-size: 0.75rem;
     }
 }

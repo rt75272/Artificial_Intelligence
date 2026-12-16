@@ -5,6 +5,15 @@
 {% block head_extra %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/data_engineering.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/monokai.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
+<script>
+    window.addEventListener('load', function () {
+        if (window.hljs) {
+            window.hljs.highlightAll();
+        }
+    });
+</script>
 {% endblock %}
 
 {% block content %}
@@ -71,6 +80,127 @@
             </div>
         </div>
         <a class="about-text-link" href="{{ url_for('home') }}#data-engineer-fit">Try the interactive data-quality and SQL examples <span aria-hidden="true">↗</span></a>
+    </div>
+</section>
+
+<section class="sql-walkthrough" id="sql-data-integrity" aria-labelledby="sql-walkthrough-title">
+    <div class="container">
+        <div class="about-section-heading">
+            <p class="about-eyebrow">SQL / DATA INTEGRITY</p>
+            <h2 id="sql-walkthrough-title">Three questions, one reliable-data mindset.</h2>
+            <p>Start by finding the right members, choose one trustworthy record per account, then check that a branch-level total really means what it says. The examples use fictional schemas and data.</p>
+        </div>
+
+        <article class="sql-qa" id="cross-sell-targeting">
+            <div class="sql-qa-copy">
+                <p class="sql-qa-step">01 / FILTER THE POPULATION</p>
+                <h3>Find eligible members without an open auto loan.</h3>
+                <p><strong>Question:</strong> Marketing needs active members with an open Checking account, but no open Auto Loan. How can we keep members who have no matching loan row?</p>
+                <p><strong>Answer:</strong> Use a <code>LEFT JOIN</code> for the optional loan match, then select rows where no matching loan was found. Keep the loan filters in the join condition so they don't remove members without an open auto loan.</p>
+                <p class="sql-qa-note"><strong>Why it works:</strong> Moving the loan filters into <code>WHERE</code> would reject the NULL-extended rows and undo the anti-join. <code>NOT EXISTS</code> is an equally good alternative.</p>
+            </div>
+            <div class="sql-ide" aria-label="SQL code example: cross-sell targeting">
+                <div class="sql-ide-titlebar">
+                    <span class="sql-ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="sql-ide-tab">cross_sell.sql</span>
+                    <span class="sql-ide-language">SQL</span>
+                </div>
+                <pre><code class="language-sql">SELECT
+    m.member_id,
+    m.first_name,
+    m.last_name,
+    m.email
+FROM members AS m
+INNER JOIN accounts AS a
+    ON a.member_id = m.member_id
+    AND a.account_type = 'CHECKING'
+    AND a.status = 'OPEN'
+LEFT JOIN loans AS l
+    ON l.member_id = m.member_id
+    AND l.loan_type = 'AUTO'
+    AND l.status = 'OPEN'
+WHERE m.member_status = 'ACTIVE'
+  AND l.loan_id IS NULL;</code></pre>
+            </div>
+        </article>
+
+        <article class="sql-qa" id="latest-transaction">
+            <div class="sql-qa-copy">
+                <p class="sql-qa-step">02 / CHOOSE THE RIGHT RECORD</p>
+                <h3>Keep the latest transaction for each account.</h3>
+                <p><strong>Question:</strong> A vendor feed has duplicate transaction rows. The report needs exactly one, most recent transaction per account. How do you rank the candidates?</p>
+                <p><strong>Answer:</strong> Assign a row number within each account, sort newest first, and keep rank one. The transaction ID breaks timestamp ties; it should be a stable, unique key for deterministic selection.</p>
+                <p class="sql-qa-note"><strong>Data-quality check:</strong> This produces one latest row per account. If the goal is also to remove duplicate transaction IDs from a retained history, deduplicate that feed explicitly before ranking.</p>
+            </div>
+            <div class="sql-ide" aria-label="SQL code example: latest transaction per account">
+                <div class="sql-ide-titlebar">
+                    <span class="sql-ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="sql-ide-tab">latest_transaction.sql</span>
+                    <span class="sql-ide-language">SQL</span>
+                </div>
+                <pre><code class="language-sql">WITH RankedTransactions AS (
+    SELECT
+        transaction_id,
+        account_id,
+        transaction_date,
+        amount,
+        ROW_NUMBER() OVER (
+            PARTITION BY account_id
+            ORDER BY transaction_date DESC, transaction_id DESC
+        ) AS rn
+    FROM stg_transactions
+)
+SELECT
+    transaction_id,
+    account_id,
+    transaction_date,
+    amount
+FROM RankedTransactions
+WHERE rn = 1;</code></pre>
+            </div>
+        </article>
+
+        <article class="sql-qa" id="debug-deposit-totals">
+            <div class="sql-qa-copy">
+                <p class="sql-qa-step">03 / VALIDATE THE AGGREGATE</p>
+                <h3>Debug inflated deposit totals and missing branches.</h3>
+                <p><strong>Question:</strong> A query's deposit totals seem too high, and branches with no qualifying deposits are absent. What should you investigate?</p>
+                <p><strong>Answer:</strong> First confirm table grain and join cardinality. If <code>accounts</code> has multiple rows per account (for example, history or joint-owner rows), each deposit can be counted more than once. Also check for duplicate feed rows, pending or reversed deposits, and any missing reporting-period filter; these are possibilities to verify, not assumptions about the schema.</p>
+                <p><code>NOT IN</code> can also fail unexpectedly if its subquery returns NULL: the comparison becomes unknown. A correlated <code>NOT EXISTS</code> avoids that NULL trap. Finally, an inner join drops branches with no matching rows. The example below pre-aggregates posted deposits and uses left joins so those branches remain visible.</p>
+                <p class="sql-qa-note"><strong>Grain matters:</strong> This assumes one row per account in <code>accounts</code> and posted rows represent the desired deposit activity. If account history or owner rows exist, first select one applicable account row per account. Add the business-approved date range to the deposit filter.</p>
+            </div>
+            <div class="sql-ide" aria-label="SQL code example: safe branch deposit totals">
+                <div class="sql-ide-titlebar">
+                    <span class="sql-ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="sql-ide-tab">branch_deposits.sql</span>
+                    <span class="sql-ide-language">SQL</span>
+                </div>
+                <pre><code class="language-sql">WITH PostedDepositsByAccount AS (
+    SELECT
+        account_id,
+        SUM(amount) AS total_deposits
+    FROM deposits
+    WHERE status = 'POSTED'
+    GROUP BY account_id
+)
+SELECT
+    b.branch_id,
+    b.branch_name,
+    COALESCE(SUM(d.total_deposits), 0) AS total_deposits
+FROM branches AS b
+LEFT JOIN accounts AS a
+    ON a.branch_id = b.branch_id
+    AND NOT EXISTS (
+        SELECT 1
+        FROM closed_accounts AS ca
+        WHERE ca.account_id = a.account_id
+    )
+LEFT JOIN PostedDepositsByAccount AS d
+    ON d.account_id = a.account_id
+GROUP BY b.branch_id, b.branch_name
+ORDER BY b.branch_name;</code></pre>
+            </div>
+        </article>
     </div>
 </section>
 
