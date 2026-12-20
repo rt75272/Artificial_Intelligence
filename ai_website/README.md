@@ -124,9 +124,13 @@ clone:
 uv run pre-commit install --hook-type pre-push
 ```
 
-Every `git push` will then run Ruff, check standalone JavaScript syntax, and run
-the complete unit test suite. The push stops if any check fails or Node.js is
-unavailable. To run the same quality gate manually:
+Every `git push` will then show three verbose phases:
+
+1. Ruff lints every Python file.
+2. Node checks every frontend JavaScript file with `--check`.
+3. `unittest` runs every test by name and treats `ResourceWarning` as an error.
+
+The push stops if any phase fails. To run the same quality gate manually:
 
 ```bash
 uv run pre-commit run --all-files --hook-stage pre-push

@@ -7,10 +7,12 @@
 - Run production server locally: `uv run gunicorn -w 4 -b 0.0.0.0:5000 app:app`
 
 - Run all tests: `uv run python -m unittest discover -s tests -p "test_*.py"`
+- Run tests with full diagnostics: `uv run python -W error::ResourceWarning -m unittest discover -s tests -p "test_*.py" -v`
 - Run one test module: `uv run python -m unittest tests.test_ide`
 - Run one test case/method: `uv run python -m unittest tests.test_ide.IdeTest.test_run_code`
 
 - Run lint checks: `uv run ruff check .`
+- Run verbose lint diagnostics: `uv run ruff check . --verbose --output-format full`
 - Fix safe lint issues: `uv run ruff check --fix .`
 - Run the full local quality gate: `uv run pre-commit run --all-files --hook-stage pre-push`
 - Install the Git pre-push quality hook: `uv run pre-commit install --hook-type pre-push`

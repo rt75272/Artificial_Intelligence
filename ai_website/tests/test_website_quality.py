@@ -55,6 +55,17 @@ class WebsiteQualityTest(unittest.TestCase):
             {"error": "All fields are required."},
         )
 
+    def test_json_endpoints_reject_non_object_payloads(self):
+        for endpoint in ("/website/checkout/complete", "/website/demo/contact"):
+            with self.subTest(endpoint=endpoint):
+                response = self.client.post(endpoint, json=[])
+
+                self.assertEqual(response.status_code, 400)
+                self.assertEqual(
+                    response.get_json(),
+                    {"error": "JSON body must be an object."},
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

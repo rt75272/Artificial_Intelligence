@@ -49,23 +49,33 @@ class PageQualityTest(unittest.TestCase):
 
     def assert_page_and_inline_scripts(self, path, *, follow_redirects=False, status=200):
         response = self.client.get(path, follow_redirects=follow_redirects)
-        self.assertEqual(response.status_code, status, path)
-        if response.mimetype != "text/html":
-            return
+        try:
+            self.assertEqual(response.status_code, status, path)
+            if response.mimetype != "text/html":
+                return
 
-        node = shutil.which("node")
-        self.assertIsNotNone(node, "Node.js is required to check inline JavaScript syntax.")
-        parser = InlineScripts()
-        parser.feed(response.get_data(as_text=True))
-        for index, (script_type, script) in enumerate(parser.scripts, start=1):
-            with self.subTest(path=path, inline_script=index):
-                command = [node, "--check"]
-                if script_type == "module":
-                    command.append("--input-type=module")
-                result = subprocess.run(
-                    command, input=script, text=True, capture_output=True, check=False
-                )
-                self.assertEqual(result.returncode, 0, result.stderr)
+            node = shutil.which("node")
+            self.assertIsNotNone(
+                node,
+                "Node.js is required to check inline JavaScript syntax.",
+            )
+            parser = InlineScripts()
+            parser.feed(response.get_data(as_text=True))
+            for index, (script_type, script) in enumerate(parser.scripts, start=1):
+                with self.subTest(path=path, inline_script=index):
+                    command = [node, "--check"]
+                    if script_type == "module":
+                        command.append("--input-type=module")
+                    result = subprocess.run(
+                        command,
+                        input=script,
+                        text=True,
+                        capture_output=True,
+                        check=False,
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr)
+        finally:
+            response.close()
 
     def test_static_get_routes_render(self):
         for rule in app.url_map.iter_rules():

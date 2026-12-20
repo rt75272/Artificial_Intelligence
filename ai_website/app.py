@@ -32,6 +32,15 @@ from website_blueprint import website_bp
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+
+def _json_object_body() -> dict | None:
+    """Return a JSON object body, or None when the payload is not an object."""
+    payload = request.get_json(silent=True)
+    if payload is None:
+        return {}
+    return payload if isinstance(payload, dict) else None
+
+
 # Initialize Flask application.
 app = Flask(__name__)
 app.register_blueprint(website_bp, url_prefix='/website')
@@ -350,7 +359,9 @@ def ide_run():
     """Save the editor code as main.py and run a shell command next to it."""
     if not IDE_ENABLED:
         return jsonify({'error': 'The IDE is disabled on this server.'}), 403
-    data = request.get_json(silent=True) or {}
+    data = _json_object_body()
+    if data is None:
+        return jsonify({'error': 'JSON body must be an object.'}), 400
     code = data.get('code', '')
     command = (data.get('command') or 'python3 main.py').strip()
     if not isinstance(code, str) or not isinstance(command, str):
@@ -634,7 +645,9 @@ def train_svm():
     """
     try:
         from sklearn.svm import SVC
-        data = request.get_json(silent=True) or {}
+        data = _json_object_body()
+        if data is None:
+            return jsonify({'error': 'JSON body must be an object.'}), 400
         points = data.get('points', [])
         if len(points) < 2:
             return jsonify({'error': 'Need at least 2 points'}), 400
@@ -686,7 +699,9 @@ def predict_pattern():
         JSON response with layer activations and prediction.
     """
     try:
-        data = request.get_json(silent=True) or {}
+        data = _json_object_body()
+        if data is None:
+            return jsonify({'error': 'JSON body must be an object.'}), 400
         pixels = data.get('pixels', [])
         if not pixels:
             return jsonify({'error': 'No pixel data provided'}), 400
@@ -778,10 +793,21 @@ def step_game_of_life():
         JSON response with the updated grid.
     """
     try:
-        data = request.get_json(silent=True) or {}
+        data = _json_object_body()
+        if data is None:
+            return jsonify({'error': 'JSON body must be an object.'}), 400
         grid = data.get('grid', [])
-        if not grid:
-            return jsonify({'error': 'No grid provided'}), 400
+        if (
+            not isinstance(grid, list)
+            or not grid
+            or any(not isinstance(row, list) or not row for row in grid)
+        ):
+            return jsonify({'error': 'Grid must be a non-empty 2D array.'}), 400
+        width = len(grid[0])
+        if any(len(row) != width for row in grid):
+            return jsonify({'error': 'Grid rows must have equal lengths.'}), 400
+        if any(cell not in (0, 1) for row in grid for cell in row):
+            return jsonify({'error': 'Grid cells must be 0 or 1.'}), 400
         arr = np.array(grid, dtype=int)
         # Use numpy roll to sum neighbors with wrap-around boundaries.
         neighbors = (
@@ -802,16 +828,33 @@ def solve_pathfinding():
     """Solve a grid shortest path with A* (4-neighbor)."""
     try:
         import heapq
-        data = request.get_json(silent=True) or {}
+        data = _json_object_body()
+        if data is None:
+            return jsonify({'error': 'JSON body must be an object.'}), 400
         grid = data.get('grid', [])
         start = data.get('start')
         goal = data.get('goal')
-        if not grid or start is None or goal is None:
+        if (
+            not isinstance(grid, list)
+            or not grid
+            or any(not isinstance(row, list) or not row for row in grid)
+            or start is None
+            or goal is None
+        ):
             return jsonify({'error': 'Missing grid, start, or goal.'}), 400
         rows = len(grid)
-        cols = len(grid[0]) if rows else 0
-        sr, sc = int(start[0]), int(start[1])
-        gr, gc = int(goal[0]), int(goal[1])
+        cols = len(grid[0])
+        if any(len(row) != cols for row in grid):
+            return jsonify({'error': 'Grid rows must have equal lengths.'}), 400
+        if any(cell not in (0, 1) for row in grid for cell in row):
+            return jsonify({'error': 'Grid cells must be 0 or 1.'}), 400
+        try:
+            if len(start) != 2 or len(goal) != 2:
+                raise ValueError
+            sr, sc = int(start[0]), int(start[1])
+            gr, gc = int(goal[0]), int(goal[1])
+        except (TypeError, ValueError):
+            return jsonify({'error': 'Start and goal must be [row, column].'}), 400
         if not (0 <= sr < rows and 0 <= sc < cols and 0 <= gr < rows and 0 <= gc < cols):
             return jsonify({'error': 'Start or goal out of bounds.'}), 400
         if grid[sr][sc] == 1 or grid[gr][gc] == 1:
@@ -851,8 +894,18 @@ def solve_pathfinding():
 def monte_carlo_pi():
     """Estimate π using Monte Carlo sampling in a unit square."""
     try:
-        data = request.get_json(silent=True) or {}
-        samples = int(data.get('samples', 10000))
+        data = _json_object_body()
+        if data is None:
+            return jsonify({'error': 'JSON body must be an object.'}), 400
+        raw_samples = data.get('samples', 10000)
+        if isinstance(raw_samples, bool):
+            return jsonify({'error': 'Invalid sample count.'}), 400
+        try:
+            samples = int(raw_samples)
+        except (TypeError, ValueError):
+            return jsonify({'error': 'Invalid sample count.'}), 400
+        if isinstance(raw_samples, float) and not raw_samples.is_integer():
+            return jsonify({'error': 'Invalid sample count.'}), 400
         if samples <= 0 or samples > 5_000_000:
             return jsonify({'error': 'Invalid sample count.'}), 400
         # Generate random points in [-1,1]x[-1,1].
@@ -878,8 +931,13 @@ def chatbot_response():
     try:
         import random
         import re
-        data = request.get_json(silent=True) or {}
-        message = data.get('message', '').lower().strip()
+        data = _json_object_body()
+        if data is None:
+            return jsonify({'error': 'JSON body must be an object.'}), 400
+        message = data.get('message', '')
+        if not isinstance(message, str):
+            return jsonify({'error': 'Message must be text.'}), 400
+        message = message.lower().strip()
         if not message:
             return jsonify({'response': 'Please say something!'})
         # Greeting patterns.
@@ -988,11 +1046,19 @@ def predict_password_strength():
     try:
         import string
 
-        data = request.get_json(silent=True) or {}
+        data = _json_object_body()
+        if data is None:
+            return jsonify({'error': 'JSON body must be an object.'}), 400
         action = data.get('action', 'predict')
         if action == 'generate':
             # Generate a random password.
-            length = int(data.get('length', 12))
+            raw_length = data.get('length', 12)
+            if isinstance(raw_length, bool):
+                return jsonify({'error': 'Length must be 4-64.'}), 400
+            try:
+                length = int(raw_length)
+            except (TypeError, ValueError):
+                return jsonify({'error': 'Length must be 4-64.'}), 400
             if length < 4 or length > 64:
                 return jsonify({'error': 'Length must be 4-64.'}), 400
             special_chars = '!#$%&'
@@ -1001,6 +1067,8 @@ def predict_password_strength():
             return jsonify({'password': password})
         # Extract password for prediction.
         password = data.get('password', '')
+        if not isinstance(password, str):
+            return jsonify({'error': 'Password must be text.'}), 400
         if not password:
             return jsonify({'error': 'No password provided.'}), 400
         # Feature extraction.
@@ -1048,7 +1116,9 @@ def train_decision_tree():
     """
     try:
         from sklearn.tree import DecisionTreeClassifier
-        data = request.get_json(silent=True) or {}
+        data = _json_object_body()
+        if data is None:
+            return jsonify({'error': 'JSON body must be an object.'}), 400
         points = data.get('points', [])
         if len(points) < 2:
             return jsonify({'error': 'Need at least 2 points'}), 400
@@ -1098,7 +1168,9 @@ def wafer_predict():
         maintenance action, yield impact, and probability breakdown.
     """
     try:
-        data = request.get_json(silent=True) or {}
+        data = _json_object_body()
+        if data is None:
+            return jsonify({'error': 'JSON body must be an object.'}), 400
         simulate_delay = data.get('simulate_delay', True)
         if simulate_delay:
             time.sleep(0.35)
@@ -1245,7 +1317,9 @@ def predict():
             logger.error("No trained model available")
             return jsonify({'error': 'Model not loaded'}), 500
         # Extract image data from request.
-        data = request.json
+        data = _json_object_body()
+        if data is None:
+            return jsonify({'error': 'JSON body must be an object.'}), 400
         image_data = data.get('image')
         if not image_data:
             return jsonify({'error': 'No image data provided'}), 400
@@ -1279,7 +1353,9 @@ def predict_fab_yield():
     try:
         if fab_yield_model is None:
             return jsonify({'error': 'Fab yield model is unavailable.'}), 500
-        payload = request.get_json(silent=True) or {}
+        payload = _json_object_body()
+        if payload is None:
+            return jsonify({'error': 'JSON body must be an object.'}), 400
         feature_labels = {name: cfg['label'] for name, cfg in FAB_FEATURE_CONFIG.items()}
         features = {}
         for name, cfg in FAB_FEATURE_CONFIG.items():

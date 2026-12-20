@@ -13,6 +13,14 @@ website_bp = Blueprint('website_bp', __name__, template_folder='templates')
 logger = logging.getLogger(__name__)
 
 
+def _json_object_body() -> dict | None:
+    """Return a JSON object body, or None when the payload is not an object."""
+    body = request.get_json(silent=True)
+    if body is None:
+        return {}
+    return body if isinstance(body, dict) else None
+
+
 def _build_cart_summary() -> tuple[list[dict[str, Any]], float]:
     """Return enriched cart items and the current order total."""
     enriched: list[dict[str, Any]] = []
@@ -91,7 +99,9 @@ def checkout_page():
 @website_bp.route("/checkout/complete", methods=["POST"])
 def checkout_complete():
     """Clear the cart after the payment UI reports completion."""
-    body = request.get_json(silent=True) or {}
+    body = _json_object_body()
+    if body is None:
+        return jsonify({"error": "JSON body must be an object."}), 400
     order_id = body.get("orderID", "")
     cart_clear()
     return jsonify({"status": "ok", "order_id": order_id})
@@ -104,7 +114,9 @@ def order_success():
 @website_bp.route("/demo/contact", methods=["POST"])
 def demo_contact():
     """Validate and deliver a contact-form submission."""
-    body = request.get_json(silent=True) or {}
+    body = _json_object_body()
+    if body is None:
+        return jsonify({"error": "JSON body must be an object."}), 400
     fname = body.get("fname", "").strip()
     lname = body.get("lname", "").strip()
     email = body.get("email", "").strip()
