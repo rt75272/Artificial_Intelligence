@@ -59,6 +59,9 @@
                 <a href="{{ url_for('projects') }}" class="nav-link {% if request.endpoint == 'projects' or (request.endpoint and 'demo' in request.endpoint) %}active{% endif %}">
                     <i class="fas fa-flask" aria-hidden="true"></i> Demos
                 </a>
+                <a href="{{ url_for('ide') }}" class="nav-link {% if request.endpoint == 'ide' %}active{% endif %}">
+                    <i class="fas fa-terminal" aria-hidden="true"></i> IDE
+                </a>
                 <a href="{{ url_for('learn') }}" class="nav-link {% if request.endpoint in ['learn', 'learn_electrician', 'learn_electrician_topic'] %}active{% endif %}">
                     <i class="fas fa-graduation-cap" aria-hidden="true"></i> Learn
                 </a>

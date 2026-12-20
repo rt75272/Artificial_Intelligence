@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Python IDE - Ryan Thompson{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/monokai.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ide.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title">Python IDE</h1>
+        <p class="page-subtitle">Write Python, then run and test it live from a shell terminal</p>
+    </div>
+</section>
+
+<section style="padding: 0 0 3rem;">
+    <div class="container">
+        {% if not ide_enabled %}
+        <p class="ide-disabled">The live IDE is disabled on this server.</p>
+        {% else %}
+        <div class="ide-toolbar">
+            <button type="button" id="ide-run" class="btn btn-primary"><i class="fas fa-play"></i> Run (Ctrl+Enter)</button>
+            <button type="button" id="ide-clear" class="btn btn-secondary">Clear terminal</button>
+            <span class="ide-hint">Editor code is saved as <code>main.py</code> before each command.</span>
+        </div>
+        <div class="ide-panel">
+            <div class="ide-title">main.py</div>
+            <textarea id="ide-editor">{{ "def greet(name):\n    return f\"Hello, {name}!\"\n\n\nfor n in [\"world\", \"Python\"]:\n    print(greet(n))\n" }}</textarea>
+        </div>
+        <div class="ide-panel">
+            <div class="ide-title">Terminal <span id="ide-shell"></span></div>
+            <pre id="ide-output" class="ide-output" aria-live="polite"></pre>
+            <form id="ide-form" class="ide-prompt" autocomplete="off">
+                <span class="ide-ps1">$</span>
+                <input id="ide-command" type="text" value="python3 main.py" spellcheck="false" aria-label="Shell command" maxlength="500">
+            </form>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% if ide_enabled %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="{{ url_for('static', filename='js/ide.js') }}"></script>
+{% endif %}
+{% endblock %}
