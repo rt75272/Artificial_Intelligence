@@ -11,6 +11,11 @@ class IdeTest(unittest.TestCase):
         page = self.client.get("/ide")
         self.assertEqual(page.status_code, 200)
         self.assertIn(b"monokai", page.data)
+        self.assertIn(b'class="ide-workspace"', page.data)
+        self.assertIn(b'id="ide-example-select"', page.data)
+        self.assertIn(b'id="ide-example-code"', page.data)
+        self.assertIn(b'id="ide-editor"', page.data)
+        self.assertLess(page.data.index(b'id="ide-example-select"'), page.data.index(b'id="ide-editor"'))
         self.assertIn(b'href="/ide"', self.client.get("/").data)
 
     def test_run_code(self):

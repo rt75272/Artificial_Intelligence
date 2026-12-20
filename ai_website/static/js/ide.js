@@ -8,13 +8,98 @@
             'Cmd-Enter': () => run(),
         },
     });
+    const exampleViewer = CodeMirror.fromTextArea(document.getElementById('ide-example-code'), {
+        mode: 'python',
+        theme: 'monokai',
+        lineNumbers: true,
+        readOnly: true,
+        cursorBlinkRate: -1,
+    });
     const out = document.getElementById('ide-output');
     const input = document.getElementById('ide-command');
     const shellLabel = document.getElementById('ide-shell');
     const runBtn = document.getElementById('ide-run');
+    const exampleSelect = document.getElementById('ide-example-select');
+    const exampleDescription = document.getElementById('ide-example-description');
+    const useExampleBtn = document.getElementById('ide-use-example');
     const history = [];
     let hIdx = 0;
     let busy = false;
+
+    const examples = {
+        hello: {
+            description: 'Start with print statements, a list, and a simple for loop.',
+            code: `# Print a greeting for each item
+names = ["world", "Python", "developer"]
+
+for name in names:
+    print(f"Hello, {name}!")`,
+        },
+        variables: {
+            description: 'Store values, inspect their types, and format them in a readable message.',
+            code: `name = "Ada"
+age = 28
+height = 1.72
+is_learning = True
+
+print(f"{name} is {age} years old.")
+print(type(height).__name__, type(is_learning).__name__)`,
+        },
+        conditionals: {
+            description: 'Use if, elif, and else to choose one path from a value.',
+            code: `temperature = 72
+
+if temperature >= 85:
+    print("Bring water and find some shade.")
+elif temperature >= 60:
+    print("Perfect weather for a walk.")
+else:
+    print("A light jacket would help.")`,
+        },
+        loops: {
+            description: 'Iterate through values and build a running total.',
+            code: `scores = [72, 88, 95, 81]
+total = 0
+
+for score in scores:
+    total += score
+
+average = total / len(scores)
+print(f"Average score: {average:.1f}")`,
+        },
+        functions: {
+            description: 'Define a reusable function, return its result, and call it with different inputs.',
+            code: `def calculate_area(width, height):
+    return width * height
+
+small_room = calculate_area(10, 12)
+large_room = calculate_area(15, 18)
+
+print(f"Small room: {small_room} sq ft")
+print(f"Large room: {large_room} sq ft")`,
+        },
+        collections: {
+            description: 'Access ordered list items and key-value data stored in a dictionary.',
+            code: `languages = ["Python", "JavaScript", "SQL"]
+developer = {
+    "name": "Ada",
+    "role": "Software Developer",
+    "favorite_language": languages[0],
+}
+
+print(languages)
+print(developer["name"])
+print(developer["favorite_language"])`,
+        },
+    };
+    let selectedExample = examples[exampleSelect.value];
+
+    function renderExample() {
+        selectedExample = examples[exampleSelect.value];
+        exampleDescription.textContent = selectedExample.description;
+        exampleViewer.setValue(selectedExample.code);
+        exampleViewer.refresh();
+    }
 
     function append(text, cls) {
         const span = document.createElement('span');
@@ -67,4 +152,11 @@
     });
     runBtn.addEventListener('click', () => run());
     document.getElementById('ide-clear').addEventListener('click', () => { out.textContent = ''; });
+    exampleSelect.addEventListener('change', renderExample);
+    useExampleBtn.addEventListener('click', () => {
+        editor.setValue(selectedExample.code);
+        editor.focus();
+        editor.setCursor(0, 0);
+    });
+    renderExample();
 })();
