@@ -237,6 +237,16 @@ def data_engineering():
     """Render the data engineering portfolio page."""
     return render_template('data_engineering.html')
 
+@app.route('/software-development')
+def software_development():
+    """Render the software development page."""
+    return render_template('software_development.html')
+
+@app.route('/ai-ml')
+def ai_ml():
+    """Render the AI/ML page."""
+    return render_template('ai_ml.html')
+
 @app.route('/resume')
 def resume():
     """Serve the personal resume PDF."""
