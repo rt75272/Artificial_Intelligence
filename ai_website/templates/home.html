@@ -6,7 +6,7 @@
 <script src="{{ url_for('static', filename='js/home_demo.js') }}" defer></script>
 <script src="{{ url_for('static', filename='js/home_digit_demo.js') }}" defer></script>
 <script src="{{ url_for('static', filename='js/home_cluster_demo.js') }}" defer></script>
-<script src="{{ url_for('static', filename='js/role_fit_demo.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/home_pathfinding_demo.js') }}" defer></script>
 {% endblock %}
 
 {% block content %}
@@ -65,112 +65,6 @@
                     <span>SOFTWARE / AI / EXPERIMENTATION</span>
                     <i class="fas fa-arrow-up-right-from-square"></i>
                 </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="role-fit" id="data-engineer-fit" aria-labelledby="role-fit-title">
-    <div class="container">
-        <div class="role-fit-layout">
-            <div class="role-fit-intro">
-                <h2 id="role-fit-title">From data to decisions.</h2>
-                <p>I enjoy turning reliable data into useful information for the people who rely on it.</p>
-                <p>Open each area and try a hands-on example of how I approach the work. All records are fictional and stay in your browser.</p>
-                <div class="role-fit-actions">
-                    <a href="{{ url_for('data_engineering') }}" class="role-fit-resume">Explore my data engineering approach <span aria-hidden="true">↗</span></a>
-                    <a href="{{ url_for('resume') }}" class="role-fit-resume">View my resume <span aria-hidden="true">↗</span></a>
-                </div>
-                <div class="role-fit-note">
-                    <strong>My approach</strong>
-                    <p>I value empowerment, professionalism, innovation, and collaboration, and I aim to bring them to every data project.</p>
-                </div>
-            </div>
-            <div class="role-fit-list">
-                <noscript><p class="role-demo-notice">These demonstrations need JavaScript enabled. The experience summaries remain available below.</p></noscript>
-                <details class="role-fit-item" open>
-                    <summary><span><span class="role-fit-number">01</span> Data quality &amp; preparation</span></summary>
-                    <div class="role-fit-detail">
-                        <p><strong>Role priority:</strong> Help maintain accurate, reliable data for reporting.</p>
-                        <p><strong>My experience:</strong> At Augmodo, I gathered and annotated datasets, applied quality controls, and worked with preprocessing to address anomalies. At Boise State, I managed biomedical image datasets and model-training pipelines.</p>
-                        <div class="role-demo">
-                            <p class="role-demo-label">TRY IT / QUALITY CHECK</p>
-                            <h4>Find records that need review</h4>
-                            <p>Check a fictional intake batch for duplicate IDs, missing counts, and negative counts. Flagged rows are excluded, not silently corrected.</p>
-                            <div class="role-demo-table-wrap"><table class="role-demo-table"><caption>Sample intake batch</caption><thead><tr><th scope="col">ID</th><th scope="col">Branch</th><th scope="col">Requests</th></tr></thead><tbody id="role-quality-data"></tbody></table></div>
-                            <button type="button" class="role-demo-button" id="role-quality-run">Check data quality</button>
-                            <div class="role-demo-result" id="role-quality-result" role="status" aria-live="polite">Run the check to see which records need review.</div>
-                        </div>
-                    </div>
-                </details>
-                <details class="role-fit-item">
-                    <summary><span><span class="role-fit-number">02</span> SQL &amp; scripting</span></summary>
-                    <div class="role-fit-detail">
-                        <p><strong>Role priority:</strong> Use SQL and introductory programming to support data processes and scripts.</p>
-                        <p><strong>My experience:</strong> My toolkit includes SQL, Python, and JavaScript. As a web developer, I've built applications and REST APIs for data collection and interactive tools, and troubleshot issues through delivery.</p>
-                        <div class="role-demo">
-                            <p class="role-demo-label">TRY IT / QUERY BUILDER</p>
-                            <h4>Summarize requests by branch</h4>
-                            <p>Choose a branch to see the equivalent SQL and a result computed in your browser from the fictional records below. No database is queried.</p>
-                            <details class="role-demo-source"><summary>View source records</summary><div class="role-demo-table-wrap"><table class="role-demo-table"><caption>Sample monthly requests</caption><thead><tr><th scope="col">Month</th><th scope="col">Branch</th><th scope="col">Requests</th></tr></thead><tbody id="role-query-data"></tbody></table></div></details>
-                            <label for="role-query-branch">Branch</label>
-                            <select id="role-query-branch"><option value="all">All branches</option><option>Boise</option><option>Meridian</option><option>Nampa</option></select>
-                            <button type="button" class="role-demo-button" id="role-query-run">Build summary</button>
-                            <div class="role-demo-result" id="role-query-result" role="status" aria-live="polite">Choose a branch and build the summary.</div>
-                        </div>
-                    </div>
-                </details>
-                <details class="role-fit-item">
-                    <summary><span><span class="role-fit-number">03</span> Analysis &amp; business insights</span></summary>
-                    <div class="role-fit-detail">
-                        <p><strong>Role priority:</strong> Organize data and support business reporting and analysis.</p>
-                        <p><strong>My experience:</strong> As an operations manager, I analyzed seasonal purchasing and repair trends to build inventory models. My yield forecasting demo shows how simulated inputs can be turned into interpretable outputs and contributing factors.</p>
-                        <div class="role-demo">
-                            <p class="role-demo-label">TRY IT / REPORTING</p>
-                            <h4>Answer a reporting question</h4>
-                            <p>How did a month's sample request volume compare with the previous month? Select a month to create a concise report from fictional data.</p>
-                            <details class="role-demo-source"><summary>View source records</summary><div class="role-demo-table-wrap"><table class="role-demo-table"><caption>Sample monthly requests</caption><thead><tr><th scope="col">Month</th><th scope="col">Branch</th><th scope="col">Requests</th></tr></thead><tbody id="role-report-data"></tbody></table></div></details>
-                            <label for="role-report-month">Reporting month</label>
-                            <select id="role-report-month"><option value="February">February</option><option value="March">March</option></select>
-                            <button type="button" class="role-demo-button" id="role-report-run">Create report</button>
-                            <div class="role-demo-result" id="role-report-result" role="status" aria-live="polite">Choose a month to create the report.</div>
-                        </div>
-                    </div>
-                </details>
-                <details class="role-fit-item">
-                    <summary><span><span class="role-fit-number">04</span> Collaboration &amp; testing</span></summary>
-                    <div class="role-fit-detail">
-                        <p><strong>Role priority:</strong> Communicate with teammates, support enhancements, and share knowledge.</p>
-                        <p><strong>My experience:</strong> I partnered with software engineers on testing, validation, and bug resolution, and have managed web projects through client delivery. I'd bring that collaborative approach to learning and documenting a team's processes.</p>
-                        <div class="role-demo">
-                            <p class="role-demo-label">TRY IT / TEAM HANDOFF</p>
-                            <h4>Document a data issue</h4>
-                            <p>Choose an issue found in the sample intake batch to generate a concise, reproducible handoff for a teammate.</p>
-                            <label for="role-issue-type">Issue to document</label>
-                            <select id="role-issue-type"><option value="duplicate">Duplicate ID</option><option value="missing">Missing request count</option><option value="negative">Negative request count</option></select>
-                            <button type="button" class="role-demo-button" id="role-issue-run">Create handoff</button>
-                            <div class="role-demo-result" id="role-issue-result" role="status" aria-live="polite">Choose an issue to create a handoff.</div>
-                        </div>
-                    </div>
-                </details>
-                <details class="role-fit-item">
-                    <summary><span><span class="role-fit-number">05</span> Education &amp; relational foundations</span></summary>
-                    <div class="role-fit-detail">
-                        <p><strong>Role priority:</strong> Bring a foundation in computing and a willingness to learn.</p>
-                        <p><strong>My background:</strong> I hold a bachelor's degree in Computer Science, a Data Science Certificate, and a master's in Artificial Intelligence and Machine Learning, alongside a graduate certificate in Cyber Security.</p>
-                        <div class="role-demo">
-                            <p class="role-demo-label">TRY IT / RELATIONAL DATA</p>
-                            <h4>Explore a database join</h4>
-                            <p>Choose a join to connect fictional branches to request totals. The result is calculated in your browser; the SQL illustrates the equivalent query.</p>
-                            <div class="role-demo-table-wrap"><table class="role-demo-table"><caption>Branches</caption><thead><tr><th scope="col">Branch ID</th><th scope="col">Branch</th></tr></thead><tbody id="role-join-branches"></tbody></table></div>
-                            <div class="role-demo-table-wrap"><table class="role-demo-table"><caption>Request totals</caption><thead><tr><th scope="col">Branch ID</th><th scope="col">Requests</th></tr></thead><tbody id="role-join-requests"></tbody></table></div>
-                            <label for="role-join-type">Join type</label>
-                            <select id="role-join-type"><option value="inner">INNER JOIN</option><option value="left">LEFT JOIN</option></select>
-                            <button type="button" class="role-demo-button" id="role-join-run">Compare records</button>
-                            <div class="role-demo-result" id="role-join-result" role="status" aria-live="polite">Choose a join type to see the result.</div>
-                        </div>
-                    </div>
-                </details>
             </div>
         </div>
     </div>
@@ -315,6 +209,50 @@
                     aria-label="K-means clustering space. Click to add a point. Focus and use arrow keys to position, then press Enter to add a point."
                 ></canvas>
                 <p class="home-lab-help">Click to add a point, or use arrow keys and Enter.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="home-lab home-path" aria-labelledby="home-path-title">
+    <div class="container">
+        <div class="home-lab-heading">
+            <p class="home-lab-eyebrow">INTERACTIVE / 004</p>
+            <h2 id="home-path-title">How does a robot find its way?</h2>
+            <p>Build walls and watch a search algorithm explore the maze to find the shortest route.</p>
+        </div>
+        <div class="home-lab-card">
+            <div class="home-lab-copy">
+                <p class="home-lab-overline">BREADTH-FIRST SEARCH / PATHFINDING</p>
+                <h3>Block the way, then let it search.</h3>
+                <p class="home-lab-description">
+                    Click cells to add or remove walls between the start and the goal. The search expands
+                    outward one step at a time until it reaches the goal, then traces the shortest path back.
+                </p>
+                <div class="home-lab-actions">
+                    <button class="btn btn-primary" type="button" id="home-path-run">
+                        Find path <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                    <button class="home-lab-reset" type="button" id="home-path-reset">Reset maze</button>
+                </div>
+                <p class="home-lab-status" id="home-path-status" role="status" aria-live="polite">
+                    Ready to search.
+                </p>
+            </div>
+            <div class="home-lab-board">
+                <div class="home-lab-board-header">
+                    <span>MAZE</span>
+                    <span>START → GOAL</span>
+                </div>
+                <canvas
+                    class="home-lab-canvas"
+                    id="home-path-canvas"
+                    width="640"
+                    height="420"
+                    tabindex="0"
+                    aria-label="Maze grid. Click a cell to toggle a wall. Focus and use arrow keys to move, then press Enter to toggle a wall."
+                ></canvas>
+                <p class="home-lab-help">Click to toggle a wall, or use arrow keys and Enter.</p>
             </div>
         </div>
     </div>
