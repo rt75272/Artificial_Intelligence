@@ -24,5 +24,16 @@ class SoftwareAndMlPagesTest(unittest.TestCase):
         self.assertIn(b'href="/ai-ml"', home.data)
 
 
+class WebDevelopmentPageTest(unittest.TestCase):
+    def test_page_renders_with_examples_and_nav(self):
+        client = app.test_client()
+        page = client.get("/web-development")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn(b"Flask", page.data)
+        self.assertIn(b'class="language-python"', page.data)
+        self.assertIn(b"{{ task.title }}", page.data)
+        self.assertIn(b'href="/web-development"', client.get("/").data)
+
+
 if __name__ == "__main__":
     unittest.main()

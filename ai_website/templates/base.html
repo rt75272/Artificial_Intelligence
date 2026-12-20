@@ -47,6 +47,9 @@
                 <a href="{{ url_for('software_development') }}" class="nav-link {% if request.endpoint == 'software_development' %}active{% endif %}">
                     <i class="fas fa-code" aria-hidden="true"></i> Software
                 </a>
+                <a href="{{ url_for('web_development') }}" class="nav-link {% if request.endpoint == 'web_development' %}active{% endif %}">
+                    <i class="fas fa-globe" aria-hidden="true"></i> Web
+                </a>
                 <a href="{{ url_for('ai_ml') }}" class="nav-link {% if request.endpoint == 'ai_ml' %}active{% endif %}">
                     <i class="fas fa-brain" aria-hidden="true"></i> AI/ML
                 </a>
