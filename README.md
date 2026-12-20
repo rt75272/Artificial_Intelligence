@@ -1,6 +1,8 @@
 # Artificial Intelligence and Machine Learning
 
 A modern, responsive Flask-based personal portfolio website showcasing Ryan Thompson's artificial intelligence projects, expertise, and interactive demonstrations.
+## GitHub Gist
+[Repo Gist](https://gist.github.com/rt75272/30c073092fbf2e6ea93f9d651cf1cb9c)
 
 ## 🎯 Features
 
