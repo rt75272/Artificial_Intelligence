@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}AI/ML - Ryan Thompson{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/data_engineering.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/monokai.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
+<script>
+    window.addEventListener('load', function () {
+        if (window.hljs) {
+            window.hljs.highlightAll();
+        }
+    });
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="page-header about-hero">
+    <div class="container">
+        <p class="about-hero-kicker">AI / MACHINE LEARNING</p>
+        <h1 class="page-title">Models that hold up.</h1>
+        <p class="page-subtitle">Machine-learning work evaluated honestly, from scikit-learn pipelines to math written from scratch.</p>
+        <div class="about-hero-links">
+            <a href="#code-examples">See the code examples <span aria-hidden="true">↓</span></a>
+            <a href="{{ url_for('software_development') }}">Explore software development examples <span aria-hidden="true">↗</span></a>
+        </div>
+    </div>
+</section>
+
+<section class="about-story" aria-labelledby="approach-title">
+    <div class="container">
+        <div class="about-story-grid">
+            <div>
+                <p class="about-eyebrow">MY APPROACH</p>
+                <h2 id="approach-title">Good models come from honest evaluation.</h2>
+            </div>
+            <div class="about-story-copy">
+                <p>I care about avoiding leakage, measuring the right metrics, and understanding the math behind the tools.</p>
+                <p>All examples use fictional, synthetic data.</p>
+            </div>
+        </div>
+        <div class="about-principles" aria-label="My approach">
+            <article><span>01 / SPLIT</span><h3>Prevent leakage</h3><p>Fit preprocessing on training data only.</p></article>
+            <article><span>02 / MEASURE</span><h3>Use the right metrics</h3><p>Look past accuracy on imbalanced data.</p></article>
+            <article><span>03 / UNDERSTAND</span><h3>Know the fundamentals</h3><p>Gradients and loss functions demystify frameworks.</p></article>
+        </div>
+    </div>
+</section>
+
+<section class="sql-walkthrough" id="code-examples" aria-labelledby="code-examples-title">
+    <div class="container">
+        <div class="about-section-heading">
+            <p class="about-eyebrow">PYTHON / AI-ML</p>
+            <h2 id="code-examples-title">Three questions, one engineering mindset.</h2>
+        </div>
+
+        <article class="sql-qa" id="ml-pipeline">
+            <div class="sql-qa-copy">
+                <p class="sql-qa-step">02 / TRAIN WITHOUT LEAKAGE</p>
+                <h3>Build an honest ML evaluation for imbalanced data.</h3>
+                <p><strong>Question:</strong> A classifier scores 95% accuracy on a dataset where only 15% of rows are positive. How do you evaluate it fairly?</p>
+                <p><strong>Answer:</strong> Split with stratification, keep preprocessing inside a pipeline so it is fit only on training data, handle class imbalance, and report per-class precision and recall instead of accuracy alone.</p>
+                <p class="sql-qa-note"><strong>Watch for leakage:</strong> Scaling the full dataset before splitting leaks test statistics into training and inflates results. The example uses fictional synthetic data.</p>
+            </div>
+            <div class="sql-ide" aria-label="Python code example: scikit-learn pipeline">
+                <div class="sql-ide-titlebar">
+                    <span class="sql-ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="sql-ide-tab">train_classifier.py</span>
+                    <span class="sql-ide-language">PYTHON</span>
+                </div>
+                <pre><code class="language-python">import numpy as np
+from sklearn.datasets import make_classification
+from sklearn.metrics import classification_report
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+X, y = make_classification(n_samples=1_000, n_features=8, weights=[0.85], random_state=42)
+
+# Stratify so the rare class appears in both splits.
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=42
+)
+
+# The scaler lives inside the pipeline, so it is fit on training data only.
+model = make_pipeline(
+    StandardScaler(),
+    LogisticRegression(class_weight="balanced", max_iter=500),
+)
+model.fit(X_train, y_train)
+
+print(classification_report(y_test, model.predict(X_test)))</code></pre>
+            </div>
+        </article>
+
+        <article class="sql-qa" id="neural-from-scratch">
+            <div class="sql-qa-copy">
+                <p class="sql-qa-step">03 / UNDERSTAND THE MATH</p>
+                <h3>Implement softmax regression from first principles.</h3>
+                <p><strong>Question:</strong> What actually happens inside a classifier's training loop, and how do you avoid numeric overflow?</p>
+                <p><strong>Answer:</strong> Compute class probabilities with a softmax, measure error against one-hot labels, and step the weights down the cross-entropy gradient. Subtracting the row maximum before exponentiating keeps <code>exp</code> from overflowing.</p>
+                <p class="sql-qa-note"><strong>Why build it by hand:</strong> Knowing the gradient <code>probs - Y</code> makes frameworks like PyTorch less of a black box. Features should be scaled first.</p>
+            </div>
+            <div class="sql-ide" aria-label="Python code example: softmax regression with NumPy">
+                <div class="sql-ide-titlebar">
+                    <span class="sql-ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="sql-ide-tab">softmax_regression.py</span>
+                    <span class="sql-ide-language">PYTHON</span>
+                </div>
+                <pre><code class="language-python">import numpy as np
+
+
+def softmax(logits: np.ndarray) -> np.ndarray:
+    shifted = logits - logits.max(axis=1, keepdims=True)  # numerical stability
+    exp = np.exp(shifted)
+    return exp / exp.sum(axis=1, keepdims=True)
+
+
+def train(X, y, classes, lr=0.1, epochs=200):
+    n, d = X.shape
+    W, b = np.zeros((d, classes)), np.zeros(classes)
+    Y = np.eye(classes)[y]
+    for _ in range(epochs):
+        probs = softmax(X @ W + b)
+        grad = (probs - Y) / n          # gradient of cross-entropy loss
+        W -= lr * X.T @ grad
+        b -= lr * grad.sum(axis=0)
+    return W, b
+
+
+def predict(X, W, b):
+    return softmax(X @ W + b).argmax(axis=1)</code></pre>
+            </div>
+        </article>
+
+        <article class="sql-qa" id="threshold-tuning">
+            <div class="sql-qa-copy">
+                <p class="sql-qa-step">03 / PICK A DECISION THRESHOLD</p>
+                <h3>Choose a threshold from out-of-fold predictions.</h3>
+                <p><strong>Question:</strong> Default 0.5 cutoffs are poor for rare events. How do you pick a better one without fooling yourself?</p>
+                <p><strong>Answer:</strong> Generate cross-validated probabilities so every prediction is out-of-sample, then choose the threshold from the precision-recall curve based on the business cost of errors (F1 is used here as a simple example).</p>
+                <p class="sql-qa-note"><strong>Caveat:</strong> Tune on validation data and confirm on a held-out test set. Synthetic data only.</p>
+            </div>
+            <div class="sql-ide" aria-label="Python code example: threshold tuning">
+                <div class="sql-ide-titlebar">
+                    <span class="sql-ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="sql-ide-tab">threshold_tuning.py</span>
+                    <span class="sql-ide-language">PYTHON</span>
+                </div>
+                <pre><code class="language-python">from sklearn.datasets import make_classification
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import precision_recall_curve
+from sklearn.model_selection import StratifiedKFold, cross_val_predict
+
+X, y = make_classification(n_samples=1_000, n_features=10, weights=[0.9], random_state=7)
+
+# Out-of-fold probabilities: every row is scored by a model that never saw it.
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=7)
+proba = cross_val_predict(
+    RandomForestClassifier(n_estimators=200, random_state=7),
+    X, y, cv=cv, method="predict_proba",
+)[:, 1]
+
+precision, recall, thresholds = precision_recall_curve(y, proba)
+f1 = 2 * precision * recall / (precision + recall + 1e-12)
+best = f1[:-1].argmax()
+print(f"Best threshold {thresholds[best]:.2f} -> precision {precision[best]:.2f}, recall {recall[best]:.2f}")</code></pre>
+            </div>
+        </article>
+    </div>
+</section>
+{% endblock %}
