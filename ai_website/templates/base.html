@@ -44,11 +44,23 @@
                 <a href="{{ url_for('data_engineering') }}" class="nav-link {% if request.endpoint == 'data_engineering' %}active{% endif %}">
                     <i class="fas fa-database" aria-hidden="true"></i> Data
                 </a>
+                <a href="{{ url_for('software_development') }}" class="nav-link {% if request.endpoint == 'software_development' %}active{% endif %}">
+                    <i class="fas fa-code" aria-hidden="true"></i> Software
+                </a>
+                <a href="{{ url_for('web_development') }}" class="nav-link {% if request.endpoint == 'web_development' %}active{% endif %}">
+                    <i class="fas fa-globe" aria-hidden="true"></i> Web
+                </a>
+                <a href="{{ url_for('ai_ml') }}" class="nav-link {% if request.endpoint == 'ai_ml' %}active{% endif %}">
+                    <i class="fas fa-brain" aria-hidden="true"></i> AI/ML
+                </a>
                 <a href="{{ url_for('cycling') }}" class="nav-link {% if request.endpoint == 'cycling' %}active{% endif %}">
                     <i class="fas fa-bicycle" aria-hidden="true"></i> Cycling
                 </a>
                 <a href="{{ url_for('projects') }}" class="nav-link {% if request.endpoint == 'projects' or (request.endpoint and 'demo' in request.endpoint) %}active{% endif %}">
                     <i class="fas fa-flask" aria-hidden="true"></i> Demos
+                </a>
+                <a href="{{ url_for('ide') }}" class="nav-link {% if request.endpoint == 'ide' %}active{% endif %}">
+                    <i class="fas fa-terminal" aria-hidden="true"></i> IDE
                 </a>
                 <a href="{{ url_for('learn') }}" class="nav-link {% if request.endpoint in ['learn', 'learn_electrician', 'learn_electrician_topic'] %}active{% endif %}">
                     <i class="fas fa-graduation-cap" aria-hidden="true"></i> Learn

@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}Software Development - Ryan Thompson{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/data_engineering.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/monokai.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
+<script>
+    window.addEventListener('load', function () {
+        if (window.hljs) {
+            window.hljs.highlightAll();
+        }
+    });
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="page-header about-hero">
+    <div class="container">
+        <p class="about-hero-kicker">SOFTWARE DEVELOPMENT</p>
+        <h1 class="page-title">Code that ships.</h1>
+        <p class="page-subtitle">Clear, tested, maintainable software, shown through small Python examples.</p>
+        <div class="about-hero-links">
+            <a href="#code-examples">See the code examples <span aria-hidden="true">↓</span></a>
+            <a href="{{ url_for('ai_ml') }}">Explore AI/ML examples <span aria-hidden="true">↗</span></a>
+        </div>
+    </div>
+</section>
+
+<section class="about-story" aria-labelledby="approach-title">
+    <div class="container">
+        <div class="about-story-grid">
+            <div>
+                <p class="about-eyebrow">MY APPROACH</p>
+                <h2 id="approach-title">Good software is easy to change and easy to trust.</h2>
+            </div>
+            <div class="about-story-copy">
+                <p>I start with the problem, keep the design simple, and make correctness easy to check.</p>
+                <p>The examples are intentionally small so the reasoning is easy to follow.</p>
+            </div>
+        </div>
+        <div class="about-principles" aria-label="My approach">
+            <article><span>01 / DESIGN</span><h3>Keep it simple</h3><p>Small, focused functions and clear interfaces.</p></article>
+            <article><span>02 / VERIFY</span><h3>Test early</h3><p>Fast unit tests document and protect behavior.</p></article>
+            <article><span>03 / HARDEN</span><h3>Expect failure</h3><p>Validate inputs and handle transient errors deliberately.</p></article>
+        </div>
+    </div>
+</section>
+
+<section class="sql-walkthrough" id="code-examples" aria-labelledby="code-examples-title">
+    <div class="container">
+        <div class="about-section-heading">
+            <p class="about-eyebrow">PYTHON / SOFTWARE DEVELOPMENT</p>
+            <h2 id="code-examples-title">Three questions, one engineering mindset.</h2>
+        </div>
+
+        <article class="sql-qa" id="testable-code">
+            <div class="sql-qa-copy">
+                <p class="sql-qa-step">01 / WRITE TESTABLE CODE</p>
+                <h3>Keep business rules small, pure, and tested.</h3>
+                <p><strong>Question:</strong> A discounting function keeps growing new <code>if</code> branches and is hard to change safely. How would you restructure it?</p>
+                <p><strong>Answer:</strong> Model each rule as a small pure function, combine them in one place, and cover the behavior with fast unit tests. Pure functions have no hidden state, so tests need no mocks.</p>
+                <p class="sql-qa-note"><strong>Why it works:</strong> New rules are added without editing existing ones, and each test documents one decision. The <code>default=0.0</code> handles the empty-rules edge case.</p>
+            </div>
+            <div class="sql-ide" aria-label="Python code example: testable discount rules">
+                <div class="sql-ide-titlebar">
+                    <span class="sql-ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="sql-ide-tab">discounts.py</span>
+                    <span class="sql-ide-language">PYTHON</span>
+                </div>
+                <pre><code class="language-python">from dataclasses import dataclass
+from typing import Callable
+
+
+@dataclass(frozen=True)
+class Order:
+    subtotal: float
+    customer_tier: str
+
+
+def apply_discount(order: Order, rules: list[Callable[[Order], float]]) -> float:
+    """Return the best discount rate from independent rules."""
+    return max((rule(order) for rule in rules), default=0.0)
+
+
+def gold_rule(order: Order) -> float:
+    return 0.10 if order.customer_tier == "gold" else 0.0
+
+
+def bulk_rule(order: Order) -> float:
+    return 0.05 if order.subtotal >= 500 else 0.0
+
+
+def test_best_discount_wins():
+    order = Order(subtotal=600, customer_tier="gold")
+    assert apply_discount(order, [gold_rule, bulk_rule]) == 0.10
+
+
+def test_no_rules_means_no_discount():
+    assert apply_discount(Order(50, "basic"), []) == 0.0</code></pre>
+            </div>
+        </article>
+
+        <article class="sql-qa" id="retry-backoff">
+            <div class="sql-qa-copy">
+                <p class="sql-qa-step">02 / HANDLE FAILURE</p>
+                <h3>Retry flaky calls without hiding real bugs.</h3>
+                <p><strong>Question:</strong> A network call fails intermittently. How do you add resilience without masking real errors?</p>
+                <p><strong>Answer:</strong> Wrap it in a decorator that retries only specific transient exceptions, waits exponentially longer between tries, and re-raises on the final attempt.</p>
+                <p class="sql-qa-note"><strong>Why it works:</strong> Narrow exception types keep programming errors loud, and <code>functools.wraps</code> preserves the function's name and docs.</p>
+            </div>
+            <div class="sql-ide" aria-label="Python code example: retry decorator">
+                <div class="sql-ide-titlebar">
+                    <span class="sql-ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="sql-ide-tab">retry.py</span>
+                    <span class="sql-ide-language">PYTHON</span>
+                </div>
+                <pre><code class="language-python">import functools
+import time
+
+
+def retry(attempts=3, base_delay=0.5, exceptions=(ConnectionError, TimeoutError)):
+    """Retry a flaky call with exponential backoff."""
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            for attempt in range(1, attempts + 1):
+                try:
+                    return func(*args, **kwargs)
+                except exceptions:
+                    if attempt == attempts:
+                        raise  # surface the real error after the last try
+                    time.sleep(base_delay * 2 ** (attempt - 1))
+        return wrapper
+    return decorator
+
+
+@retry(attempts=4)
+def fetch_status(client, url):
+    return client.get(url, timeout=5).status_code</code></pre>
+            </div>
+        </article>
+
+        <article class="sql-qa" id="api-validation">
+            <div class="sql-qa-copy">
+                <p class="sql-qa-step">03 / DEFEND THE BOUNDARY</p>
+                <h3>Validate API input before it reaches your logic.</h3>
+                <p><strong>Question:</strong> How should a JSON endpoint treat malformed or missing input?</p>
+                <p><strong>Answer:</strong> Validate at the boundary, collect field-level errors, and return a clear <code>422</code> instead of letting bad data fail deep inside the application.</p>
+                <p class="sql-qa-note"><strong>Detail:</strong> <code>get_json(silent=True)</code> avoids an automatic 400/415 so the handler controls the response shape.</p>
+            </div>
+            <div class="sql-ide" aria-label="Python code example: Flask validation">
+                <div class="sql-ide-titlebar">
+                    <span class="sql-ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="sql-ide-tab">tasks_api.py</span>
+                    <span class="sql-ide-language">PYTHON</span>
+                </div>
+                <pre><code class="language-python">from flask import Flask, jsonify, request
+
+app = Flask(__name__)
+
+
+def validate_task(payload):
+    errors = {}
+    title = (payload or {}).get("title", "")
+    if not isinstance(title, str) or not title.strip():
+        errors["title"] = "A non-empty title is required."
+    elif len(title) > 120:
+        errors["title"] = "Title must be 120 characters or fewer."
+    return errors
+
+
+@app.post("/api/tasks")
+def create_task():
+    payload = request.get_json(silent=True)
+    errors = validate_task(payload)
+    if errors:
+        return jsonify({"errors": errors}), 422
+    return jsonify({"title": payload["title"].strip()}), 201</code></pre>
+            </div>
+        </article>
+    </div>
+</section>
+{% endblock %}

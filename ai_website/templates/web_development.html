@@ -1,0 +1,437 @@
+{% extends "base.html" %}
+
+{% block title %}Web Development with Python & Flask - Ryan Thompson{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/data_engineering.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/monokai.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
+<script>
+    window.addEventListener('load', function () {
+        if (window.hljs) {
+            window.hljs.highlightAll();
+        }
+    });
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="page-header about-hero">
+    <div class="container">
+        <p class="about-hero-kicker">WEB DEVELOPMENT</p>
+        <h1 class="page-title">Web development with Python &amp; Flask.</h1>
+        <p class="page-subtitle">A practical tour of building web apps: routing, templates, JSON APIs, databases, testing, and the frontend code that ties it together.</p>
+        <div class="about-hero-links">
+            <a href="#flask-basics">Flask basics <span aria-hidden="true">↓</span></a>
+            <a href="#rest-api">Build a REST API <span aria-hidden="true">↓</span></a>
+            <a href="#frontend">Frontend &amp; fetch <span aria-hidden="true">↓</span></a>
+        </div>
+    </div>
+</section>
+
+<section class="about-story" aria-labelledby="web-approach-title">
+    <div class="container">
+        <div class="about-story-grid">
+            <div>
+                <p class="about-eyebrow">THE BIG PICTURE</p>
+                <h2 id="web-approach-title">A browser asks, a server answers.</h2>
+            </div>
+            <div class="about-story-copy">
+                <p>Every web app is a conversation over HTTP. The browser sends a request (a method such as GET or POST, a URL, headers, and sometimes a body); the server returns a response (a status code, headers, and HTML or JSON). Flask is a small Python framework that makes that conversation easy to express.</p>
+                <p>Flask is "micro" by design: it gives you routing, request handling, and templating, then lets you pick the rest, whether that's SQLAlchemy for databases, WTForms for forms, or plain JavaScript on the frontend.</p>
+            </div>
+        </div>
+        <div class="about-principles" aria-label="Web development layers">
+            <article><span>01 / FRONTEND</span><h3>HTML, CSS, JavaScript</h3><p>What the user sees and touches. Semantic HTML, responsive CSS, and small, focused scripts.</p></article>
+            <article><span>02 / BACKEND</span><h3>Python &amp; Flask</h3><p>Routes, validation, business logic, and authentication live here, close to the data.</p></article>
+            <article><span>03 / DATA</span><h3>Storage &amp; APIs</h3><p>SQLite or PostgreSQL for persistence, JSON for talking to other clients and services.</p></article>
+        </div>
+    </div>
+</section>
+
+<section class="sql-walkthrough" id="flask-basics" aria-labelledby="flask-basics-title">
+    <div class="container">
+        <div class="about-section-heading">
+            <p class="about-eyebrow">FLASK FUNDAMENTALS</p>
+            <h2 id="flask-basics-title">From zero to a running app.</h2>
+            <p>The examples below are self-contained and use invented data. Each builds on the one before it.</p>
+        </div>
+
+        <article class="sql-qa" id="hello-flask">
+            <div class="sql-qa-copy">
+                <p class="sql-qa-step">01 / SETUP &amp; ROUTING</p>
+                <h3>Your first Flask app.</h3>
+                <p>Create a virtual environment, install Flask, and map URLs to Python functions with <code>@app.route</code>. Angle-bracket parts of a URL become function arguments, and converters like <code>int</code> validate them for free.</p>
+                <p class="sql-qa-note"><strong>Run it:</strong> <code>python -m venv .venv</code>, activate it, <code>pip install flask</code>, then <code>flask --app app run --debug</code>.</p>
+            </div>
+            <div class="sql-ide" aria-label="Python code example: a minimal Flask app">
+                <div class="sql-ide-titlebar">
+                    <span class="sql-ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="sql-ide-tab">app.py</span>
+                    <span class="sql-ide-language">Python</span>
+                </div>
+                <pre><code class="language-python">from flask import Flask
+from markupsafe import escape
+
+app = Flask(__name__)
+
+
+@app.route("/")
+def index():
+    return "Hello, Flask!"
+
+
+@app.route("/users/&lt;string:name&gt;")
+def greet(name):
+    return f"Welcome, {escape(name)}!"
+
+
+@app.route("/posts/&lt;int:post_id&gt;")
+def show_post(post_id):
+    # A non-integer id returns a 404 automatically.
+    return f"Post number {post_id}"
+
+
+if __name__ == "__main__":
+    app.run(debug=True)</code></pre>
+            </div>
+        </article>
+
+        <article class="sql-qa" id="templates">
+            <div class="sql-qa-copy">
+                <p class="sql-qa-step">02 / TEMPLATES</p>
+                <h3>Render HTML with Jinja2.</h3>
+                <p>Instead of building HTML strings, pass data to a template. Jinja2 escapes values automatically, which protects against cross-site scripting, and template inheritance lets every page share one layout.</p>
+                <p class="sql-qa-note"><strong>Tip:</strong> Use <code>url_for()</code> for links and static files so URLs keep working if routes change.</p>
+            </div>
+            <div class="sql-ide" aria-label="Python and Jinja code example: templates">
+                <div class="sql-ide-titlebar">
+                    <span class="sql-ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="sql-ide-tab">templates/tasks.html</span>
+                    <span class="sql-ide-language">Jinja2</span>
+                </div>
+                <pre><code class="language-django">{% raw %}{# route: return render_template("tasks.html", tasks=tasks) #}
+{% extends "base.html" %}
+
+{% block content %}
+  &lt;h1&gt;My tasks&lt;/h1&gt;
+  &lt;ul&gt;
+    {% for task in tasks %}
+      &lt;li class="{{ 'done' if task.done else 'open' }}"&gt;
+        {{ task.title }}
+      &lt;/li&gt;
+    {% else %}
+      &lt;li&gt;Nothing to do. Enjoy the day!&lt;/li&gt;
+    {% endfor %}
+  &lt;/ul&gt;
+  &lt;a href="{{ url_for('new_task') }}"&gt;Add a task&lt;/a&gt;
+{% endblock %}{% endraw %}</code></pre>
+            </div>
+        </article>
+
+        <article class="sql-qa" id="forms">
+            <div class="sql-qa-copy">
+                <p class="sql-qa-step">03 / FORMS &amp; VALIDATION</p>
+                <h3>Handle user input safely.</h3>
+                <p>One route can serve both GET (show the form) and POST (process it). Never trust input: validate on the server, even if the browser also validates. After a successful POST, redirect so a refresh doesn't resubmit the form (the Post/Redirect/Get pattern).</p>
+            </div>
+            <div class="sql-ide" aria-label="Python code example: form handling">
+                <div class="sql-ide-titlebar">
+                    <span class="sql-ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="sql-ide-tab">forms.py</span>
+                    <span class="sql-ide-language">Python</span>
+                </div>
+                <pre><code class="language-python">from flask import Flask, flash, redirect, render_template, request, url_for
+
+app = Flask(__name__)
+app.secret_key = "change-me"  # load from the environment in real apps
+tasks = []
+
+
+@app.route("/tasks/new", methods=["GET", "POST"])
+def new_task():
+    if request.method == "POST":
+        title = request.form.get("title", "").strip()
+        if not title:
+            flash("A title is required.")
+        elif len(title) &gt; 100:
+            flash("Keep titles under 100 characters.")
+        else:
+            tasks.append({"title": title, "done": False})
+            return redirect(url_for("task_list"))
+    return render_template("new_task.html")
+
+
+@app.route("/tasks")
+def task_list():
+    return render_template("tasks.html", tasks=tasks)</code></pre>
+            </div>
+            <div class="sql-ide" aria-label="Jinja code example: new task form">
+                <div class="sql-ide-titlebar">
+                    <span class="sql-ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="sql-ide-tab">templates/new_task.html</span>
+                    <span class="sql-ide-language">Jinja2</span>
+                </div>
+                <pre><code class="language-django">{% raw %}&lt;!doctype html&gt;
+&lt;title&gt;New task&lt;/title&gt;
+{% for message in get_flashed_messages() %}
+  &lt;p&gt;{{ message }}&lt;/p&gt;
+{% endfor %}
+&lt;form method="post"&gt;
+  &lt;label for="title"&gt;Title&lt;/label&gt;
+  &lt;input id="title" name="title" required maxlength="100"&gt;
+  &lt;button type="submit"&gt;Add task&lt;/button&gt;
+&lt;/form&gt;{% endraw %}</code></pre>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="about-experience" id="rest-api" aria-labelledby="rest-api-title">
+    <div class="container">
+        <div class="about-section-heading">
+            <p class="about-eyebrow">APIS &amp; DATA</p>
+            <h2 id="rest-api-title">Build a JSON REST API with a database.</h2>
+            <p>A REST API maps HTTP methods to actions on resources: GET reads, POST creates, PUT/PATCH updates, DELETE removes. Return meaningful status codes so clients know what happened.</p>
+        </div>
+
+        <article class="sql-qa" id="json-api">
+            <div class="sql-qa-copy">
+                <p class="sql-qa-step">04 / JSON ENDPOINTS</p>
+                <h3>CRUD with <code>jsonify</code>.</h3>
+                <p>This in-memory API shows the core shape: <code>201</code> for created resources, <code>400</code> for bad input, and <code>404</code> when something doesn't exist.</p>
+            </div>
+            <div class="sql-ide" aria-label="Python code example: REST API">
+                <div class="sql-ide-titlebar">
+                    <span class="sql-ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="sql-ide-tab">api.py</span>
+                    <span class="sql-ide-language">Python</span>
+                </div>
+                <pre><code class="language-python">from flask import Flask, jsonify, request
+
+app = Flask(__name__)
+books = {1: {"id": 1, "title": "Dune", "author": "Frank Herbert"}}
+next_id = 2
+
+
+@app.get("/api/books")
+def list_books():
+    return jsonify(list(books.values()))
+
+
+@app.get("/api/books/&lt;int:book_id&gt;")
+def get_book(book_id):
+    book = books.get(book_id)
+    if book is None:
+        return jsonify(error="Book not found"), 404
+    return jsonify(book)
+
+
+@app.post("/api/books")
+def create_book():
+    global next_id
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not data.get("title") or not data.get("author"):
+        return jsonify(error="title and author are required"), 400
+    book = {"id": next_id, "title": data["title"], "author": data["author"]}
+    books[next_id] = book
+    next_id += 1
+    return jsonify(book), 201
+
+
+@app.delete("/api/books/&lt;int:book_id&gt;")
+def delete_book(book_id):
+    if books.pop(book_id, None) is None:
+        return jsonify(error="Book not found"), 404
+    return "", 204</code></pre>
+            </div>
+        </article>
+
+        <article class="sql-qa" id="database">
+            <div class="sql-qa-copy">
+                <p class="sql-qa-step">05 / PERSISTENCE</p>
+                <h3>Store data with SQLAlchemy.</h3>
+                <p>An ORM maps Python classes to database tables. With Flask-SQLAlchemy you define models, query them with Python, and swap SQLite for PostgreSQL by changing one connection string.</p>
+                <p class="sql-qa-note"><strong>Install:</strong> <code>pip install flask-sqlalchemy</code>. For schema changes over time, add Flask-Migrate.</p>
+            </div>
+            <div class="sql-ide" aria-label="Python code example: Flask-SQLAlchemy">
+                <div class="sql-ide-titlebar">
+                    <span class="sql-ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="sql-ide-tab">models.py</span>
+                    <span class="sql-ide-language">Python</span>
+                </div>
+                <pre><code class="language-python">from flask import Flask, jsonify
+from flask_sqlalchemy import SQLAlchemy
+
+app = Flask(__name__)
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///tasks.db"
+db = SQLAlchemy(app)
+
+
+class Task(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(100), nullable=False)
+    done = db.Column(db.Boolean, default=False, nullable=False)
+
+    def to_dict(self):
+        return {"id": self.id, "title": self.title, "done": self.done}
+
+
+with app.app_context():
+    db.create_all()
+
+
+@app.get("/api/tasks")
+def open_tasks():
+    tasks = Task.query.filter_by(done=False).order_by(Task.id).all()
+    return jsonify([t.to_dict() for t in tasks])
+
+
+@app.post("/api/tasks/&lt;int:task_id&gt;/complete")
+def complete(task_id):
+    task = db.get_or_404(Task, task_id)
+    task.done = True
+    db.session.commit()
+    return jsonify(task.to_dict())</code></pre>
+            </div>
+        </article>
+
+        <article class="sql-qa" id="blueprints">
+            <div class="sql-qa-copy">
+                <p class="sql-qa-step">06 / STRUCTURE</p>
+                <h3>Blueprints and the app factory.</h3>
+                <p>As an app grows, split it into blueprints, each owning a group of related routes. An application factory builds a fresh app per call, which makes configuration and testing much easier.</p>
+            </div>
+            <div class="sql-ide" aria-label="Python code example: blueprints and app factory">
+                <div class="sql-ide-titlebar">
+                    <span class="sql-ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="sql-ide-tab">shop/__init__.py</span>
+                    <span class="sql-ide-language">Python</span>
+                </div>
+                <pre><code class="language-python">from flask import Blueprint, Flask, jsonify
+
+products = Blueprint("products", __name__, url_prefix="/products")
+
+
+@products.get("/")
+def list_products():
+    return jsonify(["keyboard", "mouse", "monitor"])
+
+
+def create_app(config=None):
+    app = Flask(__name__)
+    app.config.from_mapping(SECRET_KEY="dev")
+    if config:
+        app.config.update(config)
+    app.register_blueprint(products)
+    return app</code></pre>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="sql-walkthrough" id="frontend" aria-labelledby="frontend-title">
+    <div class="container">
+        <div class="about-section-heading">
+            <p class="about-eyebrow">THE FRONTEND</p>
+            <h2 id="frontend-title">Connect the browser to your API.</h2>
+            <p>Modern pages fetch JSON and update the DOM without a full reload. Pair a clean API with a little JavaScript and a responsive stylesheet.</p>
+        </div>
+
+        <article class="sql-qa" id="fetch-js">
+            <div class="sql-qa-copy">
+                <p class="sql-qa-step">07 / JAVASCRIPT</p>
+                <h3>Call your API with <code>fetch</code>.</h3>
+                <p>Always check <code>response.ok</code>, and build DOM nodes with <code>textContent</code> rather than <code>innerHTML</code> so user-provided text can never inject markup.</p>
+            </div>
+            <div class="sql-ide" aria-label="JavaScript code example: fetch">
+                <div class="sql-ide-titlebar">
+                    <span class="sql-ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="sql-ide-tab">books.js</span>
+                    <span class="sql-ide-language">JavaScript</span>
+                </div>
+                <pre><code class="language-javascript">async function loadBooks() {
+  const response = await fetch("/api/books");
+  if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+  const books = await response.json();
+
+  const list = document.querySelector("#books");
+  list.replaceChildren(
+    ...books.map((book) =&gt; {
+      const li = document.createElement("li");
+      li.textContent = `${book.title} by ${book.author}`;
+      return li;
+    })
+  );
+}
+
+async function addBook(title, author) {
+  const response = await fetch("/api/books", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title, author }),
+  });
+  if (!response.ok) {
+    const { error } = await response.json();
+    throw new Error(error);
+  }
+  await loadBooks();
+}
+
+loadBooks().catch(console.error);</code></pre>
+            </div>
+        </article>
+
+        <article class="sql-qa" id="testing">
+            <div class="sql-qa-copy">
+                <p class="sql-qa-step">08 / TESTING</p>
+                <h3>Test with Flask's test client.</h3>
+                <p>The test client calls your routes without running a server, so tests are fast. Use an app factory to give each test an isolated app and configuration.</p>
+            </div>
+            <div class="sql-ide" aria-label="Python code example: pytest with the Flask test client">
+                <div class="sql-ide-titlebar">
+                    <span class="sql-ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="sql-ide-tab">test_api.py</span>
+                    <span class="sql-ide-language">Python</span>
+                </div>
+                <pre><code class="language-python">import pytest
+from shop import create_app
+
+
+@pytest.fixture
+def client():
+    app = create_app({"TESTING": True})
+    return app.test_client()
+
+
+def test_list_products(client):
+    response = client.get("/products/")
+    assert response.status_code == 200
+    assert "keyboard" in response.get_json()
+
+
+def test_unknown_route_is_404(client):
+    assert client.get("/nope").status_code == 404</code></pre>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="about-experience" id="best-practices" aria-labelledby="best-practices-title">
+    <div class="container">
+        <div class="about-section-heading">
+            <p class="about-eyebrow">PRODUCTION READINESS</p>
+            <h2 id="best-practices-title">Habits that keep web apps healthy.</h2>
+        </div>
+        <div class="about-principles" aria-label="Web development best practices">
+            <article><span>SECURITY</span><h3>Never trust input</h3><p>Validate on the server, keep Jinja autoescaping on, use CSRF protection, hash passwords, and keep secrets in environment variables.</p></article>
+            <article><span>DEPLOYMENT</span><h3>Don't use the dev server</h3><p>Run behind a production WSGI server such as Gunicorn (<code>gunicorn "shop:create_app()"</code>) with HTTPS in front.</p></article>
+            <article><span>QUALITY</span><h3>Test and log</h3><p>Write tests for routes, use structured logging, and handle errors with custom 404 and 500 pages.</p></article>
+        </div>
+        <p>
+            <a class="about-text-link" href="{{ url_for('software_development') }}">See more software development examples <span aria-hidden="true">↗</span></a>
+        </p>
+    </div>
+</section>
+{% endblock %}

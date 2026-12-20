@@ -10,7 +10,12 @@ import logging
 import os
 import pickle
 import random
+import resource
 import secrets
+import shutil
+import subprocess
+import sys
+import tempfile
 import time
 import traceback
 from typing import Optional
@@ -237,6 +242,21 @@ def data_engineering():
     """Render the data engineering portfolio page."""
     return render_template('data_engineering.html')
 
+@app.route('/software-development')
+def software_development():
+    """Render the software development page."""
+    return render_template('software_development.html')
+
+@app.route('/web-development')
+def web_development():
+    """Render the web development with Python and Flask page."""
+    return render_template('web_development.html')
+
+@app.route('/ai-ml')
+def ai_ml():
+    """Render the AI/ML page."""
+    return render_template('ai_ml.html')
+
 @app.route('/resume')
 def resume():
     """Serve the personal resume PDF."""
@@ -341,6 +361,70 @@ def fab_yield_intelligence_demo():
 def pathfinding_demo():
     """Render the A* pathfinding demo page."""
     return render_template('pathfinding.html')
+
+IDE_ENABLED = os.environ.get('AI_IDE_ENABLED', '1') != '0'
+IDE_TIMEOUT = 10
+IDE_MAX_OUTPUT = 20000
+IDE_MAX_CODE = 50000
+IDE_MAX_COMMAND = 500
+
+
+def _ide_limits():
+    """Apply resource limits to the shell subprocess."""
+    resource.setrlimit(resource.RLIMIT_CPU, (IDE_TIMEOUT, IDE_TIMEOUT))
+    resource.setrlimit(resource.RLIMIT_AS, (1024 * 1024 * 1024,) * 2)
+    resource.setrlimit(resource.RLIMIT_FSIZE, (5 * 1024 * 1024,) * 2)
+    resource.setrlimit(resource.RLIMIT_NPROC, (64, 64))
+
+
+@app.route('/ide')
+def ide():
+    """Render the interactive Python IDE page."""
+    return render_template('ide.html', ide_enabled=IDE_ENABLED)
+
+
+@app.route('/api/ide/run', methods=['POST'])
+def ide_run():
+    """Save the editor code as main.py and run a shell command next to it."""
+    if not IDE_ENABLED:
+        return jsonify({'error': 'The IDE is disabled on this server.'}), 403
+    data = request.get_json(silent=True) or {}
+    code = data.get('code', '')
+    command = (data.get('command') or 'python3 main.py').strip()
+    if not isinstance(code, str) or not isinstance(command, str):
+        return jsonify({'error': 'Invalid request.'}), 400
+    if len(code) > IDE_MAX_CODE or len(command) > IDE_MAX_COMMAND:
+        return jsonify({'error': 'Code or command too long.'}), 400
+    shell = shutil.which('zsh') or shutil.which('bash') or '/bin/sh'
+    workdir = tempfile.mkdtemp(prefix='ide_')
+    try:
+        with open(os.path.join(workdir, 'main.py'), 'w', encoding='utf-8') as fh:
+            fh.write(code)
+        # `python`/`python3` resolve to the interpreter running the app
+        env = {
+            'PATH': os.path.dirname(sys.executable) + os.pathsep + '/usr/local/bin:/usr/bin:/bin',
+            'HOME': workdir,
+            'TERM': 'dumb',
+            'PYTHONDONTWRITEBYTECODE': '1',
+            'PYTHONUNBUFFERED': '1',
+        }
+        started = time.time()
+        try:
+            proc = subprocess.run(
+                [shell, '-c', command], cwd=workdir, env=env, capture_output=True,
+                timeout=IDE_TIMEOUT, preexec_fn=_ide_limits, stdin=subprocess.DEVNULL,
+            )
+            out, err, rc, timed_out = proc.stdout, proc.stderr, proc.returncode, False
+        except subprocess.TimeoutExpired as exc:
+            out, err, rc, timed_out = exc.stdout or b'', exc.stderr or b'', 124, True
+        decode = lambda b: b[:IDE_MAX_OUTPUT].decode('utf-8', 'replace')
+        return jsonify({
+            'stdout': decode(out), 'stderr': decode(err), 'exit_code': rc,
+            'timed_out': timed_out, 'shell': os.path.basename(shell),
+            'elapsed': round(time.time() - started, 3),
+        })
+    finally:
+        shutil.rmtree(workdir, ignore_errors=True)
 
 @app.route('/demos/monte-carlo-pi')
 def monte_carlo_pi_demo():
