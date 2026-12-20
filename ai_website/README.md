@@ -5,7 +5,7 @@ A modern, responsive Flask-based personal portfolio website showcasing Ryan Thom
 ## 🎯 Features
 
 - **Professional Home Page**: Personal landing page with AI expertise overview and animated hero section
-- **Data Engineer Role Spotlight**: Five interactive, browser-only examples covering data quality, SQL-style summaries, reporting, issue handoffs, and relational joins using fictional data
+- **Data Examples**: Five interactive, browser-only examples covering data quality, SQL-style summaries, reporting, issue handoffs, and relational joins using fictional data
 - **Data Engineering Page**: A data-wrangling example and Ryan's approach to data engineering, using fictional records
 - **Comprehensive About Page**: Experience, education, interactive projects, and data engineering focus
 - **AI Demos Section**: Placeholder for future interactive AI project demonstrations
