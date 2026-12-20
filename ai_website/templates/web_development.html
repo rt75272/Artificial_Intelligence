@@ -72,6 +72,7 @@
                     <span class="sql-ide-language">Python</span>
                 </div>
                 <pre><code class="language-python">from flask import Flask
+from markupsafe import escape
 
 app = Flask(__name__)
 
@@ -83,7 +84,7 @@ def index():
 
 @app.route("/users/&lt;string:name&gt;")
 def greet(name):
-    return f"Welcome, {name}!"
+    return f"Welcome, {escape(name)}!"
 
 
 @app.route("/posts/&lt;int:post_id&gt;")
@@ -166,6 +167,23 @@ def new_task():
 def task_list():
     return render_template("tasks.html", tasks=tasks)</code></pre>
             </div>
+            <div class="sql-ide" aria-label="Jinja code example: new task form">
+                <div class="sql-ide-titlebar">
+                    <span class="sql-ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="sql-ide-tab">templates/new_task.html</span>
+                    <span class="sql-ide-language">Jinja2</span>
+                </div>
+                <pre><code class="language-django">{% raw %}&lt;!doctype html&gt;
+&lt;title&gt;New task&lt;/title&gt;
+{% for message in get_flashed_messages() %}
+  &lt;p&gt;{{ message }}&lt;/p&gt;
+{% endfor %}
+&lt;form method="post"&gt;
+  &lt;label for="title"&gt;Title&lt;/label&gt;
+  &lt;input id="title" name="title" required maxlength="100"&gt;
+  &lt;button type="submit"&gt;Add task&lt;/button&gt;
+&lt;/form&gt;{% endraw %}</code></pre>
+            </div>
         </article>
     </div>
 </section>
@@ -213,8 +231,8 @@ def get_book(book_id):
 @app.post("/api/books")
 def create_book():
     global next_id
-    data = request.get_json(silent=True) or {}
-    if not data.get("title") or not data.get("author"):
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not data.get("title") or not data.get("author"):
         return jsonify(error="title and author are required"), 400
     book = {"id": next_id, "title": data["title"], "author": data["author"]}
     books[next_id] = book
