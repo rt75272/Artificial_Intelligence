@@ -242,6 +242,11 @@ def software_development():
     """Render the software development page."""
     return render_template('software_development.html')
 
+@app.route('/web-development')
+def web_development():
+    """Render the web development with Python and Flask page."""
+    return render_template('web_development.html')
+
 @app.route('/ai-ml')
 def ai_ml():
     """Render the AI/ML page."""
