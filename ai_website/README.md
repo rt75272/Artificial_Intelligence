@@ -94,6 +94,38 @@ uv run gunicorn -w 4 -b 0.0.0.0:5000 app:app
 - **Static Assets**: Organized CSS and JavaScript with modern best practices
 - **Error Handling**: Custom error pages and graceful error handling
 
+### Linting and Tests
+
+Install the development dependencies, then run the Python lint and test suites:
+
+```bash
+uv sync
+uv run ruff check .
+uv run python -m unittest discover -s tests -p "test_*.py"
+```
+
+Apply safe lint fixes and import sorting with:
+
+```bash
+uv run ruff check --fix .
+```
+
+### Automatic Linting Before Push
+
+After installing dependencies, enable the tracked Git pre-push hook once per
+clone:
+
+```bash
+uv run pre-commit install --hook-type pre-push
+```
+
+Every `git push` will then run `uv run ruff check .`. The push stops if linting
+fails. To check the hook manually, run:
+
+```bash
+uv run pre-commit run --all-files --hook-stage pre-push
+```
+
 ### Adding New Features
 
 1. **New Pages**: Add route handlers in `app.py` and corresponding templates

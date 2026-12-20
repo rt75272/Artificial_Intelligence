@@ -1,11 +1,36 @@
-from flask import Blueprint, render_template, request, jsonify, redirect, url_for, session
-from website_models import PRODUCT_MAP, PRODUCTS
-from website_cart import cart_add, cart_remove, cart_clear, cart_items, cart_count
-from website_config import settings
 import smtplib
 from email.message import EmailMessage
 
+from flask import Blueprint, jsonify, redirect, render_template, request, url_for
+
+from website_cart import cart_add, cart_clear, cart_count, cart_items, cart_remove
+from website_config import settings
+from website_models import PRODUCT_MAP, PRODUCTS
+
 website_bp = Blueprint('website_bp', __name__, template_folder='templates')
+
+
+def _build_cart_summary() -> tuple[list[dict], float]:
+    """Return enriched cart items and the current order total."""
+    enriched: list[dict] = []
+    total = 0.0
+    for item in cart_items():
+        product = PRODUCT_MAP.get(item["product_id"])
+        if not product:
+            continue
+        subtotal = product.price * item["qty"]
+        total += subtotal
+        enriched.append({
+            "product": product,
+            "qty": item["qty"],
+            "subtotal": subtotal,
+        })
+    return enriched, total
+
+
+def _is_valid_email(email: str) -> bool:
+    return "@" in email and "." in email.split("@")[-1]
+
 
 @website_bp.route("/")
 def home():
@@ -17,19 +42,7 @@ def demo():
 
 @website_bp.route("/cart")
 def view_cart():
-    items = cart_items()
-    enriched = []
-    total = 0.0
-    for item in items:
-        product = PRODUCT_MAP.get(item["product_id"])
-        if product:
-            subtotal = product.price * item["qty"]
-            total += subtotal
-            enriched.append({
-                "product": product,
-                "qty": item["qty"],
-                "subtotal": subtotal,
-            })
+    enriched, total = _build_cart_summary()
     return render_template("website/cart.html", items=enriched, total=total, cart_count=cart_count())
 
 @website_bp.route("/cart/add/<product_id>", methods=["POST"])
@@ -45,15 +58,7 @@ def remove_from_cart(product_id):
 
 @website_bp.route("/checkout")
 def checkout_page():
-    items = cart_items()
-    enriched = []
-    total = 0.0
-    for item in items:
-        product = PRODUCT_MAP.get(item["product_id"])
-        if product:
-            subtotal = product.price * item["qty"]
-            total += subtotal
-            enriched.append({"product": product, "qty": item["qty"], "subtotal": subtotal})
+    enriched, total = _build_cart_summary()
 
     if not enriched:
         return redirect(url_for("website_bp.view_cart"))
@@ -92,7 +97,7 @@ def demo_contact():
     if not all([fname, lname, email, project]):
         return jsonify({"error": "All fields are required."}), 422
 
-    if "@" not in email or "." not in email.split("@")[-1]:
+    if not _is_valid_email(email):
         return jsonify({"error": "Invalid email address."}), 422
 
     if not settings.smtp_user or not settings.smtp_password:

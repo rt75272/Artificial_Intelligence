@@ -2,6 +2,7 @@ import os
 
 
 class Settings:
+    """Environment-driven settings for the /website storefront blueprint."""
     app_name: str = "WebCraft Store"
     secret_key: str = os.environ.get("SECRET_KEY", "change-me-in-production-use-a-long-random-string")
 

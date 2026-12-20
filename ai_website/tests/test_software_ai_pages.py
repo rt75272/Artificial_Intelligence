@@ -4,8 +4,9 @@ import re
 import unittest
 from urllib.parse import quote
 
-from app import app
 from jinja2 import DictLoader
+
+from app import app
 
 
 class SoftwareAndMlPagesTest(unittest.TestCase):

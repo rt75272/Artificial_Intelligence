@@ -18,12 +18,14 @@ import sys
 import tempfile
 import time
 import traceback
-from typing import Optional
+from typing import Callable, Optional
 
 import numpy as np
 from flask import Flask, jsonify, redirect, render_template, request, send_file, url_for
 from PIL import Image
 from sklearn.ensemble import RandomForestRegressor
+
+from website_blueprint import website_bp
 
 # Configure application logging.
 logging.basicConfig(level=logging.INFO)
@@ -31,8 +33,6 @@ logger = logging.getLogger(__name__)
 
 # Initialize Flask application.
 app = Flask(__name__)
-
-from website_blueprint import website_bp
 app.register_blueprint(website_bp, url_prefix='/website')
 
 # Global model variables.
@@ -219,43 +219,31 @@ def enhanced_preprocess(image_data: str) -> Optional[np.ndarray]:
         logger.error(f"Preprocessing failed: {e}")
         return None
 
-@app.route('/')
-def home():
-    """Render the home page.
+def _register_template_route(
+    rule: str,
+    endpoint: str,
+    template_name: str,
+    *,
+    aliases: tuple[str, ...] = (),
+    context_factory: Optional[Callable[[], dict]] = None,
+) -> None:
+    """Register a route that renders a static template, with optional aliases."""
+    def _render_view():
+        context = context_factory() if context_factory else {}
+        return render_template(template_name, **context)
 
-    Returns:
-        str: Rendered HTML template for the home page.
-    """
-    return render_template('home.html')
+    _render_view.__name__ = endpoint
+    app.add_url_rule(rule, endpoint=endpoint, view_func=_render_view)
+    for idx, alias in enumerate(aliases):
+        app.add_url_rule(alias, endpoint=f"{endpoint}__alias_{idx}", view_func=_render_view)
 
-@app.route('/about')
-def about():
-    """Render the about page.
 
-    Returns:
-        str: Rendered HTML template for the about page.
-    """
-    return render_template('about.html')
-
-@app.route('/data-engineering')
-def data_engineering():
-    """Render the data engineering portfolio page."""
-    return render_template('data_engineering.html')
-
-@app.route('/software-development')
-def software_development():
-    """Render the software development page."""
-    return render_template('software_development.html')
-
-@app.route('/web-development')
-def web_development():
-    """Render the web development with Python and Flask page."""
-    return render_template('web_development.html')
-
-@app.route('/ai-ml')
-def ai_ml():
-    """Render the AI/ML page."""
-    return render_template('ai_ml.html')
+_register_template_route('/', 'home', 'home.html')
+_register_template_route('/about', 'about', 'about.html')
+_register_template_route('/data-engineering', 'data_engineering', 'data_engineering.html')
+_register_template_route('/software-development', 'software_development', 'software_development.html')
+_register_template_route('/web-development', 'web_development', 'web_development.html')
+_register_template_route('/ai-ml', 'ai_ml', 'ai_ml.html')
 
 @app.route('/resume')
 def resume():
@@ -265,102 +253,28 @@ def resume():
         return "Resume not found.", 404
     return send_file(resume_path, as_attachment=False, mimetype='application/pdf')
 
-@app.route('/cycling')
-def cycling():
-    """Render the cycling excursions page."""
-    return render_template('cycling.html')
-
-@app.route('/projects')
-def projects():
-    """Render the projects page with demos and references.
-
-    Returns:
-        str: Rendered HTML template for the projects page.
-    """
-    return render_template('projects.html')
-
-@app.route('/demos/handwriting')
-def handwriting_demo():
-    """Render the handwriting recognition demo page.
-
-    Returns:
-        str: Rendered HTML template for the handwriting demo.
-    """
-    return render_template('handwriting.html')
-
-@app.route('/demos/linear-regression')
-def linear_regression_demo():
-    """Render the interactive linear regression demo page.
-
-    Returns:
-        str: Rendered HTML template for the linear regression demo.
-    """
-    return render_template('linear_regression_demo.html')
-
-@app.route('/demos/kmeans')
-def kmeans_demo():
-    """Render the K-Means clustering demo page.
-
-    Returns:
-        str: Rendered HTML template for the K-Means demo.
-    """
-    return render_template('kmeans_demo.html')
-
-@app.route('/demos/decision-tree')
-def decision_tree_demo():
-    """Render the decision tree classifier demo page.
-
-    Returns:
-        str: Rendered HTML template for the decision tree demo.
-    """
-    return render_template('decision_tree_demo.html')
-
-@app.route('/demos/neural-network')
-def neural_network_demo():
-    """Render the neural network visualization demo page.
-
-    Returns:
-        str: Rendered HTML template for the neural network demo.
-    """
-    return render_template('neural_network_demo.html')
-
-@app.route('/demos/svm')
-def svm_demo():
-    """Render the SVM classifier demo page.
-
-    Returns:
-        str: Rendered HTML template for the SVM demo.
-    """
-    return render_template('svm_demo.html')
-
-@app.route('/demos/wafer-sandbox')
-@app.route('/wafer-sandbox')
-def wafer_sandbox_demo():
-    """Render the AI/ML semiconductor wafer sandbox demo page.
-
-    Returns:
-        str: Rendered HTML template for the wafer sandbox demo.
-    """
-    return render_template('wafer_sandbox.html')
-
-@app.route('/demos/game-of-life')
-def game_of_life_demo():
-    """Render the Conway's Game of Life demo page.
-
-    Returns:
-        str: Rendered HTML template for the Game of Life demo.
-    """
-    return render_template('game_of_life.html')
-
-@app.route('/demos/fab-yield-intelligence')
-def fab_yield_intelligence_demo():
-    """Render the fab yield intelligence demo page."""
-    return render_template('fab_yield_intelligence.html', fab_features=FAB_FEATURE_CONFIG)
-
-@app.route('/demos/pathfinding')
-def pathfinding_demo():
-    """Render the A* pathfinding demo page."""
-    return render_template('pathfinding.html')
+_register_template_route('/cycling', 'cycling', 'cycling.html')
+_register_template_route('/projects', 'projects', 'projects.html')
+_register_template_route('/demos/handwriting', 'handwriting_demo', 'handwriting.html')
+_register_template_route('/demos/linear-regression', 'linear_regression_demo', 'linear_regression_demo.html')
+_register_template_route('/demos/kmeans', 'kmeans_demo', 'kmeans_demo.html')
+_register_template_route('/demos/decision-tree', 'decision_tree_demo', 'decision_tree_demo.html')
+_register_template_route('/demos/neural-network', 'neural_network_demo', 'neural_network_demo.html')
+_register_template_route('/demos/svm', 'svm_demo', 'svm_demo.html')
+_register_template_route(
+    '/demos/wafer-sandbox',
+    'wafer_sandbox_demo',
+    'wafer_sandbox.html',
+    aliases=('/wafer-sandbox',),
+)
+_register_template_route('/demos/game-of-life', 'game_of_life_demo', 'game_of_life.html')
+_register_template_route(
+    '/demos/fab-yield-intelligence',
+    'fab_yield_intelligence_demo',
+    'fab_yield_intelligence.html',
+    context_factory=lambda: {'fab_features': FAB_FEATURE_CONFIG},
+)
+_register_template_route('/demos/pathfinding', 'pathfinding_demo', 'pathfinding.html')
 
 IDE_ENABLED = os.environ.get('AI_IDE_ENABLED', '1') != '0'
 IDE_TIMEOUT = 10
@@ -420,7 +334,10 @@ def ide_run():
             out, err, rc, timed_out = proc.stdout, proc.stderr, proc.returncode, False
         except subprocess.TimeoutExpired as exc:
             out, err, rc, timed_out = exc.stdout or b'', exc.stderr or b'', 124, True
-        decode = lambda b: b[:IDE_MAX_OUTPUT].decode('utf-8', 'replace')
+
+        def decode(output: bytes) -> str:
+            return output[:IDE_MAX_OUTPUT].decode('utf-8', 'replace')
+
         return jsonify({
             'stdout': decode(out), 'stderr': decode(err), 'exit_code': rc,
             'timed_out': timed_out, 'shell': os.path.basename(shell),
@@ -429,45 +346,14 @@ def ide_run():
     finally:
         shutil.rmtree(workdir, ignore_errors=True)
 
-@app.route('/demos/monte-carlo-pi')
-def monte_carlo_pi_demo():
-    """Render the Monte Carlo Pi estimation demo page."""
-    return render_template('monte_carlo_pi.html')
-
-@app.route('/demos/password-strength')
-def password_strength_demo():
-    """Render the password strength prediction demo page."""
-    return render_template('password_strength.html')
-
-@app.route('/demos/chatbot')
-def chatbot_demo():
-    """Render the interactive chatbot demo page."""
-    return render_template('chatbot.html')
-
-@app.route('/demos/particle-swarm')
-def particle_swarm_demo():
-    """Render the Particle Swarm Optimization visual demo page."""
-    return render_template('particle_swarm_demo.html')
-
-@app.route('/demos/ai-game')
-def ai_game_demo():
-    """Render the interactive classifier game."""
-    return render_template('ai_game.html')
-
-@app.route('/demos/neuromorphic-brain')
-def neuromorphic_brain_demo():
-    """Render the interactive neuromorphic hardware brain demo."""
-    return render_template('neuromorphic_brain.html')
-
-@app.route('/demos/spiking-neural-network')
-def spiking_neural_network_demo():
-    """Render the interactive spiking neural network simulation."""
-    return render_template('spiking_neural_network.html')
-
-@app.route('/learn')
-def learn():
-    """Render the interactive CS basics learning page."""
-    return render_template('learn.html')
+_register_template_route('/demos/monte-carlo-pi', 'monte_carlo_pi_demo', 'monte_carlo_pi.html')
+_register_template_route('/demos/password-strength', 'password_strength_demo', 'password_strength.html')
+_register_template_route('/demos/chatbot', 'chatbot_demo', 'chatbot.html')
+_register_template_route('/demos/particle-swarm', 'particle_swarm_demo', 'particle_swarm_demo.html')
+_register_template_route('/demos/ai-game', 'ai_game_demo', 'ai_game.html')
+_register_template_route('/demos/neuromorphic-brain', 'neuromorphic_brain_demo', 'neuromorphic_brain.html')
+_register_template_route('/demos/spiking-neural-network', 'spiking_neural_network_demo', 'spiking_neural_network.html')
+_register_template_route('/learn', 'learn', 'learn.html')
 
 @app.route('/learn-electrician')
 def learn_electrician():
@@ -755,7 +641,8 @@ def predict_pattern():
             return jsonify({'error': 'No pixel data provided'}), 400
         # Convert to numpy array.
         pixel_array = np.array(pixels)
-        from PIL import Image as PILImage, ImageOps
+        from PIL import Image as PILImage
+        from PIL import ImageOps
         img = PILImage.fromarray(pixel_array.astype('uint8'))
         # Invert if needed so digit is white on black background.
         img_array = np.array(img)
@@ -938,8 +825,8 @@ def monte_carlo_pi():
 def chatbot_response():
     """Generate chatbot response using rule-based NLP."""
     try:
-        import re
         import random
+        import re
         data = request.get_json(silent=True) or {}
         message = data.get('message', '').lower().strip()
         if not message:
@@ -1027,8 +914,9 @@ def chatbot_response():
 def predict_password_strength():
     """Predict password strength using ML features and classify as weak/medium/strong."""
     try:
-        import string
         import random
+        import string
+
         from sklearn.ensemble import RandomForestClassifier
         data = request.get_json(silent=True) or {}
         action = data.get('action', 'predict')
@@ -1068,16 +956,6 @@ def predict_password_strength():
             score += 1
         if unique_chars >= length * 0.75:
             score += 1
-        # Classify: 0-2=weak, 3-4=medium, 5+=strong.
-        if score <= 2:
-            strength = 'weak'
-            strength_label = 0
-        elif score <= 4:
-            strength = 'medium'
-            strength_label = 1
-        else:
-            strength = 'strong'
-            strength_label = 2
         # Train a simple synthetic model for demonstration.
         X_train = np.array([[8, 1, 1, 1, 1, 6], [6, 1, 0, 1, 0, 5], [12, 1, 1, 1, 1, 10], [5, 1, 0, 0, 0, 4], [15, 1, 1, 1, 1, 14]])
         y_train = np.array([1, 0, 2, 0, 2])
