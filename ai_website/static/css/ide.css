@@ -1,3 +1,9 @@
+.ide-content-section { padding: 0 0 3rem; }
+.ide-page-container {
+    width: 100%;
+    max-width: none;
+    padding-inline: clamp(1rem, 2vw, 2rem);
+}
 .ide-workspace {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
