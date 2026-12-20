@@ -157,6 +157,7 @@ The website uses CSS custom properties for easy theming:
 }
 ```
 
+
 ### Adding New Sections
 
 1. Create the HTML structure in the appropriate template
