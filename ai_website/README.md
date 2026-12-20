@@ -96,13 +96,18 @@ uv run gunicorn -w 4 -b 0.0.0.0:5000 app:app
 
 ### Linting and Tests
 
-Install the development dependencies, then run the Python lint and test suites:
+Install the development dependencies and Node.js (for JavaScript syntax checks),
+then run the Python lint and test suites:
 
 ```bash
 uv sync
 uv run ruff check .
 uv run python -m unittest discover -s tests -p "test_*.py"
 ```
+
+The tests compile every Jinja template, render registered pages and electrician
+topics, and check rendered inline JavaScript, including both checkout modes.
+The pre-push gate also checks standalone files under `static/` with Node.js.
 
 Apply safe lint fixes and import sorting with:
 
@@ -119,8 +124,9 @@ clone:
 uv run pre-commit install --hook-type pre-push
 ```
 
-Every `git push` will then run Ruff and the complete unit test suite. The push
-stops if either linting or tests fail. To run the same quality gate manually:
+Every `git push` will then run Ruff, check standalone JavaScript syntax, and run
+the complete unit test suite. The push stops if any check fails or Node.js is
+unavailable. To run the same quality gate manually:
 
 ```bash
 uv run pre-commit run --all-files --hook-stage pre-push

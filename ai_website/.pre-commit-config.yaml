@@ -9,6 +9,14 @@ repos:
         always_run: true
         stages:
           - pre-push
+      - id: javascript-syntax
+        name: JavaScript syntax
+        entry: bash -c 'set -o pipefail; cd ai_website && { command -v node >/dev/null || { echo "Node.js is required for JavaScript checks." >&2; exit 1; }; } && find static -type f -name "*.js" -print0 | xargs -0 -r -n 1 node --check'
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages:
+          - pre-push
       - id: tests
         name: Python tests
         entry: bash -c 'cd ai_website && uv run python -m unittest discover -s tests -p "test_*.py"'
