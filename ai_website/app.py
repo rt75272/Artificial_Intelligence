@@ -407,6 +407,9 @@ def ide_run():
             'TERM': 'dumb',
             'PYTHONDONTWRITEBYTECODE': '1',
             'PYTHONUNBUFFERED': '1',
+            'OPENBLAS_NUM_THREADS': '1',
+            'OMP_NUM_THREADS': '1',
+            'MKL_NUM_THREADS': '1',
         }
         started = time.time()
         try:

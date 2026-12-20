@@ -15,6 +15,11 @@ class IdeTest(unittest.TestCase):
         self.assertIn(b'id="ide-example-select"', page.data)
         self.assertIn(b'id="ide-example-code"', page.data)
         self.assertIn(b'id="ide-editor"', page.data)
+        self.assertIn(b'<optgroup label="Data science">', page.data)
+        self.assertIn(b'<optgroup label="Machine learning">', page.data)
+        self.assertIn(b'<optgroup label="Artificial intelligence">', page.data)
+        self.assertIn(b'value="linear-regression"', page.data)
+        self.assertIn(b'value="neural-network"', page.data)
         self.assertLess(page.data.index(b'id="ide-example-select"'), page.data.index(b'id="ide-editor"'))
         self.assertIn(b'href="/ide"', self.client.get("/").data)
 
@@ -22,6 +27,14 @@ class IdeTest(unittest.TestCase):
         res = self.client.post("/api/ide/run", json={"code": "print(6*7)"})
         data = res.get_json()
         self.assertEqual(data["stdout"].strip(), "42")
+        self.assertEqual(data["exit_code"], 0)
+
+    def test_run_numpy_code(self):
+        res = self.client.post("/api/ide/run", json={
+            "code": "import numpy as np\nprint(np.mean([2, 4, 6]))"
+        })
+        data = res.get_json()
+        self.assertEqual(data["stdout"].strip(), "4.0")
         self.assertEqual(data["exit_code"], 0)
 
     def test_shell_command_and_error(self):

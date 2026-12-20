@@ -30,12 +30,29 @@
                 </div>
                 <label for="ide-example-select" class="ide-example-label">Choose an example</label>
                 <select id="ide-example-select" class="ide-example-select" aria-describedby="ide-example-description">
-                    <option value="hello">Hello, Python</option>
-                    <option value="variables">Variables and data types</option>
-                    <option value="conditionals">Conditional logic</option>
-                    <option value="loops">Loops</option>
-                    <option value="functions">Functions</option>
-                    <option value="collections">Lists and dictionaries</option>
+                    <optgroup label="Python basics">
+                        <option value="hello">Hello, Python</option>
+                        <option value="variables">Variables and data types</option>
+                        <option value="conditionals">Conditional logic</option>
+                        <option value="loops">Loops</option>
+                        <option value="functions">Functions</option>
+                        <option value="collections">Lists and dictionaries</option>
+                    </optgroup>
+                    <optgroup label="Data science">
+                        <option value="numpy-stats">NumPy statistics</option>
+                        <option value="data-cleaning">Clean missing data</option>
+                        <option value="descriptive-stats">Descriptive statistics</option>
+                    </optgroup>
+                    <optgroup label="Machine learning">
+                        <option value="linear-regression">Linear regression</option>
+                        <option value="classification">Classification</option>
+                        <option value="clustering">K-means clustering</option>
+                        <option value="model-evaluation">Model evaluation</option>
+                    </optgroup>
+                    <optgroup label="Artificial intelligence">
+                        <option value="neural-network">Neural network</option>
+                        <option value="rule-based-ai">Rule-based assistant</option>
+                    </optgroup>
                 </select>
                 <p id="ide-example-description" class="ide-example-description"></p>
                 <div class="ide-panel ide-example-viewer">

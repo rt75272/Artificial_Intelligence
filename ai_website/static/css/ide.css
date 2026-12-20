@@ -1,6 +1,6 @@
 .ide-workspace {
     display: grid;
-    grid-template-columns: minmax(280px, .8fr) minmax(0, 1.2fr);
+    grid-template-columns: minmax(420px, 1.35fr) minmax(0, .85fr);
     gap: 1.25rem;
     align-items: start;
 }
@@ -60,7 +60,11 @@
     line-height: 1.55;
 }
 .ide-example-viewer { margin-bottom: 1rem; }
-.ide-example-viewer .CodeMirror { height: 340px; }
+.ide-example-viewer .CodeMirror {
+    height: 500px;
+    font-size: 15px;
+    line-height: 1.6;
+}
 .ide-use-example { width: 100%; justify-content: center; }
 .ide-output { margin: 0; padding: .8rem .9rem; min-height: 160px; max-height: 320px; overflow: auto; background: #272822; color: #f8f8f2; font: 13px/1.5 Menlo, Consolas, monospace; white-space: pre-wrap; }
 .ide-output .err { color: #f92672; }
@@ -73,4 +77,5 @@
 
 @media (max-width: 900px) {
     .ide-workspace { grid-template-columns: 1fr; }
+    .ide-example-viewer .CodeMirror { height: 460px; }
 }
