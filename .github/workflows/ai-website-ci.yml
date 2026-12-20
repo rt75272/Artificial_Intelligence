@@ -38,10 +38,25 @@ jobs:
           enable-cache: true
 
       - name: Install dependencies
-        run: uv sync --all-groups --locked
+        run: |
+          echo "==> Syncing all locked Python dependencies"
+          uv sync --all-groups --locked --verbose
 
       - name: Lint
-        run: uv run ruff check .
+        run: |
+          echo "==> Ruff linting Python code"
+          uv run ruff check . --verbose --output-format full
+
+      - name: Check JavaScript syntax
+        run: |
+          echo "==> Checking every JavaScript file with node --check"
+          while IFS= read -r file; do
+            echo "  node --check $file"
+            node --check "$file"
+          done < <(find static -type f -name "*.js" | sort)
 
       - name: Test
-        run: uv run python -m unittest discover -s tests -p "test_*.py"
+        run: |
+          echo "==> Running the full unittest suite verbosely"
+          echo "==> ResourceWarnings are treated as errors"
+          uv run python -W error::ResourceWarning -m unittest discover -s tests -p "test_*.py" -v
