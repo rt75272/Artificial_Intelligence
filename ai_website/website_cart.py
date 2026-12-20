@@ -1,13 +1,22 @@
 from flask import session
 
 
-def _get_raw() -> dict:
+def _get_raw() -> dict[str, int]:
+    """Return a validated copy of the cart stored in the Flask session."""
     raw = session.get("cart", {})
-    return raw if isinstance(raw, dict) else {}
+    if not isinstance(raw, dict):
+        return {}
+    return {
+        product_id: quantity
+        for product_id, quantity in raw.items()
+        if isinstance(product_id, str)
+        and isinstance(quantity, int)
+        and quantity > 0
+    }
 
 
-def _set_cart(cart: dict) -> None:
-    """Persist cart data in session and mark session dirty."""
+def _set_cart(cart: dict[str, int]) -> None:
+    """Persist the cart and ensure the signed session is rewritten."""
     session["cart"] = cart
     session.modified = True
 
@@ -28,7 +37,8 @@ def cart_clear() -> None:
     _set_cart({})
 
 
-def cart_items() -> list:
+def cart_items() -> list[dict[str, str | int]]:
+    """Return cart entries in a template-friendly shape."""
     cart = _get_raw()
     return [{"product_id": pid, "qty": qty} for pid, qty in cart.items()]
 

@@ -119,8 +119,8 @@ clone:
 uv run pre-commit install --hook-type pre-push
 ```
 
-Every `git push` will then run `uv run ruff check .`. The push stops if linting
-fails. To check the hook manually, run:
+Every `git push` will then run Ruff and the complete unit test suite. The push
+stops if either linting or tests fail. To run the same quality gate manually:
 
 ```bash
 uv run pre-commit run --all-files --hook-stage pre-push

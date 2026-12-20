@@ -18,7 +18,8 @@ import sys
 import tempfile
 import time
 import traceback
-from typing import Callable, Optional
+from collections.abc import Callable
+from functools import lru_cache
 
 import numpy as np
 from flask import Flask, jsonify, redirect, render_template, request, send_file, url_for
@@ -170,7 +171,7 @@ def load_sklearn_model():
         logger.error(f"Failed to load model: {e}")
         return None, None
 
-def enhanced_preprocess(image_data: str) -> Optional[np.ndarray]:
+def enhanced_preprocess(image_data: str) -> np.ndarray | None:
     """Convert base64 image data to normalized numpy array for model prediction.
 
     Args:
@@ -225,7 +226,7 @@ def _register_template_route(
     template_name: str,
     *,
     aliases: tuple[str, ...] = (),
-    context_factory: Optional[Callable[[], dict]] = None,
+    context_factory: Callable[[], dict] | None = None,
 ) -> None:
     """Register a route that renders a static template, with optional aliases."""
     def _render_view():
@@ -281,14 +282,61 @@ IDE_TIMEOUT = 10
 IDE_MAX_OUTPUT = 20000
 IDE_MAX_CODE = 50000
 IDE_MAX_COMMAND = 500
+IDE_MIN_PROCESSES = 64
+IDE_PROCESS_HEADROOM = 32
 
 
-def _ide_limits():
+def _current_user_thread_count() -> int:
+    """Count threads owned by the app user, as RLIMIT_NPROC does on Linux."""
+    user_id = str(os.getuid())
+    thread_count = 0
+    for entry in os.scandir('/proc'):
+        if not entry.name.isdigit():
+            continue
+        try:
+            with open(os.path.join(entry.path, 'status'), encoding='utf-8') as fh:
+                values = fh.readlines()
+        except OSError:
+            continue
+
+        owner_id = next(
+            (
+                line.split()[1]
+                for line in values
+                if line.startswith('Uid:')
+            ),
+            '',
+        )
+        if owner_id != user_id:
+            continue
+        thread_count += next(
+            (
+                int(line.split()[1])
+                for line in values
+                if line.startswith('Threads:')
+            ),
+            1,
+        )
+    return thread_count
+
+
+def _ide_limits(process_limit: int) -> None:
     """Apply resource limits to the shell subprocess."""
     resource.setrlimit(resource.RLIMIT_CPU, (IDE_TIMEOUT, IDE_TIMEOUT))
     resource.setrlimit(resource.RLIMIT_AS, (1024 * 1024 * 1024,) * 2)
     resource.setrlimit(resource.RLIMIT_FSIZE, (5 * 1024 * 1024,) * 2)
-    resource.setrlimit(resource.RLIMIT_NPROC, (64, 64))
+    resource.setrlimit(resource.RLIMIT_NPROC, (process_limit,) * 2)
+
+
+def _ide_process_limit() -> int:
+    """Allow limited child creation without blocking unrelated user processes."""
+    # Linux counts NPROC across the whole user, not just this subprocess.
+    # Preserve a small allowance while allowing the server to run on shared
+    # development hosts with unrelated processes owned by the same account.
+    return max(
+        IDE_MIN_PROCESSES,
+        _current_user_thread_count() + IDE_PROCESS_HEADROOM,
+    )
 
 
 @app.route('/ide')
@@ -326,10 +374,13 @@ def ide_run():
             'MKL_NUM_THREADS': '1',
         }
         started = time.time()
+        process_limit = _ide_process_limit()
         try:
             proc = subprocess.run(
                 [shell, '-c', command], cwd=workdir, env=env, capture_output=True,
-                timeout=IDE_TIMEOUT, preexec_fn=_ide_limits, stdin=subprocess.DEVNULL,
+                timeout=IDE_TIMEOUT,
+                preexec_fn=lambda: _ide_limits(process_limit),
+                stdin=subprocess.DEVNULL,
             )
             out, err, rc, timed_out = proc.stdout, proc.stderr, proc.returncode, False
         except subprocess.TimeoutExpired as exc:
@@ -910,14 +961,33 @@ def chatbot_response():
         logger.error(f"Chatbot error: {e}")
         return jsonify({'error': 'Chat failed.'}), 500
 
+@lru_cache(maxsize=1)
+def _get_password_strength_model():
+    """Build the small demonstration classifier once per process."""
+    from sklearn.ensemble import RandomForestClassifier
+
+    training_features = np.array([
+        [8, 1, 1, 1, 1, 6],
+        [6, 1, 0, 1, 0, 5],
+        [12, 1, 1, 1, 1, 10],
+        [5, 1, 0, 0, 0, 4],
+        [15, 1, 1, 1, 1, 14],
+    ])
+    training_labels = np.array([1, 0, 2, 0, 2])
+    model = RandomForestClassifier(
+        n_estimators=10,
+        random_state=42,
+        max_depth=3,
+    )
+    return model.fit(training_features, training_labels)
+
+
 @app.route('/api/password-strength', methods=['POST'])
 def predict_password_strength():
     """Predict password strength using ML features and classify as weak/medium/strong."""
     try:
-        import random
         import string
 
-        from sklearn.ensemble import RandomForestClassifier
         data = request.get_json(silent=True) or {}
         action = data.get('action', 'predict')
         if action == 'generate':
@@ -956,15 +1026,10 @@ def predict_password_strength():
             score += 1
         if unique_chars >= length * 0.75:
             score += 1
-        # Train a simple synthetic model for demonstration.
-        X_train = np.array([[8, 1, 1, 1, 1, 6], [6, 1, 0, 1, 0, 5], [12, 1, 1, 1, 1, 10], [5, 1, 0, 0, 0, 4], [15, 1, 1, 1, 1, 14]])
-        y_train = np.array([1, 0, 2, 0, 2])
-        clf = RandomForestClassifier(n_estimators=10, random_state=42, max_depth=3)
-        clf.fit(X_train, y_train)
-        # Predict using features.
+        model = _get_password_strength_model()
         features = np.array([[length, int(has_lower), int(has_upper), int(has_digit), int(has_special), unique_chars]])
-        pred = int(clf.predict(features)[0])
-        proba = clf.predict_proba(features)[0]
+        pred = int(model.predict(features)[0])
+        proba = model.predict_proba(features)[0]
         strength_map = {0: 'weak', 1: 'medium', 2: 'strong'}
         return jsonify({'strength': strength_map[pred], 'score': score, 'probability': proba.tolist(), 'features': {'length': length, 'has_lower': has_lower, 'has_upper': has_upper, 'has_digit': has_digit, 'has_special': has_special, 'unique_chars': unique_chars}})
     except Exception as e:
@@ -1141,7 +1206,7 @@ def wafer_predict():
         weights = np.random.dirichlet(np.ones(len(other_types)))
 
         probabilities = {classified_type: base_confidence}
-        for otype, w in zip(other_types, weights):
+        for otype, w in zip(other_types, weights, strict=True):
             probabilities[otype] = round(float(w * remaining_prob), 1)
 
         return jsonify({
@@ -1420,7 +1485,11 @@ def initialize_models():
         feature_order = list(FAB_FEATURE_CONFIG.keys())
         fab_feature_importance = {
             name: float(score)
-            for name, score in zip(feature_order, fab_yield_model.feature_importances_)
+            for name, score in zip(
+                feature_order,
+                fab_yield_model.feature_importances_,
+                strict=True,
+            )
         }
         train_pred = fab_yield_model.predict(X_fab)
         fab_prediction_sigma = float(np.std(yield_rate - train_pred))

@@ -13,11 +13,22 @@
             <h2 class="error-title">Page Not Found</h2>
             <p class="error-description">
                 Looks like this page got lost in the neural network! The page you're looking for doesn't exist.
+                Try one of the site's learning paths or interactive projects instead.
             </p>
-            <a href="{{ url_for('home') }}" class="btn btn-primary">
-                <i class="fas fa-home"></i>
-                Back to Home
-            </a>
+            <div class="error-actions">
+                <a href="{{ url_for('home') }}" class="btn btn-primary">
+                    <i class="fas fa-home" aria-hidden="true"></i>
+                    Back to Home
+                </a>
+                <a href="{{ url_for('projects') }}" class="btn btn-secondary">
+                    <i class="fas fa-layer-group" aria-hidden="true"></i>
+                    Explore Projects
+                </a>
+                <a href="{{ url_for('learn') }}" class="btn btn-secondary">
+                    <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                    Browse Lessons
+                </a>
+            </div>
         </div>
     </div>
 </section>

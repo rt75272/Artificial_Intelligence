@@ -17,6 +17,7 @@
 <!-- Products grid -->
 <section id="products" class="section">
   <h2 class="section__title">Our Packages</h2>
+  <p class="package-guidance">Choose by the amount and kind of content you need: a focused landing page, a project portfolio, a broader personal brand, or a full-featured presence. Start by listing the pages and functions your visitors need, then compare that list with each package's included features.</p>
   <div class="products">
     {% for p in products %}
     <div class="card {% if p.badge %}card--featured{% endif %}">
@@ -38,6 +39,11 @@
     </div>
     {% endfor %}
   </div>
+</section>
+
+<section class="section package-guidance__note" aria-labelledby="package-choice-title">
+  <h2 id="package-choice-title" class="section__title">A practical way to choose</h2>
+  <p>A small, clear site can be more useful than a larger one with no defined purpose. Think about the main action you want visitors to take, the content you can keep current, and whether you need features such as a gallery, blog, newsletter, or online sales.</p>
 </section>
 
 <!-- Trust badges -->

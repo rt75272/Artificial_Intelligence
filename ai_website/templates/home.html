@@ -83,7 +83,9 @@
                 <h3>Teach it where the boundary belongs.</h3>
                 <p class="home-lab-description">
                     Choose a class, add examples to the training space, then train the model.
-                    The line shows how it separates the two groups.
+                    The line shows how it separates the two groups. Try overlapping the classes:
+                    a perceptron can only draw a straight boundary, so some patterns cannot be
+                    separated no matter how many times it trains.
                 </p>
                 <div class="home-lab-class-picker" role="group" aria-label="Choose a class for the next example">
                     <button class="home-lab-class is-selected" type="button" data-demo-class="A" aria-pressed="true">
@@ -154,7 +156,7 @@
                     Draw a digit, then ask the model to predict it.
                 </p>
                 <div class="home-digit-predictions" id="home-digit-predictions" aria-label="Top model predictions"></div>
-                <p class="home-digit-note">The model can be uncertain, just like a human reader. For a 1, try a short angled top and a small base.</p>
+                <p class="home-digit-note">Compare the top predictions as you change your writing. Their scores show how this model ranks the possibilities for this drawing; they are not guarantees. For a 1, try a short angled top and a small base.</p>
             </div>
         </div>
     </div>
@@ -173,7 +175,9 @@
                 <h3>Let the data organize itself.</h3>
                 <p class="home-lab-description">
                     Choose how many groups to find, then watch the centroids move as the algorithm
-                    assigns each point to its nearest center.
+                    assigns each point to its nearest center. Try different values of k: the
+                    algorithm optimizes compact groups, but it cannot decide whether those groups
+                    are meaningful for a real question.
                 </p>
                 <div class="home-cluster-settings">
                     <label class="home-cluster-label" for="home-cluster-count">Number of clusters</label>
@@ -228,6 +232,8 @@
                 <p class="home-lab-description">
                     Click cells to add or remove walls between the start and the goal. The search expands
                     outward one step at a time until it reaches the goal, then traces the shortest path back.
+                    Because each move has equal cost, breadth-first search finds the fewest-step route;
+                    a map with different travel costs needs a cost-aware search instead.
                 </p>
                 <div class="home-lab-actions">
                     <button class="btn btn-primary" type="button" id="home-path-run">

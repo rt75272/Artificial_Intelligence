@@ -1,24 +1,22 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List
 
 
 @dataclass
 class Product:
+    """A product offered by the storefront demo."""
+
     id: str
     name: str
     tagline: str
-    price: float          # USD
-    features: List[str]
-    badge: str = ""       # e.g. "Popular"
+    price: float
+    features: list[str]
+    badge: str = ""
     icon: str = "🌐"
 
 
-# ──────────────────────────────────────────────
-# Product catalogue
-# ──────────────────────────────────────────────
-PRODUCTS: List[Product] = [
+PRODUCTS: list[Product] = [
     Product(
         id="starter",
         name="Starter Site",

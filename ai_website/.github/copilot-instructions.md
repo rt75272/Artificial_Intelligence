@@ -12,7 +12,8 @@
 
 - Run lint checks: `uv run ruff check .`
 - Fix safe lint issues: `uv run ruff check --fix .`
-- Install the Git pre-push lint hook: `uv run pre-commit install --hook-type pre-push`
+- Run the full local quality gate: `uv run pre-commit run --all-files --hook-stage pre-push`
+- Install the Git pre-push quality hook: `uv run pre-commit install --hook-type pre-push`
 
 ## High-level architecture
 
@@ -53,9 +54,10 @@
 
 - Tests use `unittest` with Flask’s `app.test_client()`:
   - Import style is `from app import app`
-  - Assertions are mainly content/status checks against rendered pages and JSON API responses.
+  - Cover rendered pages, JSON validation paths, error responses, and stateful flows.
 
 - IDE execution endpoint (`/api/ide/run`) has strict operational limits (timeout, max output/code/command size, subprocess resource limits). Keep those guardrails intact when modifying IDE behavior.
 
 - Environment-driven behavior:
   - Runtime flags/keys are read from env (for example `SECRET_KEY`, `FLASK_ENV`, `AI_IDE_ENABLED`, PayPal and SMTP settings in `website_config.py`).
+  - Never commit `.env` files or credentials; `.env.example` files may be committed when they contain placeholders only.

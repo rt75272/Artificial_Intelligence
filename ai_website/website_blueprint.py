@@ -1,5 +1,7 @@
+import logging
 import smtplib
 from email.message import EmailMessage
+from typing import Any
 
 from flask import Blueprint, jsonify, redirect, render_template, request, url_for
 
@@ -8,11 +10,12 @@ from website_config import settings
 from website_models import PRODUCT_MAP, PRODUCTS
 
 website_bp = Blueprint('website_bp', __name__, template_folder='templates')
+logger = logging.getLogger(__name__)
 
 
-def _build_cart_summary() -> tuple[list[dict], float]:
+def _build_cart_summary() -> tuple[list[dict[str, Any]], float]:
     """Return enriched cart items and the current order total."""
-    enriched: list[dict] = []
+    enriched: list[dict[str, Any]] = []
     total = 0.0
     for item in cart_items():
         product = PRODUCT_MAP.get(item["product_id"])
@@ -29,35 +32,45 @@ def _build_cart_summary() -> tuple[list[dict], float]:
 
 
 def _is_valid_email(email: str) -> bool:
-    return "@" in email and "." in email.split("@")[-1]
+    """Perform a minimal syntax check before attempting delivery."""
+    local_part, separator, domain = email.partition("@")
+    return bool(separator and local_part and "." in domain and not domain.startswith("."))
 
 
 @website_bp.route("/")
 def home():
+    """Render the storefront catalog."""
     return render_template("website/index.html", products=PRODUCTS, cart_count=cart_count())
+
 
 @website_bp.route("/demo")
 def demo():
+    """Render the storefront demo page."""
     return render_template("website/demo.html")
+
 
 @website_bp.route("/cart")
 def view_cart():
+    """Render the current shopping cart."""
     enriched, total = _build_cart_summary()
     return render_template("website/cart.html", items=enriched, total=total, cart_count=cart_count())
 
 @website_bp.route("/cart/add/<product_id>", methods=["POST"])
-def add_to_cart(product_id):
+def add_to_cart(product_id: str):
+    """Add a known product to the session cart."""
     if product_id in PRODUCT_MAP:
         cart_add(product_id)
     return redirect(url_for("website_bp.home"))
 
 @website_bp.route("/cart/remove/<product_id>", methods=["POST"])
-def remove_from_cart(product_id):
+def remove_from_cart(product_id: str):
+    """Remove a product from the session cart."""
     cart_remove(product_id)
     return redirect(url_for("website_bp.view_cart"))
 
 @website_bp.route("/checkout")
 def checkout_page():
+    """Render checkout when the cart contains at least one product."""
     enriched, total = _build_cart_summary()
 
     if not enriched:
@@ -77,6 +90,7 @@ def checkout_page():
 
 @website_bp.route("/checkout/complete", methods=["POST"])
 def checkout_complete():
+    """Clear the cart after the payment UI reports completion."""
     body = request.get_json(silent=True) or {}
     order_id = body.get("orderID", "")
     cart_clear()
@@ -84,10 +98,12 @@ def checkout_complete():
 
 @website_bp.route("/order-success")
 def order_success():
+    """Render the order confirmation page."""
     return render_template("website/success.html", cart_count=0)
 
 @website_bp.route("/demo/contact", methods=["POST"])
 def demo_contact():
+    """Validate and deliver a contact-form submission."""
     body = request.get_json(silent=True) or {}
     fname = body.get("fname", "").strip()
     lname = body.get("lname", "").strip()
@@ -101,7 +117,12 @@ def demo_contact():
         return jsonify({"error": "Invalid email address."}), 422
 
     if not settings.smtp_user or not settings.smtp_password:
-        return jsonify({"error": "Email sending is not configured yet. Set SMTP_USER and SMTP_PASSWORD in .env."}), 503
+        return jsonify({
+            "error": (
+                "Email sending is not configured. Set SMTP_USER and "
+                "SMTP_PASSWORD in the environment."
+            )
+        }), 503
 
     msg = EmailMessage()
     msg["Subject"] = f"WebCraft Contact: {fname} {lname}"
@@ -122,8 +143,14 @@ def demo_contact():
             smtp.login(settings.smtp_user, settings.smtp_password)
             smtp.send_message(msg)
     except smtplib.SMTPAuthenticationError:
-        return jsonify({"error": "SMTP authentication failed. Check SMTP_USER and SMTP_PASSWORD in .env."}), 500
+        return jsonify({
+            "error": (
+                "SMTP authentication failed. Check SMTP_USER and "
+                "SMTP_PASSWORD."
+            )
+        }), 500
     except Exception as exc:
-        return jsonify({"error": f"Could not send email: {exc}"}), 500
+        logger.exception("Contact form email delivery failed: %s", exc)
+        return jsonify({"error": "Could not send email. Try again later."}), 502
 
     return jsonify({"status": "ok"})

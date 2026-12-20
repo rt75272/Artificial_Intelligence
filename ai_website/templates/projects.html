@@ -1,17 +1,32 @@
 {% extends "base.html" %}
 
-{% block title %}Random Projects - Ryan Thompson{% endblock %}
+{% block title %}Interactive Projects - Ryan Thompson{% endblock %}
 
 {% block content %}
 <section class="page-header">
     <div class="container">
-        <h1 class="page-title">Random Projects</h1>
-        <p class="page-subtitle">Interactive demos</p>
+        <h1 class="page-title">Interactive Projects</h1>
+        <p class="page-subtitle">Interactive experiments in machine learning, search, optimization, and simulation.</p>
     </div>
 </section>
 
 <section class="demos-content">
     <div class="container">
+
+        <section class="edu-cards-row" aria-label="How to explore the projects">
+            <article class="edu-card">
+                <h3><i class="fas fa-tags" aria-hidden="true"></i> Learn from examples</h3>
+                <p>Train classifiers with labeled data, then compare their predictions. Look for cases where a model's assumptions fit—or fail to fit—the examples.</p>
+            </article>
+            <article class="edu-card">
+                <h3><i class="fas fa-search" aria-hidden="true"></i> Find structure or a solution</h3>
+                <p>Clustering, pathfinding, and optimization solve different problems. Notice what each algorithm treats as a good result and what it leaves to you to decide.</p>
+            </article>
+            <article class="edu-card">
+                <h3><i class="fas fa-sliders-h" aria-hidden="true"></i> Run a small experiment</h3>
+                <p>Change one setting, make a prediction, and reset before comparing another. This makes cause and effect easier to see than changing everything at once.</p>
+            </article>
+        </section>
 
         <div class="demo-section">
             <div class="demo-preview">

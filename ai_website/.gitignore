@@ -1,4 +1,28 @@
-__pycache__/
+# Python environments and caches
 .venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Runtime output
+*.log
+logs/
 uvicorn.*
-uv.lock
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

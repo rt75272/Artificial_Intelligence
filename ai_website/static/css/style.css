@@ -1092,6 +1092,14 @@ h1, h2, h3, h4, h5, h6 {
     margin: 0 auto;
 }
 
+.error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
 .error-icon {
     width: 120px;
     height: 120px;

@@ -109,9 +109,9 @@
             <h3><i class="fas fa-lightbulb"></i> Key Takeaways</h3>
             <div class="takeaway-grid">
                 <div class="takeaway-item"><i class="fas fa-check-circle"></i><span><strong>Training vs. inference</strong> — The model was trained once on 120K images; now it just runs a fast forward pass on your drawing.</span></div>
-                <div class="takeaway-item"><i class="fas fa-check-circle"></i><span><strong>Confidence matters</strong> — A 99% confident prediction is very different from a 55% one. Always look at the top-3 scores.</span></div>
+                <div class="takeaway-item"><i class="fas fa-check-circle"></i><span><strong>Compare the top scores</strong> — A close top-three ranking can reveal ambiguity. Softmax scores sum to 100%, but they are not automatically calibrated measures of real-world confidence.</span></div>
                 <div class="takeaway-item"><i class="fas fa-check-circle"></i><span><strong>Data augmentation</strong> — The training set was expanded with small rotations and shifts so the model handles messy handwriting better.</span></div>
-                <div class="takeaway-item"><i class="fas fa-check-circle"></i><span><strong>Softmax outputs</strong> — The 10 output probabilities always sum to 1, making them directly interpretable as confidence percentages.</span></div>
+                <div class="takeaway-item"><i class="fas fa-check-circle"></i><span><strong>Softmax outputs</strong> — The 10 scores sum to 1 and rank the model's candidate digits. A model can still assign a high score to a wrong answer, especially for drawings unlike its training data.</span></div>
             </div>
         </div>
     </div>
