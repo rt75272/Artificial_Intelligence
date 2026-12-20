@@ -177,6 +177,7 @@ The website uses CSS custom properties for easy theming:
 - **Font Awesome**: Icon library for UI elements
 - **Inter Font**: Professional typography from Google Fonts
 
+
 ### Development Tools
 - **Jinja2**: Template engine for dynamic content
 - **Intersection Observer API**: For scroll-based animations
