@@ -17,6 +17,11 @@ class DataEngineeringPageTest(unittest.TestCase):
         self.assertIn(b"ROW_NUMBER() OVER", page.data)
         self.assertIn(b"NOT EXISTS", page.data)
         self.assertIn(b"COALESCE(SUM(d.total_deposits), 0)", page.data)
+        self.assertIn(b"Fictional example data", page.data)
+        self.assertIn(b"Requests by month", page.data)
+        self.assertIn(b"Requests by branch", page.data)
+        self.assertIn(b"Batch quality", page.data)
+        self.assertIn(b"2,200", page.data)
 
         home = client.get("/")
         self.assertEqual(home.status_code, 200)

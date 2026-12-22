@@ -83,6 +83,152 @@
     </div>
 </section>
 
+<section class="data-visualizations" id="data-visualizations" aria-labelledby="data-visualizations-title">
+    <div class="container">
+        <div class="data-visualizations-heading">
+            <div>
+                <p class="about-eyebrow">FROM CLEAN DATA TO CLEAR DECISIONS</p>
+                <h2 id="data-visualizations-title">A dashboard people can actually use.</h2>
+                <p>Once validation is complete, the same fictional service-request data can become a concise view of volume, workload, and quality.</p>
+            </div>
+            <div class="sample-data-badge"><span aria-hidden="true"></span> Fictional example data</div>
+        </div>
+
+        <div class="data-dashboard">
+            <div class="data-dashboard-header">
+                <div>
+                    <p class="data-dashboard-kicker">SERVICE OPERATIONS / EXAMPLE DATASET</p>
+                    <h3>Request activity overview</h3>
+                </div>
+                <span>Jan 1–Jun 30, 2026</span>
+            </div>
+
+            <div class="data-kpi-grid" aria-label="Service request summary metrics">
+                <article class="data-kpi">
+                    <span>Total requests</span>
+                    <strong>2,200</strong>
+                    <small><b>+18.4%</b> vs. previous period</small>
+                </article>
+                <article class="data-kpi">
+                    <span>Resolution rate</span>
+                    <strong>93.4%</strong>
+                    <small><b>+4.1 pts</b> vs. previous period</small>
+                </article>
+                <article class="data-kpi">
+                    <span>Median response</span>
+                    <strong>4.2h</strong>
+                    <small><b>−1.3h</b> faster than last period</small>
+                </article>
+                <article class="data-kpi">
+                    <span>Records needing review</span>
+                    <strong>146</strong>
+                    <small><b>6.6%</b> held for validation</small>
+                </article>
+            </div>
+
+            <div class="data-chart-grid">
+                <article class="data-chart-card data-trend-card">
+                    <div class="data-chart-heading">
+                        <div>
+                            <p>VOLUME TREND</p>
+                            <h4>Requests by month</h4>
+                        </div>
+                        <div class="data-legend" aria-label="Chart legend">
+                            <span><i class="data-legend-dot data-legend-received"></i>Received</span>
+                            <span><i class="data-legend-dot data-legend-resolved"></i>Resolved</span>
+                        </div>
+                    </div>
+                    <svg class="data-line-chart" viewBox="0 0 720 280" role="img" aria-labelledby="trend-chart-title trend-chart-description">
+                        <title id="trend-chart-title">Monthly service requests received and resolved</title>
+                        <desc id="trend-chart-description">Received requests increased from 328 in January to 421 in June. Resolved requests increased from 296 to 411.</desc>
+                        <g class="data-chart-gridlines" aria-hidden="true">
+                            <line x1="48" y1="38" x2="696" y2="38"></line>
+                            <line x1="48" y1="91" x2="696" y2="91"></line>
+                            <line x1="48" y1="144" x2="696" y2="144"></line>
+                            <line x1="48" y1="197" x2="696" y2="197"></line>
+                            <line x1="48" y1="250" x2="696" y2="250"></line>
+                        </g>
+                        <g class="data-chart-axis-labels" aria-hidden="true">
+                            <text x="16" y="43">450</text>
+                            <text x="16" y="96">400</text>
+                            <text x="16" y="149">350</text>
+                            <text x="16" y="202">300</text>
+                            <text x="16" y="255">250</text>
+                            <text x="48" y="274">Jan</text>
+                            <text x="176" y="274">Feb</text>
+                            <text x="304" y="274">Mar</text>
+                            <text x="432" y="274">Apr</text>
+                            <text x="560" y="274">May</text>
+                            <text x="688" y="274">Jun</text>
+                        </g>
+                        <path class="data-area-fill" d="M48 167 L176 152 L304 127 L432 140 L560 103 L696 69 L696 250 L48 250 Z"></path>
+                        <polyline class="data-line data-line-received" points="48,167 176,152 304,127 432,140 560,103 696,69"></polyline>
+                        <polyline class="data-line data-line-resolved" points="48,201 176,182 304,154 432,171 560,126 696,79"></polyline>
+                        <g class="data-line-points data-line-points-received" aria-hidden="true">
+                            <circle cx="48" cy="167" r="5"></circle><circle cx="176" cy="152" r="5"></circle>
+                            <circle cx="304" cy="127" r="5"></circle><circle cx="432" cy="140" r="5"></circle>
+                            <circle cx="560" cy="103" r="5"></circle><circle cx="696" cy="69" r="5"></circle>
+                        </g>
+                        <g class="data-line-points data-line-points-resolved" aria-hidden="true">
+                            <circle cx="48" cy="201" r="5"></circle><circle cx="176" cy="182" r="5"></circle>
+                            <circle cx="304" cy="154" r="5"></circle><circle cx="432" cy="171" r="5"></circle>
+                            <circle cx="560" cy="126" r="5"></circle><circle cx="696" cy="79" r="5"></circle>
+                        </g>
+                    </svg>
+                </article>
+
+                <article class="data-chart-card">
+                    <div class="data-chart-heading">
+                        <div>
+                            <p>WORKLOAD MIX</p>
+                            <h4>Requests by branch</h4>
+                        </div>
+                        <strong class="data-chart-total">2,200</strong>
+                    </div>
+                    <div class="data-bar-chart" role="img" aria-label="Requests by branch: North 638, Downtown 572, East 506, West 484.">
+                        <div class="data-bar-row">
+                            <div><span>North</span><strong>638</strong></div>
+                            <div class="data-bar-track"><span style="--bar-width: 100%"></span></div>
+                        </div>
+                        <div class="data-bar-row">
+                            <div><span>Downtown</span><strong>572</strong></div>
+                            <div class="data-bar-track"><span style="--bar-width: 90%"></span></div>
+                        </div>
+                        <div class="data-bar-row">
+                            <div><span>East</span><strong>506</strong></div>
+                            <div class="data-bar-track"><span style="--bar-width: 79%"></span></div>
+                        </div>
+                        <div class="data-bar-row">
+                            <div><span>West</span><strong>484</strong></div>
+                            <div class="data-bar-track"><span style="--bar-width: 76%"></span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="data-chart-card data-quality-card">
+                    <div class="data-chart-heading">
+                        <div>
+                            <p>DATA HEALTH</p>
+                            <h4>Batch quality</h4>
+                        </div>
+                    </div>
+                    <div class="data-quality-content">
+                        <div class="data-donut" role="img" aria-label="Ninety-three point four percent of records passed validation, while six point six percent need review.">
+                            <div><strong>93.4%</strong><span>valid records</span></div>
+                        </div>
+                        <ul class="data-quality-legend">
+                            <li><span><i class="quality-valid"></i>Passed checks</span><strong>2,054</strong></li>
+                            <li><span><i class="quality-review"></i>Needs review</span><strong>146</strong></li>
+                            <li><span><i class="quality-rejected"></i>Rejected</span><strong>0</strong></li>
+                        </ul>
+                    </div>
+                    <p class="data-quality-note"><i class="fas fa-shield-alt" aria-hidden="true"></i> Exceptions stay visible rather than being treated as zero.</p>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
 <section class="sql-walkthrough" id="sql-data-integrity" aria-labelledby="sql-walkthrough-title">
     <div class="container">
         <div class="about-section-heading">
