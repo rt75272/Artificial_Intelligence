@@ -155,6 +155,22 @@ class HabitGameTest(unittest.TestCase):
             {"error": "State must be a JSON object."},
         )
 
+    def test_questlog_page_exposes_live_telemetry_without_browser_storage(self) -> None:
+        """Render the redesigned console and its database-backed chart controls.
+
+        Returns:
+            None: Assertions validate the telemetry and persistence UI contract.
+        """
+        response = self.client.get("/demos/questlog")
+        page = response.get_data(as_text=True)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("PulseForge", page)
+        self.assertIn('id="signal-ring"', page)
+        self.assertIn('id="activity-chart"', page)
+        self.assertIn("recordActivity('habit-win')", page)
+        self.assertNotIn("localStorage", page)
+
 
 if __name__ == "__main__":
     unittest.main()

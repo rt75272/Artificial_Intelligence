@@ -3,31 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QuestLog — RPG Habit Tracker</title>
+    <title>PulseForge — Habit Mission Control</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Press Start 2P for retro-modern accents -->
+    <!-- Technical type system -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        pixel: ['Silkscreen', 'monospace'],
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        pixel: ['Space Mono', 'monospace'],
                     },
                     colors: {
-                        slatebg: '#0f111a',
-                        panel: '#181b2a',
-                        panelLight: '#212538',
-                        borderCol: '#2e344e',
-                        gold: '#f5b700',
-                        hp: '#10b981',
-                        xp: '#6366f1',
-                        crimson: '#ef4444',
+                        slatebg: '#05080d',
+                        panel: '#0b111a',
+                        panelLight: '#111b27',
+                        borderCol: '#26384a',
+                        gold: '#ffb454',
+                        hp: '#55e6a5',
+                        xp: '#54d9ff',
+                        crimson: '#ff5c7a',
                     }
                 }
             }
@@ -35,13 +35,108 @@
     </script>
     <style>
         body {
-            background-color: #0f111a;
+            background-color: #05080d;
             background-image:
-                radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.08), transparent 25%),
-                radial-gradient(circle at 85% 30%, rgba(245, 183, 0, 0.06), transparent 25%);
-            color: #e2e8f0;
-            font-family: 'Inter', sans-serif;
+                linear-gradient(rgba(84, 217, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(84, 217, 255, 0.035) 1px, transparent 1px),
+                radial-gradient(circle at 18% 20%, rgba(84, 217, 255, 0.11), transparent 28%),
+                radial-gradient(circle at 82% 5%, rgba(255, 92, 122, 0.08), transparent 24%);
+            background-size: 28px 28px, 28px 28px, auto, auto;
+            color: #d8e7f1;
+            font-family: 'Space Grotesk', sans-serif;
             min-height: 100vh;
+        }
+
+        #hero-header {
+            background: rgba(5, 8, 13, 0.94);
+            border-bottom-color: rgba(84, 217, 255, 0.28);
+            box-shadow: 0 16px 42px rgba(0, 0, 0, 0.38);
+        }
+
+        nav:first-child {
+            background: #080d14;
+            border-color: #26384a;
+        }
+
+        .mission-panel {
+            position: relative;
+            border-radius: 0.55rem;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025), 0 18px 45px rgba(0, 0, 0, 0.22);
+        }
+
+        .mission-panel::before {
+            background: linear-gradient(90deg, #54d9ff, transparent);
+            content: "";
+            height: 2px;
+            left: 0;
+            opacity: 0.8;
+            position: absolute;
+            right: 28%;
+            top: -1px;
+        }
+
+        .telemetry-card {
+            background: linear-gradient(145deg, rgba(15, 24, 35, 0.96), rgba(7, 11, 18, 0.96));
+            border: 1px solid #26384a;
+            border-radius: 0.55rem;
+            min-height: 168px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .telemetry-card::after {
+            background: linear-gradient(180deg, transparent, rgba(84, 217, 255, 0.08), transparent);
+            content: "";
+            height: 42px;
+            left: 0;
+            position: absolute;
+            top: -42px;
+            width: 100%;
+            animation: telemetryScan 5s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes telemetryScan {
+            to { transform: translateY(215px); }
+        }
+
+        .metric-track {
+            background: #05080d;
+            border: 1px solid #26384a;
+            height: 0.45rem;
+            overflow: hidden;
+        }
+
+        .metric-fill {
+            height: 100%;
+            transition: width 500ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .metric-ring {
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+            transition: stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .activity-bar {
+            min-height: 0.25rem;
+            transition: height 500ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #avatar-container {
+            background:
+                linear-gradient(135deg, rgba(84, 217, 255, 0.12), rgba(255, 92, 122, 0.04)),
+                #0b111a;
+            border-color: rgba(84, 217, 255, 0.55);
+            border-radius: 0.75rem;
+            box-shadow: inset 0 0 22px rgba(84, 217, 255, 0.08), 0 0 24px rgba(84, 217, 255, 0.12);
+        }
+
+        #hero-header .rounded-xl,
+        #auth-modal .rounded-2xl,
+        #task-modal .rounded-2xl,
+        #confirm-modal .rounded-2xl {
+            border-radius: 0.45rem;
         }
 
         /* Smooth custom scrollbars */
@@ -50,14 +145,14 @@
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #0f111a;
+            background: #05080d;
         }
         ::-webkit-scrollbar-thumb {
-            background: #2e344e;
+            background: #26384a;
             border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #475077;
+            background: #3e6179;
         }
 
         /* Floating combat text animation */
@@ -83,8 +178,8 @@
 
         /* Level up glow pulse */
         @keyframes levelGlow {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 183, 0, 0.4); }
-            50% { box-shadow: 0 0 28px 6px rgba(245, 183, 0, 0.75); }
+            0%, 100% { box-shadow: 0 0 0 0 rgba(84, 217, 255, 0.3); }
+            50% { box-shadow: 0 0 28px 6px rgba(84, 217, 255, 0.65); }
         }
         .level-up-glow {
             animation: levelGlow 1.2s ease-in-out 2;
@@ -112,11 +207,11 @@
         }
     </style>
 </head>
-<body class="antialiased selection:bg-indigo-500 selection:text-white">
+<body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
     <nav class="border-b border-borderCol bg-[#0b0d14] px-4 py-2 text-xs">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-3">
-            <a href="{{ url_for('projects') }}" class="font-semibold text-slate-300 hover:text-white">
-                ← Back to Interactive Projects
+            <a href="{{ url_for('projects') }}" class="font-semibold text-slate-400 hover:text-cyan-300">
+                ← Return to command center
             </a>
             <div id="account-toolbar" class="hidden items-center gap-2">
                 <span id="sync-status" class="text-slate-500">Saved</span>
@@ -148,27 +243,27 @@
                     <div class="flex-1 min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
                             <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white flex items-center gap-2">
-                                <span id="hero-name" contenteditable="true" spellcheck="false" title="Click to rename hero" class="hover:bg-panelLight px-1 -mx-1 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-text">Adventurer</span>
+                                <span id="hero-name" contenteditable="true" spellcheck="false" title="Click to rename operator" class="hover:bg-panelLight px-1 -mx-1 rounded focus:outline-none focus:ring-2 focus:ring-cyan-400 cursor-text">Operator</span>
                             </h1>
-                            <span id="level-badge" class="font-pixel text-xs bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-2.5 py-1 rounded-lg border border-indigo-400/40 shadow">
-                                LVL 1
+                            <span id="level-badge" class="font-pixel text-xs bg-cyan-400/10 text-cyan-300 px-2.5 py-1 rounded border border-cyan-400/40 shadow">
+                                RANK 1
                             </span>
                         </div>
 
                         <!-- Class Selector -->
                         <div class="mt-2 flex flex-wrap items-center gap-2">
-                            <label for="class-select" class="sr-only">Hero Class</label>
+                            <label for="class-select" class="sr-only">Operator Protocol</label>
                             <select id="class-select" class="bg-panelLight text-xs font-semibold text-indigo-300 border border-borderCol rounded-lg px-2.5 py-1 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
-                                <option value="Warrior">⚔️ Warrior (+10% Habit Gold)</option>
-                                <option value="Mage">🔮 Mage (+15% XP Gain)</option>
-                                <option value="Rogue">🗡️ Rogue (+15% Streak Bonus)</option>
-                                <option value="Healer">🛡️ Healer (-25% Damage Taken)</option>
+                                <option value="Vanguard">◈ Vanguard (+10% Credits)</option>
+                                <option value="Analyst">◉ Analyst (+15% Momentum)</option>
+                                <option value="Ghost">◇ Ghost (+15% Streak Bonus)</option>
+                                <option value="Medic">✚ Medic (-25% Focus Loss)</option>
                             </select>
 
                             <!-- Inn / Rest Toggle -->
                             <button id="toggle-inn-btn" class="text-xs font-semibold px-2.5 py-1 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 transition flex items-center gap-1.5 cursor-pointer">
-                                <span id="inn-btn-icon">🛏️</span>
-                                <span id="inn-btn-text">Rest at Inn</span>
+                                <span id="inn-btn-icon">◌</span>
+                                <span id="inn-btn-text">Focus Mode</span>
                             </button>
                         </div>
 
@@ -186,7 +281,7 @@
                             <div class="flex justify-between text-xs font-semibold mb-1">
                                 <span class="text-emerald-400 flex items-center gap-1">
                                     <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                                    HP
+                                    Focus
                                 </span>
                                 <span id="hp-text" class="text-slate-200 tabular-nums">50 / 50</span>
                             </div>
@@ -200,7 +295,7 @@
                             <div class="flex justify-between text-xs font-semibold mb-1">
                                 <span class="text-indigo-400 flex items-center gap-1">
                                     <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                    XP
+                                    Momentum
                                 </span>
                                 <span id="xp-text" class="text-slate-200 tabular-nums">0 / 100</span>
                             </div>
@@ -216,18 +311,18 @@
                             <svg class="w-6 h-6 text-gold drop-shadow" viewBox="0 0 24 24" fill="currentColor">
                                 <circle cx="12" cy="12" r="9" class="text-amber-500"/>
                                 <circle cx="12" cy="12" r="6.5" class="text-yellow-300" fill="none" stroke="currentColor" stroke-width="1.5"/>
-                                <text x="12" y="15.5" text-anchor="middle" font-size="9" font-weight="bold" fill="#78350f">G</text>
+                                <text x="12" y="15.5" text-anchor="middle" font-size="9" font-weight="bold" fill="#78350f">C</text>
                             </svg>
                             <div>
                                 <div id="gold-text" class="font-pixel text-lg text-gold leading-none tabular-nums">0</div>
-                                <div class="text-[10px] uppercase tracking-wider text-amber-200/70 font-semibold mt-0.5">Gold Coins</div>
+                                <div class="text-[10px] uppercase tracking-wider text-amber-200/70 font-semibold mt-0.5">Credits</div>
                             </div>
                         </div>
 
                         <div class="flex items-center gap-2">
-                            <button id="start-day-btn" class="text-xs font-bold px-3 py-2 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-md transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
+                            <button id="start-day-btn" class="text-xs font-bold px-3 py-2 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-md shadow-cyan-950/30 transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                                Start New Day
+                                Begin Cycle
                             </button>
                             <button id="reset-demo-btn" title="Reset All Data" class="p-2 rounded-lg bg-panelLight border border-borderCol text-slate-400 hover:text-crimson hover:border-crimson/40 transition cursor-pointer">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
@@ -239,23 +334,116 @@
         </div>
     </header>
 
-    <!-- Resting Banner (shown when Inn mode is active) -->
+    <!-- Focus mode status banner -->
     <div id="inn-banner" class="hidden bg-amber-500/15 border-b border-amber-500/30 text-amber-200 text-xs sm:text-sm py-2 px-4 text-center font-medium">
-        🛏️ You are resting at the Tavern Inn. Missed Dailies will not deal damage when you start a new day!
+        ◌ Focus mode active. Missed cycles will not drain your focus when a new cycle begins.
     </div>
 
     <!-- Main Dashboard Container -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+        <section aria-labelledby="telemetry-title">
+            <div class="mb-3 flex flex-wrap items-end justify-between gap-2">
+                <div>
+                    <p class="font-pixel text-[10px] uppercase tracking-[0.24em] text-cyan-400">Live performance matrix</p>
+                    <h1 id="telemetry-title" class="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">Mission telemetry</h1>
+                </div>
+                <p id="telemetry-summary" class="max-w-xl text-xs text-slate-500">Every action updates the console in real time.</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                <article class="telemetry-card p-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-pixel text-[11px] uppercase tracking-wider text-slate-400">Signal quality</h2>
+                        <span class="font-pixel text-[9px] text-cyan-400">LIVE</span>
+                    </div>
+                    <div class="mt-4 flex items-center gap-5">
+                        <div class="relative h-24 w-24 shrink-0">
+                            <svg viewBox="0 0 100 100" class="h-full w-full" role="img" aria-label="Successful action rate">
+                                <circle cx="50" cy="50" r="41" fill="none" stroke="#172332" stroke-width="9"></circle>
+                                <circle id="signal-ring" class="metric-ring" cx="50" cy="50" r="41" fill="none" stroke="#54d9ff" stroke-width="9" stroke-linecap="square" stroke-dasharray="257.61" stroke-dashoffset="257.61"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span id="signal-score" class="font-pixel text-lg font-bold text-white">0%</span>
+                            </div>
+                        </div>
+                        <div class="min-w-0 flex-1 space-y-2 text-xs">
+                            <div class="flex items-center justify-between gap-3 text-emerald-300">
+                                <span>Completed</span><strong id="wins-value" class="font-pixel">0</strong>
+                            </div>
+                            <div class="flex items-center justify-between gap-3 text-rose-300">
+                                <span>Setbacks</span><strong id="fails-value" class="font-pixel">0</strong>
+                            </div>
+                            <p id="signal-label" class="pt-1 text-[10px] leading-relaxed text-slate-500">No activity recorded yet.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="telemetry-card p-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-pixel text-[11px] uppercase tracking-wider text-slate-400">Queue progress</h2>
+                        <span id="workload-label" class="font-pixel text-[9px] text-amber-300">0 / 0</span>
+                    </div>
+                    <div class="mt-5 space-y-4">
+                        <div>
+                            <div class="mb-1.5 flex justify-between text-[11px]"><span class="text-slate-400">Signals</span><span id="habit-progress-label" class="font-pixel text-cyan-300">0%</span></div>
+                            <div class="metric-track"><div id="habit-progress-fill" class="metric-fill bg-cyan-400" style="width: 0%"></div></div>
+                        </div>
+                        <div>
+                            <div class="mb-1.5 flex justify-between text-[11px]"><span class="text-slate-400">Cycles</span><span id="daily-progress-label" class="font-pixel text-emerald-300">0%</span></div>
+                            <div class="metric-track"><div id="daily-progress-fill" class="metric-fill bg-emerald-400" style="width: 0%"></div></div>
+                        </div>
+                        <div>
+                            <div class="mb-1.5 flex justify-between text-[11px]"><span class="text-slate-400">Missions</span><span id="todo-progress-label" class="font-pixel text-amber-300">0%</span></div>
+                            <div class="metric-track"><div id="todo-progress-fill" class="metric-fill bg-amber-400" style="width: 0%"></div></div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="telemetry-card p-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-pixel text-[11px] uppercase tracking-wider text-slate-400">7-day pulse</h2>
+                        <div class="flex gap-3 text-[9px] text-slate-500"><span><b class="text-cyan-400">■</b> wins</span><span><b class="text-rose-400">■</b> fails</span></div>
+                    </div>
+                    <div id="activity-chart" class="mt-5 flex h-20 items-end justify-between gap-2" aria-label="Seven day successful and failed activity chart"></div>
+                    <div id="activity-chart-labels" class="mt-2 flex justify-between gap-2 font-pixel text-[8px] uppercase text-slate-600"></div>
+                </article>
+
+                <article class="telemetry-card p-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-pixel text-[11px] uppercase tracking-wider text-slate-400">Output mix</h2>
+                        <span class="font-pixel text-[9px] text-slate-500">ALL TIME</span>
+                    </div>
+                    <div class="mt-5 space-y-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-16 text-[11px] text-slate-400">Signals</span>
+                            <div class="metric-track flex-1"><div id="habit-mix-fill" class="metric-fill bg-cyan-400" style="width: 0%"></div></div>
+                            <strong id="habit-mix-value" class="w-8 text-right font-pixel text-[10px] text-cyan-300">0</strong>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-16 text-[11px] text-slate-400">Cycles</span>
+                            <div class="metric-track flex-1"><div id="daily-mix-fill" class="metric-fill bg-emerald-400" style="width: 0%"></div></div>
+                            <strong id="daily-mix-value" class="w-8 text-right font-pixel text-[10px] text-emerald-300">0</strong>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-16 text-[11px] text-slate-400">Missions</span>
+                            <div class="metric-track flex-1"><div id="todo-mix-fill" class="metric-fill bg-amber-400" style="width: 0%"></div></div>
+                            <strong id="todo-mix-value" class="w-8 text-right font-pixel text-[10px] text-amber-300">0</strong>
+                        </div>
+                    </div>
+                    <p id="mix-summary" class="mt-5 text-[10px] text-slate-500">Start a task to fill the channels.</p>
+                </article>
+            </div>
+        </section>
 
         <!-- 3-Column Core Quest Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
 
             <!-- COLUMN 1: HABITS -->
-            <section class="bg-panel border border-borderCol rounded-2xl shadow-lg flex flex-col max-h-[650px]">
+            <section class="mission-panel bg-panel border border-borderCol shadow-lg flex flex-col max-h-[650px]">
                 <div class="p-4 border-b border-borderCol flex items-center justify-between bg-panelLight/40 rounded-t-2xl">
                     <div class="flex items-center gap-2">
                         <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,0.8)]"></span>
-                        <h2 class="font-bold text-base tracking-wide text-white">Habits</h2>
+                        <h2 class="font-bold text-base tracking-wide text-white">Signals</h2>
                         <span id="habits-count" class="text-xs font-semibold bg-[#0f111a] text-slate-400 px-2 py-0.5 rounded-full border border-borderCol">0</span>
                     </div>
                     <button onclick="openModal('habit')" class="text-xs font-semibold bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/40 px-2.5 py-1 rounded-lg transition cursor-pointer">
@@ -266,11 +454,11 @@
             </section>
 
             <!-- COLUMN 2: DAILIES -->
-            <section class="bg-panel border border-borderCol rounded-2xl shadow-lg flex flex-col max-h-[650px]">
+            <section class="mission-panel bg-panel border border-borderCol shadow-lg flex flex-col max-h-[650px]">
                 <div class="p-4 border-b border-borderCol flex items-center justify-between bg-panelLight/40 rounded-t-2xl">
                     <div class="flex items-center gap-2">
                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]"></span>
-                        <h2 class="font-bold text-base tracking-wide text-white">Dailies</h2>
+                        <h2 class="font-bold text-base tracking-wide text-white">Cycles</h2>
                         <span id="dailies-count" class="text-xs font-semibold bg-[#0f111a] text-slate-400 px-2 py-0.5 rounded-full border border-borderCol">0</span>
                     </div>
                     <button onclick="openModal('daily')" class="text-xs font-semibold bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/40 px-2.5 py-1 rounded-lg transition cursor-pointer">
@@ -281,11 +469,11 @@
             </section>
 
             <!-- COLUMN 3: TO-DOS -->
-            <section class="bg-panel border border-borderCol rounded-2xl shadow-lg flex flex-col max-h-[650px]">
+            <section class="mission-panel bg-panel border border-borderCol shadow-lg flex flex-col max-h-[650px]">
                 <div class="p-4 border-b border-borderCol flex items-center justify-between bg-panelLight/40 rounded-t-2xl">
                     <div class="flex items-center gap-2">
                         <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]"></span>
-                        <h2 class="font-bold text-base tracking-wide text-white">To-Dos</h2>
+                        <h2 class="font-bold text-base tracking-wide text-white">Missions</h2>
                         <span id="todos-count" class="text-xs font-semibold bg-[#0f111a] text-slate-400 px-2 py-0.5 rounded-full border border-borderCol">0</span>
                     </div>
                     <div class="flex items-center gap-1.5">
@@ -306,11 +494,11 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
             <!-- REWARDS / TAVERN SHOP (2 cols wide) -->
-            <section class="lg:col-span-2 bg-panel border border-borderCol rounded-2xl shadow-lg overflow-hidden">
+            <section class="mission-panel lg:col-span-2 bg-panel border border-borderCol shadow-lg overflow-hidden">
                 <div class="p-4 border-b border-borderCol flex flex-wrap items-center justify-between gap-2 bg-panelLight/40">
                     <div class="flex items-center gap-2">
-                        <span class="text-lg">🍺</span>
-                        <h2 class="font-bold text-base tracking-wide text-white">Tavern Shop & Custom Rewards</h2>
+                        <span class="font-pixel text-cyan-400">⬡</span>
+                        <h2 class="font-bold text-base tracking-wide text-white">Upgrade Bay & Personal Rewards</h2>
                     </div>
                     <button onclick="openModal('reward')" class="text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 border border-amber-500/40 px-2.5 py-1 rounded-lg transition cursor-pointer">
                         + Custom Reward
@@ -320,7 +508,7 @@
                 <div class="p-4 space-y-5">
                     <!-- RPG Gear Upgrades -->
                     <div>
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Armory & Potions</h3>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Equipment Modules</h3>
                         <div id="shop-gear-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3"></div>
                     </div>
 
@@ -333,11 +521,11 @@
             </section>
 
             <!-- COMPACT ACTIVITY / BATTLE LOG (1 col wide) -->
-            <section class="bg-panel border border-borderCol rounded-2xl shadow-lg flex flex-col max-h-[360px]">
+            <section class="mission-panel bg-panel border border-borderCol shadow-lg flex flex-col max-h-[360px]">
                 <div class="p-4 border-b border-borderCol flex items-center justify-between bg-panelLight/40 rounded-t-2xl">
                     <div class="flex items-center gap-2">
-                        <span class="text-lg">📜</span>
-                        <h2 class="font-bold text-base tracking-wide text-white">Battle Log</h2>
+                        <span class="font-pixel text-cyan-400">///</span>
+                        <h2 class="font-bold text-base tracking-wide text-white">Event Stream</h2>
                     </div>
                     <button onclick="clearLogs()" class="text-[11px] font-medium text-slate-400 hover:text-white transition cursor-pointer">
                         Clear
@@ -357,10 +545,10 @@
         <div class="bg-panel border border-borderCol rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden">
             <div class="p-5 border-b border-borderCol bg-panelLight/50">
                 <div class="flex items-center gap-3">
-                    <div class="text-3xl">⚔️</div>
+                    <div class="font-pixel text-2xl text-cyan-400">PF</div>
                     <div>
-                        <h2 class="font-pixel text-base text-gold">QuestLog</h2>
-                        <p class="text-xs text-slate-400 mt-1">Sign in to sync your hero across devices.</p>
+                        <h2 class="font-pixel text-base text-cyan-300">PulseForge</h2>
+                        <p class="text-xs text-slate-400 mt-1">Sign in to sync your mission console across devices.</p>
                     </div>
                 </div>
             </div>
@@ -375,7 +563,7 @@
                 </div>
                 <p id="auth-error" class="hidden rounded-lg border border-crimson/40 bg-crimson/10 px-3 py-2 text-xs text-rose-200"></p>
                 <div class="grid grid-cols-2 gap-2">
-                    <button type="submit" class="rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-2 text-xs font-bold text-white transition">
+                    <button type="submit" class="rounded-xl bg-cyan-400 hover:bg-cyan-300 px-4 py-2 text-xs font-bold text-slate-950 transition">
                         Sign In
                     </button>
                     <button type="button" id="register-btn" class="rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 px-4 py-2 text-xs font-bold text-gold transition">
@@ -383,7 +571,7 @@
                     </button>
                 </div>
                 <p class="text-[11px] leading-relaxed text-slate-500">
-                    Your password is hashed before storage. QuestLog progress is saved in PostgreSQL, not in this browser.
+                    Your password is hashed before storage. PulseForge progress is saved in PostgreSQL, not in this browser.
                 </p>
             </form>
         </div>
@@ -393,7 +581,7 @@
     <div id="task-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-panel border border-borderCol rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
             <div class="p-4 border-b border-borderCol flex justify-between items-center bg-panelLight/50">
-                <h3 id="modal-title" class="font-bold text-white text-base">Add New Quest</h3>
+                <h3 id="modal-title" class="font-bold text-white text-base">Add New Signal</h3>
                 <button onclick="closeModal()" class="text-slate-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
             </div>
             <form id="task-form" class="p-4 space-y-4">
@@ -414,10 +602,10 @@
                 <div id="difficulty-group">
                     <label class="block text-xs font-semibold text-slate-300 mb-1">Difficulty</label>
                     <select id="task-difficulty" class="w-full bg-[#0f111a] border border-borderCol rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        <option value="Trivial">Trivial (Low XP/Gold)</option>
+                        <option value="Trivial">Trivial (Low Momentum/Credits)</option>
                         <option value="Easy">Easy</option>
                         <option value="Medium" selected>Medium</option>
-                        <option value="Hard">Hard (High XP/Gold)</option>
+                        <option value="Hard">Hard (High Momentum/Credits)</option>
                     </select>
                 </div>
 
@@ -425,11 +613,11 @@
                 <div id="habit-options-group" class="hidden flex items-center gap-4">
                     <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
                         <input type="checkbox" id="habit-pos" checked class="rounded bg-[#0f111a] border-borderCol text-indigo-500 focus:ring-0">
-                        Positive (+)
+                        Reinforce (+)
                     </label>
                     <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
                         <input type="checkbox" id="habit-neg" checked class="rounded bg-[#0f111a] border-borderCol text-crimson focus:ring-0">
-                        Negative (-)
+                        Setback (-)
                     </label>
                 </div>
 
@@ -441,13 +629,13 @@
 
                 <!-- Reward Cost -->
                 <div id="reward-cost-group" class="hidden">
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Gold Cost</label>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Credit Cost</label>
                     <input type="number" id="reward-cost" min="1" value="25" class="w-full bg-[#0f111a] border border-borderCol rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-500">
                 </div>
 
                 <div class="flex justify-end gap-2 pt-2 border-t border-borderCol">
                     <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white bg-panelLight rounded-xl transition cursor-pointer">Cancel</button>
-                    <button type="submit" class="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl shadow transition cursor-pointer">Save Quest</button>
+                    <button type="submit" class="px-4 py-2 text-xs font-bold text-slate-950 bg-cyan-400 hover:bg-cyan-300 rounded-xl shadow transition cursor-pointer">Save Signal</button>
                 </div>
             </form>
         </div>
@@ -476,18 +664,18 @@
 
         // RPG Gear Shop definitions (static catalog)
         const GEAR_SHOP = [
-            { id: 'potion', name: 'Healing Potion', cost: 20, icon: '🧪', desc: 'Restores +20 HP immediately.', consumable: true },
-            { id: 'wooden_sword', name: 'Wooden Sword', cost: 35, icon: '🗡️', desc: '+10% XP on all tasks.', slot: 'weapon' },
-            { id: 'iron_helm', name: 'Iron Helm', cost: 50, icon: '⛑️', desc: '+15 Max HP & visual helm.', slot: 'helm' },
-            { id: 'mystic_cloak', name: 'Mystic Cloak', cost: 75, icon: '🧥', desc: '+15% Gold & royal cape.', slot: 'cloak' },
+            { id: 'potion', name: 'Focus Cell', cost: 20, icon: '⌁', desc: 'Restores +20 Focus immediately.', consumable: true },
+            { id: 'wooden_sword', name: 'Momentum Amp', cost: 35, icon: '⌁', desc: '+10% Momentum on all actions.', slot: 'weapon' },
+            { id: 'iron_helm', name: 'Signal Helm', cost: 50, icon: '◉', desc: '+15 Max Focus & visual module.', slot: 'helm' },
+            { id: 'mystic_cloak', name: 'Phase Shell', cost: 75, icon: '◇', desc: '+15% Credits & energy shell.', slot: 'cloak' },
         ];
 
         // Default starter state
         function getDefaultState() {
             return {
                 hero: {
-                    name: 'Adventurer',
-                    class: 'Warrior',
+                    name: 'Operator',
+                    class: 'Vanguard',
                     level: 1,
                     hp: 50,
                     maxHp: 50,
@@ -520,8 +708,16 @@
                     { id: uid(), title: 'Order Favorite Takeout', notes: 'Treat yourself after a tough sprint.', cost: 80 },
                 ],
                 logs: [
-                    { id: uid(), time: nowTime(), text: 'Welcome to QuestLog! Complete quests to earn XP and Gold.', type: 'info' }
+                    { id: uid(), time: nowTime(), text: 'PulseForge online. Complete objectives to build momentum and earn credits.', type: 'info' }
                 ],
+                analytics: {
+                    wins: 0,
+                    failures: 0,
+                    habitActions: 0,
+                    dailyCompletions: 0,
+                    todoCompletions: 0,
+                    history: [],
+                },
                 showCompletedTodos: false
             };
         }
@@ -546,7 +742,16 @@
             const normalized = {
                 ...fallback,
                 ...saved,
-                hero: { ...fallback.hero, ...saved.hero },
+                hero: {
+                    ...fallback.hero,
+                    ...saved.hero,
+                    class: {
+                        Warrior: 'Vanguard',
+                        Mage: 'Analyst',
+                        Rogue: 'Ghost',
+                        Healer: 'Medic',
+                    }[saved.hero.class] || saved.hero.class,
+                },
             };
             ['habits', 'dailies', 'todos', 'rewards'].forEach(key => {
                 if (!Array.isArray(saved[key])) {
@@ -559,10 +764,47 @@
                 }));
             });
             normalized.logs = Array.isArray(saved.logs) ? saved.logs.slice(0, 40) : fallback.logs;
+            normalized.analytics = {
+                ...fallback.analytics,
+                ...(saved.analytics && typeof saved.analytics === 'object' ? saved.analytics : {}),
+            };
+            normalized.analytics.history = Array.isArray(normalized.analytics.history)
+                ? normalized.analytics.history.slice(-28)
+                : [];
             normalized.hero.inventory = Array.isArray(saved.hero.inventory)
                 ? saved.hero.inventory.filter(id => GEAR_SHOP.some(item => item.id === id))
                 : [];
             return normalized;
+        }
+
+        function activityDateKey(date = new Date()) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function recordActivity(category) {
+            if (!state.analytics) state.analytics = getDefaultState().analytics;
+            const key = activityDateKey();
+            let day = state.analytics.history.find(entry => entry.date === key);
+            if (!day) {
+                day = { date: key, wins: 0, failures: 0 };
+                state.analytics.history.push(day);
+                state.analytics.history = state.analytics.history.slice(-28);
+            }
+
+            if (category === 'habit-fail' || category === 'daily-fail') {
+                state.analytics.failures += 1;
+                day.failures += 1;
+                return;
+            }
+
+            state.analytics.wins += 1;
+            day.wins += 1;
+            if (category === 'habit-win') state.analytics.habitActions += 1;
+            if (category === 'daily-complete') state.analytics.dailyCompletions += 1;
+            if (category === 'todo-complete') state.analytics.todoCompletions += 1;
         }
 
         function saveState() {
@@ -652,11 +894,11 @@
             const hasCloak = h.inventory.includes('mystic_cloak');
 
             const tunicColor = {
-                Warrior: '#dc2626',
-                Mage: '#6366f1',
-                Rogue: '#10b981',
-                Healer: '#eab308'
-            }[h.class] || '#6366f1';
+                Vanguard: '#ff5c7a',
+                Analyst: '#54d9ff',
+                Ghost: '#55e6a5',
+                Medic: '#ffb454'
+            }[h.class] || '#54d9ff';
 
             let markup = '';
 
@@ -705,7 +947,7 @@
                 markup += `<rect x="18" y="11" width="4" height="1" fill="#f5b700" />`; // guard
                 markup += `<rect x="19" y="5" width="2" height="6" fill="#d97706" />`; // blade
                 markup += `<rect x="19" y="4" width="1" height="1" fill="#fef3c7" />`; // tip glint
-            } else if (h.class === 'Mage') {
+            } else if (h.class === 'Analyst') {
                 // Starter Staff
                 markup += `<rect x="19" y="6" width="1" height="12" fill="#92400e" />`;
                 markup += `<rect x="18" y="4" width="3" height="3" fill="#38bdf8" />`;
@@ -720,8 +962,8 @@
             let xpMult = 1;
             let goldMult = 1;
 
-            if (h.class === 'Mage') xpMult += 0.15;
-            if (h.class === 'Warrior') goldMult += 0.10;
+            if (h.class === 'Analyst') xpMult += 0.15;
+            if (h.class === 'Vanguard') goldMult += 0.10;
             if (h.inventory.includes('wooden_sword')) xpMult += 0.10;
             if (h.inventory.includes('mystic_cloak')) goldMult += 0.15;
 
@@ -741,13 +983,13 @@
                 leveledUp = true;
             }
 
-            addLog(`+${finalXp} XP, +${finalGold} Gold for "${label}"`, 'gain');
-            showToast(`+${finalXp} XP  •  +${finalGold} Gold`, 'success');
-            if (eventEl) spawnFloatText(eventEl, `+${finalXp} XP  +${finalGold}g`, 'text-gold');
+            addLog(`+${finalXp} Momentum, +${finalGold} Credits for "${label}"`, 'gain');
+            showToast(`+${finalXp} Momentum  •  +${finalGold} Credits`, 'success');
+            if (eventEl) spawnFloatText(eventEl, `+${finalXp} M  +${finalGold}c`, 'text-gold');
 
             if (leveledUp) {
-                addLog(`🎉 LEVEL UP! Reached Level ${h.level}. HP fully restored!`, 'level');
-                showToast(`LEVEL UP! You are now Level ${h.level}!`, 'level');
+                addLog(`Rank advanced to ${h.level}. Focus fully restored!`, 'level');
+                showToast(`RANK UP! You are now Rank ${h.level}!`, 'level');
                 triggerConfetti();
                 const header = document.getElementById('hero-header');
                 header.classList.remove('level-up-glow');
@@ -761,13 +1003,13 @@
 
         function dealDamage(baseDmg, label, eventEl) {
             const h = state.hero;
-            let dmgMult = h.class === 'Healer' ? 0.75 : 1;
+            let dmgMult = h.class === 'Medic' ? 0.75 : 1;
             const finalDmg = Math.max(1, Math.round(baseDmg * dmgMult));
 
             h.hp = Math.max(0, h.hp - finalDmg);
-            addLog(`-${finalDmg} HP from "${label}"`, 'loss');
-            showToast(`-${finalDmg} HP — ${label}`, 'danger');
-            if (eventEl) spawnFloatText(eventEl, `-${finalDmg} HP`, 'text-crimson');
+            addLog(`-${finalDmg} Focus from "${label}"`, 'loss');
+            showToast(`-${finalDmg} Focus — ${label}`, 'danger');
+            if (eventEl) spawnFloatText(eventEl, `-${finalDmg} Focus`, 'text-crimson');
 
             // Shake screen feedback
             const header = document.getElementById('hero-header');
@@ -780,8 +1022,8 @@
                 const goldLost = Math.min(h.gold, 15);
                 h.gold -= goldLost;
                 h.hp = Math.round(h.maxHp * 0.5);
-                addLog(`💀 You fainted! Lost ${goldLost} Gold and revived at 50% HP.`, 'loss');
-                showToast(`Fainted! Lost ${goldLost} Gold. Revived at 50% HP.`, 'danger');
+                addLog(`Signal lost. Spent ${goldLost} Credits and recovered at 50% Focus.`, 'loss');
+                showToast(`Signal reset! Spent ${goldLost} Credits. Focus restored to 50%.`, 'danger');
             }
 
             saveState();
@@ -847,6 +1089,7 @@
         // Render Functions
         function renderAll() {
             renderHeader();
+            renderTelemetry();
             renderHabits();
             renderDailies();
             renderTodos();
@@ -854,10 +1097,98 @@
             renderLogs();
         }
 
+        function renderTelemetry() {
+            const analytics = state.analytics || getDefaultState().analytics;
+            const wins = Math.max(0, Number(analytics.wins) || 0);
+            const failures = Math.max(0, Number(analytics.failures) || 0);
+            const totalActions = wins + failures;
+            const signalRate = totalActions ? Math.round((wins / totalActions) * 100) : 0;
+            const circumference = 257.61;
+
+            document.getElementById('signal-ring').style.strokeDashoffset =
+                String(circumference * (1 - signalRate / 100));
+            document.getElementById('signal-score').textContent = `${signalRate}%`;
+            document.getElementById('wins-value').textContent = wins;
+            document.getElementById('fails-value').textContent = failures;
+            document.getElementById('signal-label').textContent = totalActions
+                ? `${totalActions} action${totalActions === 1 ? '' : 's'} analyzed.`
+                : 'No activity recorded yet.';
+
+            const habitTarget = Math.max(state.habits.length * 5, 1);
+            const habitProgress = Math.min(
+                100,
+                Math.round(
+                    (state.habits.reduce((sum, item) => sum + Math.max(0, Number(item.streakPos) || 0), 0)
+                        / habitTarget) * 100
+                ),
+            );
+            const dailyProgress = state.dailies.length
+                ? Math.round((state.dailies.filter(item => item.completed).length / state.dailies.length) * 100)
+                : 0;
+            const todoProgress = state.todos.length
+                ? Math.round((state.todos.filter(item => item.completed).length / state.todos.length) * 100)
+                : 0;
+            const completedObjectives =
+                state.dailies.filter(item => item.completed).length +
+                state.todos.filter(item => item.completed).length;
+            const objectiveCount = state.dailies.length + state.todos.length;
+
+            [
+                ['habit', habitProgress],
+                ['daily', dailyProgress],
+                ['todo', todoProgress],
+            ].forEach(([prefix, value]) => {
+                document.getElementById(`${prefix}-progress-fill`).style.width = `${value}%`;
+                document.getElementById(`${prefix}-progress-label`).textContent = `${value}%`;
+            });
+            document.getElementById('workload-label').textContent =
+                `${completedObjectives} / ${objectiveCount}`;
+
+            const today = new Date();
+            const days = [];
+            for (let offset = 6; offset >= 0; offset -= 1) {
+                const date = new Date(today);
+                date.setDate(today.getDate() - offset);
+                const key = activityDateKey(date);
+                const entry = analytics.history.find(item => item.date === key);
+                days.push({
+                    label: date.toLocaleDateString([], { weekday: 'narrow' }),
+                    wins: Math.max(0, Number(entry?.wins) || 0),
+                    failures: Math.max(0, Number(entry?.failures) || 0),
+                });
+            }
+            const dayMax = Math.max(1, ...days.flatMap(day => [day.wins, day.failures]));
+            document.getElementById('activity-chart').innerHTML = days.map(day => `
+                <div class="flex h-full flex-1 items-end justify-center gap-0.5" title="${day.wins} completed, ${day.failures} setbacks">
+                    <div class="activity-bar w-2 bg-cyan-400/80" style="height: ${Math.max(day.wins ? 10 : 4, (day.wins / dayMax) * 100)}%"></div>
+                    <div class="activity-bar w-2 bg-rose-400/75" style="height: ${Math.max(day.failures ? 10 : 4, (day.failures / dayMax) * 100)}%"></div>
+                </div>
+            `).join('');
+            document.getElementById('activity-chart-labels').innerHTML =
+                days.map(day => `<span>${day.label}</span>`).join('');
+
+            const mix = [
+                ['habit', Math.max(0, Number(analytics.habitActions) || 0)],
+                ['daily', Math.max(0, Number(analytics.dailyCompletions) || 0)],
+                ['todo', Math.max(0, Number(analytics.todoCompletions) || 0)],
+            ];
+            const mixMax = Math.max(1, ...mix.map(([, value]) => value));
+            mix.forEach(([prefix, value]) => {
+                document.getElementById(`${prefix}-mix-fill`).style.width = `${(value / mixMax) * 100}%`;
+                document.getElementById(`${prefix}-mix-value`).textContent = value;
+            });
+            const trackedCompletions = mix.reduce((sum, [, value]) => sum + value, 0);
+            document.getElementById('mix-summary').textContent = trackedCompletions
+                ? `${trackedCompletions} successful actions recorded in the output channels.`
+                : 'Start a task to fill the channels.';
+            document.getElementById('telemetry-summary').textContent =
+                `${objectiveCount} active objectives • ${signalRate}% positive signal`;
+        }
+
         function renderHeader() {
             const h = state.hero;
             document.getElementById('hero-name').textContent = h.name;
-            document.getElementById('level-badge').textContent = `LVL ${h.level}`;
+            document.getElementById('level-badge').textContent = `RANK ${h.level}`;
             document.getElementById('class-select').value = h.class;
 
             document.getElementById('hp-text').textContent = `${h.hp} / ${h.maxHp}`;
@@ -875,11 +1206,11 @@
             if (h.resting) {
                 innBadge.classList.remove('hidden');
                 innBanner.classList.remove('hidden');
-                innBtnText.textContent = 'Leave Inn';
+                innBtnText.textContent = 'Exit Focus';
             } else {
                 innBadge.classList.add('hidden');
                 innBanner.classList.add('hidden');
-                innBtnText.textContent = 'Rest at Inn';
+                innBtnText.textContent = 'Focus Mode';
             }
 
             // Equipped badges
@@ -902,7 +1233,7 @@
             const list = document.getElementById('habits-list');
             document.getElementById('habits-count').textContent = state.habits.length;
             if (state.habits.length === 0) {
-                list.innerHTML = `<div class="text-center text-slate-500 text-xs py-8">No habits yet. Add one to build momentum!</div>`;
+                list.innerHTML = `<div class="text-center text-slate-500 text-xs py-8">No signals yet. Add one to start transmitting!</div>`;
                 return;
             }
             list.innerHTML = state.habits.map(item => {
@@ -910,7 +1241,7 @@
                 return `
                     <div class="group bg-[#121521] border border-borderCol rounded-xl overflow-hidden flex items-stretch hover:border-slate-500/70 transition">
                         ${item.positive ? `
-                            <button onclick="triggerHabit('${item.id}', true, this)" title="Positive (+${diff.xp} XP, +${diff.gold}g)" class="w-10 shrink-0 bg-indigo-600/20 hover:bg-indigo-600 text-indigo-300 hover:text-white font-bold text-lg flex items-center justify-center border-r border-borderCol transition cursor-pointer">
+                            <button onclick="triggerHabit('${item.id}', true, this)" title="Complete (+${diff.xp} Momentum, +${diff.gold} credits)" class="w-10 shrink-0 bg-cyan-400/10 hover:bg-cyan-400 text-cyan-300 hover:text-slate-950 font-bold text-lg flex items-center justify-center border-r border-borderCol transition cursor-pointer">
                                 +
                             </button>
                         ` : `<div class="w-10 shrink-0 bg-slate-800/30 border-r border-borderCol"></div>`}
@@ -935,7 +1266,7 @@
                         </div>
 
                         ${item.negative ? `
-                            <button onclick="triggerHabit('${item.id}', false, this)" title="Negative (-${diff.dmg} HP)" class="w-10 shrink-0 bg-rose-600/20 hover:bg-crimson text-rose-300 hover:text-white font-bold text-lg flex items-center justify-center border-l border-borderCol transition cursor-pointer">
+                            <button onclick="triggerHabit('${item.id}', false, this)" title="Setback (-${diff.dmg} Focus)" class="w-10 shrink-0 bg-rose-600/20 hover:bg-crimson text-rose-300 hover:text-white font-bold text-lg flex items-center justify-center border-l border-borderCol transition cursor-pointer">
                                 −
                             </button>
                         ` : `<div class="w-10 shrink-0 bg-slate-800/30 border-l border-borderCol"></div>`}
@@ -948,7 +1279,7 @@
             const list = document.getElementById('dailies-list');
             document.getElementById('dailies-count').textContent = state.dailies.length;
             if (state.dailies.length === 0) {
-                list.innerHTML = `<div class="text-center text-slate-500 text-xs py-8">No dailies yet. Add recurring goals!</div>`;
+                list.innerHTML = `<div class="text-center text-slate-500 text-xs py-8">No cycles queued. Add a recurring objective!</div>`;
                 return;
             }
             list.innerHTML = state.dailies.map(item => {
@@ -970,7 +1301,7 @@
                             <div class="flex items-center gap-2 mt-2">
                                 <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded border ${diff.badge}">${item.difficulty}</span>
                                 <span class="text-[11px] font-semibold text-amber-400 flex items-center gap-0.5 tabular-nums">
-                                    🔥 ${item.streak}
+                                    ↗ ${item.streak}
                                 </span>
                             </div>
                         </div>
@@ -986,7 +1317,7 @@
             document.getElementById('toggle-completed-btn').textContent = state.showCompletedTodos ? 'Hide Done' : 'Show Done';
 
             if (filtered.length === 0) {
-                list.innerHTML = `<div class="text-center text-slate-500 text-xs py-8">All clear! Add a new To-Do quest.</div>`;
+                list.innerHTML = `<div class="text-center text-slate-500 text-xs py-8">Mission queue clear. Add a new objective.</div>`;
                 return;
             }
             list.innerHTML = filtered.map(item => {
@@ -1037,7 +1368,7 @@
                                     ? 'bg-amber-500/20 hover:bg-amber-500/30 text-gold border border-amber-500/40'
                                     : 'bg-slate-800/70 text-slate-500 border border-borderCol'
                         }">
-                            ${owned ? 'Equipped' : `🪙 ${item.cost} Gold`}
+                            ${owned ? 'Installed' : `◈ ${item.cost} Credits`}
                         </button>
                     </div>
                 `;
@@ -1064,7 +1395,7 @@
                                 ? 'bg-amber-500/20 hover:bg-amber-500/30 text-gold border border-amber-500/40'
                                 : 'bg-slate-800/70 text-slate-500 border border-borderCol'
                         }">
-                            🪙 ${item.cost}
+                            ◈ ${item.cost}
                         </button>
                     </div>
                 `;
@@ -1100,9 +1431,11 @@
             const diff = DIFFICULTY_MAP[item.difficulty] || DIFFICULTY_MAP.Medium;
             if (isPositive) {
                 item.streakPos += 1;
+                recordActivity('habit-win');
                 grantReward(diff.xp, diff.gold, item.title, el);
             } else {
                 item.streakNeg += 1;
+                recordActivity('habit-fail');
                 dealDamage(diff.dmg, item.title, el);
             }
         }
@@ -1114,7 +1447,8 @@
             item.completed = !item.completed;
             if (item.completed) {
                 item.streak += 1;
-                const bonus = state.hero.class === 'Rogue' ? Math.round(diff.gold * 0.15) : 0;
+                recordActivity('daily-complete');
+                const bonus = state.hero.class === 'Ghost' ? Math.round(diff.gold * 0.15) : 0;
                 grantReward(diff.xp, diff.gold + bonus, item.title, el);
             } else {
                 item.streak = Math.max(0, item.streak - 1);
@@ -1130,10 +1464,11 @@
             const diff = DIFFICULTY_MAP[item.difficulty] || DIFFICULTY_MAP.Medium;
             item.completed = !item.completed;
             if (item.completed) {
+                recordActivity('todo-complete');
                 // To-Dos grant slightly larger rewards
                 grantReward(Math.round(diff.xp * 1.4), Math.round(diff.gold * 1.4), item.title, el);
             } else {
-                addLog(`Reopened To-Do "${item.title}"`, 'info');
+                addLog(`Reopened mission "${item.title}"`, 'info');
                 saveState();
                 renderAll();
             }
@@ -1149,14 +1484,14 @@
             const item = GEAR_SHOP.find(g => g.id === id);
             if (!item) return;
             if (state.hero.gold < item.cost) {
-                showToast('Not enough Gold coins!', 'danger');
+                showToast('Not enough Credits!', 'danger');
                 return;
             }
             state.hero.gold -= item.cost;
             if (item.consumable) {
                 state.hero.hp = Math.min(state.hero.maxHp, state.hero.hp + 20);
-                addLog(`Drank ${item.name} (-${item.cost} Gold, +20 HP)`, 'gain');
-                showToast(`+20 HP restored!`, 'success');
+                addLog(`Activated ${item.name} (-${item.cost} Credits, +20 Focus)`, 'gain');
+                showToast(`+20 Focus restored!`, 'success');
             } else {
                 if (state.hero.inventory.includes(item.id)) return;
                 state.hero.inventory.push(item.id);
@@ -1164,8 +1499,8 @@
                     state.hero.maxHp += 15;
                     state.hero.hp += 15;
                 }
-                addLog(`Equipped ${item.name}! (-${item.cost} Gold)`, 'level');
-                showToast(`Equipped ${item.name}!`, 'level');
+                addLog(`Installed ${item.name}! (-${item.cost} Credits)`, 'level');
+                showToast(`Installed ${item.name}!`, 'level');
                 triggerConfetti();
             }
             saveState();
@@ -1176,11 +1511,11 @@
             const item = state.rewards.find(r => r.id === id);
             if (!item) return;
             if (state.hero.gold < item.cost) {
-                showToast('Not enough Gold coins!', 'danger');
+                showToast('Not enough Credits!', 'danger');
                 return;
             }
             state.hero.gold -= item.cost;
-            addLog(`Claimed reward "${item.title}" (-${item.cost} Gold)`, 'info');
+            addLog(`Claimed reward "${item.title}" (-${item.cost} Credits)`, 'info');
             showToast(`Enjoy: ${item.title}!`, 'success');
             saveState();
             renderAll();
@@ -1188,7 +1523,7 @@
 
         // Start New Day Logic
         document.getElementById('start-day-btn').addEventListener('click', () => {
-            openConfirm('Start New Day?', 'Completed Dailies will reset for the new day. Missed Dailies will deal damage unless you are resting at the Inn.', () => {
+            openConfirm('Begin a new cycle?', 'Completed cycles will reset. Missed cycles will drain Focus unless Focus Mode is active.', () => {
                 let missedCount = 0;
                 let totalDmg = 0;
                 let doneCount = 0;
@@ -1199,6 +1534,7 @@
                     } else {
                         missedCount += 1;
                         if (!state.hero.resting) {
+                            recordActivity('daily-fail');
                             const diff = DIFFICULTY_MAP[d.difficulty] || DIFFICULTY_MAP.Medium;
                             totalDmg += diff.dmg;
                             d.streak = 0;
@@ -1210,11 +1546,11 @@
                 if (missedCount > 0 && !state.hero.resting) {
                     dealDamage(totalDmg, `Missed ${missedCount} daily quest(s)`, document.getElementById('start-day-btn'));
                 } else if (state.hero.resting) {
-                    addLog(`☀️ New day started safely at the Inn (${doneCount} completed, ${missedCount} paused).`, 'info');
-                    showToast('New day started — protected by the Inn!', 'info');
+                    addLog(`New cycle started safely in Focus Mode (${doneCount} completed, ${missedCount} paused).`, 'info');
+                    showToast('New cycle started — protected by Focus Mode!', 'info');
                 } else {
-                    addLog(`☀️ Flawless day! All ${doneCount} dailies completed.`, 'level');
-                    showToast('Flawless Day! All dailies reset.', 'success');
+                    addLog(`Flawless cycle! All ${doneCount} cycles completed.`, 'level');
+                    showToast('Flawless cycle! All objectives reset.', 'success');
                     triggerConfetti();
                 }
 
@@ -1233,7 +1569,7 @@
 
         document.getElementById('toggle-inn-btn').addEventListener('click', () => {
             state.hero.resting = !state.hero.resting;
-            addLog(state.hero.resting ? 'Checked into the Tavern Inn.' : 'Checked out of the Tavern Inn.', 'info');
+            addLog(state.hero.resting ? 'Focus Mode activated.' : 'Focus Mode deactivated.', 'info');
             saveState();
             renderHeader();
         });
@@ -1249,11 +1585,11 @@
         });
 
         document.getElementById('reset-demo-btn').addEventListener('click', () => {
-            openConfirm('Reset QuestLog?', 'This will restore default starter quests and reset your hero stats to Level 1.', () => {
+            openConfirm('Reset PulseForge?', 'This will restore starter objectives and reset your operator telemetry to Rank 1.', () => {
                 state = getDefaultState();
                 saveState();
                 renderAll();
-                showToast('QuestLog reset to starter defaults.', 'info');
+                showToast('PulseForge reset to starter defaults.', 'info');
             });
         });
 
@@ -1264,7 +1600,7 @@
             document.getElementById('task-title').value = existingItem ? existingItem.title : '';
             document.getElementById('task-notes').value = existingItem ? (existingItem.notes || '') : '';
 
-            const titles = { habit: 'Habit', daily: 'Daily Quest', todo: 'To-Do Quest', reward: 'Custom Reward' };
+            const titles = { habit: 'Signal', daily: 'Cycle', todo: 'Mission', reward: 'Custom Reward' };
             document.getElementById('modal-title').textContent = (existingItem ? 'Edit ' : 'Add ') + titles[type];
 
             document.getElementById('difficulty-group').classList.toggle('hidden', type === 'reward');
