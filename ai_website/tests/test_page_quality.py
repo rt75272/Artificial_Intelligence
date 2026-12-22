@@ -79,7 +79,12 @@ class PageQualityTest(unittest.TestCase):
 
     def test_static_get_routes_render(self):
         for rule in app.url_map.iter_rules():
-            if "GET" not in rule.methods or rule.arguments or rule.endpoint == "static":
+            if (
+                "GET" not in rule.methods
+                or rule.arguments
+                or rule.endpoint == "static"
+                or rule.rule.startswith("/api/")
+            ):
                 continue
             with self.subTest(path=rule.rule):
                 self.assert_page_and_inline_scripts(rule.rule, follow_redirects=True)

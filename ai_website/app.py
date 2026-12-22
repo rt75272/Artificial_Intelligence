@@ -26,6 +26,7 @@ from flask import Flask, jsonify, redirect, render_template, request, send_file,
 from PIL import Image
 from sklearn.ensemble import RandomForestRegressor
 
+from habit_game import habit_bp
 from website_blueprint import website_bp
 
 # Configure application logging.
@@ -43,6 +44,7 @@ def _json_object_body() -> dict | None:
 
 # Initialize Flask application.
 app = Flask(__name__)
+app.register_blueprint(habit_bp)
 app.register_blueprint(website_bp, url_prefix='/website')
 
 # Global model variables.
@@ -140,6 +142,7 @@ class Config:
     """Application configuration settings."""
     # Security configuration.
     SECRET_KEY = os.environ.get('SECRET_KEY') or secrets.token_hex(16)
+    DATABASE_URL = os.environ.get('DATABASE_URL')
     # Development settings.
     DEBUG = os.environ.get('FLASK_ENV') == 'development'
     # Server configuration.
@@ -415,6 +418,7 @@ _register_template_route('/demos/particle-swarm', 'particle_swarm_demo', 'partic
 _register_template_route('/demos/ai-game', 'ai_game_demo', 'ai_game.html')
 _register_template_route('/demos/neuromorphic-brain', 'neuromorphic_brain_demo', 'neuromorphic_brain.html')
 _register_template_route('/demos/spiking-neural-network', 'spiking_neural_network_demo', 'spiking_neural_network.html')
+_register_template_route('/demos/questlog', 'questlog_demo', 'questlog.html')
 _register_template_route('/learn', 'learn', 'learn.html')
 
 @app.route('/learn-electrician')

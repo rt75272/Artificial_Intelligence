@@ -60,7 +60,11 @@ ai_website/
    ```bash
    export FLASK_ENV=development
    export SECRET_KEY=your-secret-key-here
+   export DATABASE_URL=postgresql://user:password@host:5432/database
    ```
+
+   `DATABASE_URL` powers QuestLog account and progress storage. The application
+   creates the isolated `habit_users` and `habit_state` tables on first use.
 
 4. **Run the development server**:
    ```bash
@@ -80,6 +84,7 @@ uv sync
 # Set production environment variables
 export FLASK_ENV=production
 export SECRET_KEY=your-secure-secret-key
+export DATABASE_URL=your-postgresql-connection-url
 
 # Run with Gunicorn
 uv run gunicorn -w 4 -b 0.0.0.0:5000 app:app

@@ -10,6 +10,7 @@ dependencies = [
     "numpy",
     "scikit-learn",
     "pillow",
+    "psycopg[binary]>=3.3.10",
 ]
 
 [dependency-groups]
